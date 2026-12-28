@@ -53,6 +53,9 @@
       <button class="icon-btn top-sync" id="syncBtn" type="button" title="GitHub 云同步" aria-label="GitHub 云同步">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a4 4 0 0 0-7.6-1.6A5 5 0 1 0 7 18h10a3 3 0 0 0 1-5.8Z"/><path d="M12 12v5m-2-2 2 2 2-2"/></svg>
       </button>
+      <button class="icon-btn top-theme" id="appearanceBtn" type="button" title="外观与提示音" aria-label="外观与提示音">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
+      </button>
       <button class="btn btn-outline" id="exportBtn" type="button" title="导出 / 手机查看">
         <svg class="export-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v6m-2.3-2.3L12 13l2.3-2.3M10.5 18h3"/></svg>
         <span class="export-label">导出 / 手机</span>
@@ -136,11 +139,24 @@
         </div>
         <div class="focus-board-tools">
           <button type="button" class="btn btn-ghost btn-sm" id="focusRefresh">换一组</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="focusRandomBtn">抽一件</button>
           <button type="button" class="btn btn-outline btn-sm" id="planOpenBtn">帮我排时间</button>
           <button type="button" class="btn btn-outline btn-sm" id="weekPlanOpenBtn">排一周</button>
         </div>
       </div>
       <div class="focus-cards" id="focusList"></div>
+    </section>
+
+    <section class="rhythm-today" id="todayRhythm" aria-label="今日节奏">
+      <div class="rhythm-today-head">
+        <div>
+          <p class="section-label">DAY RHYTHM</p>
+          <h2 id="rhythmTitle">今天的节奏</h2>
+        </div>
+        <span class="rhythm-hint" id="rhythmHint"></span>
+      </div>
+      <div class="rhythm-track" id="rhythmTrack"></div>
+      <div class="rhythm-detail" id="rhythmDetail" hidden></div>
     </section>
 
     <div class="content-grid">
@@ -293,6 +309,7 @@
       </div>
     </div>
     <div class="review-banner" id="reviewReminder" hidden></div>
+    <section class="review-achievements" id="reviewAchievements" hidden aria-label="本周成就"></section>
     <div id="reviewContent"></div>
   </section>
 
@@ -317,7 +334,7 @@
       <div>
         <p class="section-label">SEMESTER SCHEDULE</p>
         <h1>学期课表</h1>
-      <p class="rhythm-sub" id="scheduleSub">示例学期 · 第 1 周从 3 月 1 日开始</p>
+        <p class="rhythm-sub" id="scheduleSub">示例学期 · 第 1 周从 3 月 1 日开始</p>
       </div>
       <div class="rhythm-head-actions">
         <button type="button" class="btn btn-outline" id="semesterBtn">学期设置</button>
@@ -557,7 +574,7 @@
         </label>
         <label class="field" for="fClassRoom">
           <span class="field-label">教室 <span class="optional">（可选）</span></span>
-        <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：综合楼 C506">
+          <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：综合楼 C506">
         </label>
         <label class="field" for="fClassStart">
           <span class="field-label">开始节次</span>
@@ -684,6 +701,10 @@
         <button type="button" id="syncBtnInline">GitHub 云同步设置</button>
         <span>用 Secret Gist 在电脑和手机之间同步；Token 只保存在本机浏览器。</span>
       </div>
+      <div class="import-row">
+        <button type="button" id="appearanceBtnInline">外观与提示音</button>
+        <span>换一套配色，打开或关闭完成提示音。</span>
+      </div>
       <div class="pibb-log-wrap">
         <div class="pibb-log-head"><span>PIBB 同步记录</span><small>最近 6 条</small></div>
         <div id="pibbLog" class="pibb-log"></div>
@@ -691,6 +712,109 @@
     </div>
   </div>
 </dialog>
+
+<dialog class="modal modal-small focus-dialog" id="focusDialog">
+  <form class="modal-shell" id="focusForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label">FOCUS SESSION</p>
+        <h2>专注一会儿</h2>
+      </div>
+      <button type="button" class="modal-close" id="focusClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="plan-intro" id="focusDialogSub">选一小段时间，先只做这一件事。</p>
+      <div class="focus-duration" id="focusMinutes" role="radiogroup" aria-label="专注时长">
+        <button type="button" class="focus-duration-btn" data-focus-minutes="15" role="radio" aria-checked="false">15<small>分钟</small></button>
+        <button type="button" class="focus-duration-btn is-active" data-focus-minutes="25" role="radio" aria-checked="true">25<small>分钟</small></button>
+        <button type="button" class="focus-duration-btn" data-focus-minutes="45" role="radio" aria-checked="false">45<small>分钟</small></button>
+      </div>
+      <p class="focus-dialog-hint">计时只是陪你坐一会儿，不会修改任务状态。完成或结束后会记一笔专注记录。</p>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="focusCancel">取消</button>
+      <button type="submit" class="btn btn-dark" id="focusStartBtn">开始专注</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-small reschedule-dialog" id="rescheduleDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">QUICK RESCHEDULE</p>
+        <h2>改到什么时候</h2>
+      </div>
+      <button type="button" class="modal-close" id="rescheduleClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="plan-intro" id="rescheduleTitle">挑一个更合适的时间。</p>
+      <div class="reschedule-options" id="rescheduleOptions"></div>
+      <p class="plan-footnote">只给避开了课程和已有日程的时间；确认后才会改动任务时间，并可以撤销。</p>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="rescheduleCancel">取消</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal modal-small appearance-dialog" id="appearanceDialog">
+  <form class="modal-shell" id="appearanceForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label">LOOK &amp; SOUND</p>
+        <h2>外观与提示音</h2>
+      </div>
+      <button type="button" class="modal-close" id="appearanceClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="plan-intro">选一套看久了舒服的配色。只改变颜色，不改动任何数据。</p>
+      <div class="theme-grid" id="themeChoices" role="group" aria-label="主题配色">
+        <button type="button" class="theme-choice is-active" data-theme-choice="paper" aria-pressed="true">
+          <span class="theme-swatch"><i></i><i></i><i></i></span>
+          <b>纸白</b><span>暖陶土 · 日常</span>
+        </button>
+        <button type="button" class="theme-choice" data-theme-choice="sage" aria-pressed="false">
+          <span class="theme-swatch"><i></i><i></i><i></i></span>
+          <b>苔绿</b><span>安静 · 留白</span>
+        </button>
+        <button type="button" class="theme-choice" data-theme-choice="dusk" aria-pressed="false">
+          <span class="theme-swatch"><i></i><i></i><i></i></span>
+          <b>暮粉</b><span>柔和 · 傍晚</span>
+        </button>
+      </div>
+      <label class="sound-row" for="soundToggle">
+        <input type="checkbox" id="soundToggle">
+        <span><b>完成提示音</b><small>完成任务或专注结束时，播放一小段轻提示音。默认关闭。</small></span>
+      </label>
+      <label class="sound-row" for="swipeToggle">
+        <input type="checkbox" id="swipeToggle">
+        <span><b>手机滑动快捷操作</b><small>右滑完成任务、左滑改期，默认开启；桌面端可直接把任务卡拖到周条日期。</small></span>
+      </label>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-dark" id="appearanceDone">好了</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="focus-timer-bar" id="focusTimerBar" hidden>
+  <div class="focus-timer-ring" id="focusTimerRing"><span id="focusTimerTime">25:00</span></div>
+  <div class="focus-timer-copy">
+    <strong id="focusTimerTitle">专注中</strong>
+    <span id="focusTimerSub">先只做这一件事。</span>
+  </div>
+  <div class="focus-timer-actions">
+    <button type="button" class="btn btn-outline btn-sm" id="focusPause">暂停</button>
+    <button type="button" class="btn btn-dark btn-sm" id="focusDone">完成</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="focusStop">放弃</button>
+  </div>
+</div>
+
+<div class="spotlight-layer" id="spotlightLayer" aria-live="polite"></div>
 
 <dialog class="modal modal-small" id="memoDialog">
   <form class="modal-shell" id="memoForm" novalidate>

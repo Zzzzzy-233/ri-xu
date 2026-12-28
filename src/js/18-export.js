@@ -154,8 +154,9 @@
         const normalizedReviews=incoming.reviews;
         const normalizedClasses=incoming.classes;
         const normalizedMaterials=incoming.materials;
+        const normalizedFocus=incoming.focusSessions;
         const rawSemester=incoming.semester;
-        if(!normalizedTasks.length&&!normalizedMemos.length&&!normalizedHabits.length&&!Object.keys(normalizedLogs).length&&!normalizedReviews.length&&!normalizedClasses.length&&!normalizedMaterials.length&&!rawSemester) throw new Error('没有有效内容');
+        if(!normalizedTasks.length&&!normalizedMemos.length&&!normalizedHabits.length&&!Object.keys(normalizedLogs).length&&!normalizedReviews.length&&!normalizedClasses.length&&!normalizedMaterials.length&&!normalizedFocus.length&&!rawSemester) throw new Error('没有有效内容');
         let added=0,updated=0,memoAdded=0,memoUpdated=0,habitAdded=0,habitUpdated=0,logCount=0,reviewAdded=0,reviewUpdated=0,classAdded=0,classUpdated=0,matAdded=0,matUpdated=0;
         normalizedTasks.forEach(function(task){
           const idx=tasks.findIndex(t=>t.id===task.id);
@@ -204,6 +205,11 @@
           }else{courseMaterials.unshift(mat);matAdded++;}
           clearTombstone('materials',mat.id);
         });
+        normalizedFocus.forEach(function(session){
+          const idx=focusSessions.findIndex(function(s){return s.id===session.id;});
+          if(idx>=0){if(Number(session.updatedAt)>=Number(focusSessions[idx].updatedAt)) focusSessions[idx]=session;}
+          else focusSessions.push(session);
+        });
         if(rawSemester&&/^\d{4}-\d{2}-\d{2}$/.test(rawSemester.start||'')&&Number(rawSemester.updatedAt||0)>Number(semesterConfig.updatedAt||0)){
           semesterConfig={name:String(rawSemester.name||DEFAULT_SEMESTER.name).slice(0,50),start:rawSemester.start,updatedAt:Number(rawSemester.updatedAt)||Date.now()};
         }
@@ -214,6 +220,7 @@
         if(normalizedReviews.length) saveReviews(true);
         if(normalizedClasses.length) saveClasses();
         if(normalizedMaterials.length) saveMaterials();
+        if(normalizedFocus.length) saveFocusSessions();
         if(rawSemester) saveSemester();
         renderAll();
         els.importFile.value='';

@@ -115,3 +115,23 @@
       return url.href.slice(0,500);
     }catch(e){return '';}
   }
+  function normalizeFocusSession(raw){
+    if(!raw||typeof raw!=='object') return null;
+    const minutes=Math.max(1,Math.min(240,Math.round(Number(raw.minutes)||0)));
+    if(!minutes) return null;
+    const startedAt=Number(raw.startedAt)||Date.now();
+    const endedAt=Number(raw.endedAt)||startedAt+minutes*60000;
+    return {
+      id:String(raw.id||('focus-'+startedAt+'-'+Math.random().toString(36).slice(2,7))),
+      taskId:String(raw.taskId||''),
+      taskTitle:String(raw.taskTitle||'').slice(0,120),
+      course:String(raw.course||'').slice(0,60),
+      minutes:minutes,
+      startedAt:startedAt,
+      endedAt:endedAt,
+      date:/^\d{4}-\d{2}-\d{2}$/.test(raw.date||'')?raw.date:toKey(new Date(startedAt)),
+      demo:!!raw.demo,
+      createdAt:Number(raw.createdAt)||startedAt,
+      updatedAt:Number(raw.updatedAt)||endedAt
+    };
+  }

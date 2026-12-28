@@ -30,6 +30,7 @@
       const hasTask=tasks.some(function(t){return !t.demo;});
       els.focusList.innerHTML='<div class="focus-empty"><b>'+(hasTask?'今天的焦点已经清空':'还没有待办任务')+'</b>'+(hasTask?'做得很好，剩下的时间留给自己。':'添加一件小事，日序会帮你判断先做哪几件。')+'</div>';
       els.focusRefresh.hidden=true;
+      if(els.focusRandomBtn) els.focusRandomBtn.hidden=true;
       els.planOpenBtn.hidden=true;
       if(els.weekPlanOpenBtn) els.weekPlanOpenBtn.hidden=true;
       els.focusHint.textContent='按截止时间、优先级和预计耗时推荐。只是建议，不会自动改动任务。';
@@ -37,6 +38,10 @@
     }
     const maxOffset=candidates.length>3?Math.min(3,candidates.length-3):0;
     if(focusOffset>maxOffset) focusOffset=0;
+    els.focusRefresh.hidden=false;
+    if(els.focusRandomBtn) els.focusRandomBtn.hidden=false;
+    els.planOpenBtn.hidden=false;
+    if(els.weekPlanOpenBtn) els.weekPlanOpenBtn.hidden=false;
     const picks=candidates.slice(focusOffset,focusOffset+3);
     els.focusList.innerHTML=picks.map(function(task,index){
       const course=taskCourse(task);
@@ -54,6 +59,7 @@
           '<div class="focus-actions">'+
             '<button type="button" class="text-btn" data-focus-view="'+escapeHTML(task.id)+'">查看</button>'+
             '<button type="button" class="btn btn-outline btn-sm" data-focus-plan="'+escapeHTML(task.id)+'">排时间</button>'+
+            '<button type="button" class="btn btn-outline btn-sm focus-start-mini" data-focus-task="'+escapeHTML(task.id)+'">专注</button>'+
           '</div>'+
         '</div>'+
       '</article>';
@@ -482,7 +488,7 @@
     }
     const extraHTML=extraParts.length?'<div class="task-extra">'+extraParts.join('')+'</div>':'';
     const bodyHTML=(task.body&&task.body.length>Math.max(180,(shownNote||'').length+30))?'<details class="task-body"><summary>展开完整正文</summary><p>'+escapeHTML(task.body)+'</p></details>':'';
-    return '<article class="task '+(task.done?'done':'')+'" data-task-id="'+escapeHTML(task.id)+'" style="--cat:'+cat.color+';--cat-bg:'+cat.bg+'">'+
+    return '<article class="task '+(task.done?'done':'')+'" data-task-id="'+escapeHTML(task.id)+'"'+(task.done?'':' draggable="true"')+' style="--cat:'+cat.color+';--cat-bg:'+cat.bg+'">'+
       '<button type="button" class="task-check" data-action="toggle" role="checkbox" aria-checked="'+(task.done?'true':'false')+'" aria-label="'+(task.done?'标记为未完成':'完成')+'：'+escapeHTML(task.title)+'">'+ICON.check+'</button>'+
       '<div class="task-main">'+
         '<div class="task-title-row"><span class="task-time">'+(task.done?timeText(task):timeText(task))+'</span><h3 class="task-title">'+escapeHTML(task.title)+'</h3>'+(task.priority>=2?'<span class="prio-mark '+(task.priority===3?'p3':'')+'" aria-hidden="true"></span>':'')+'</div>'+
@@ -495,6 +501,10 @@
           '<span class="chip chip-ddl '+cls+'" title="截止：'+escapeHTML(dl)+'">'+escapeHTML(dl)+(task.done?'':' · '+escapeHTML(countdown))+'</span>'+
           (showReminder?'<span class="chip chip-bell" title="提前提醒">'+ICON.bell+escapeHTML(reminderShort(task.reminderMinutes))+'</span>':'')+
         '</div>'+
+        (!task.done?'<div class="task-quick">'+
+          '<button type="button" class="task-quick-btn" data-action="focus" data-focus-task="'+escapeHTML(task.id)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>专注</button>'+
+          '<button type="button" class="task-quick-btn" data-action="reschedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"/><path d="M4 20v-4h4"/></svg>改期</button>'+
+        '</div>':'')+
         (shownNote?'<p class="task-note" title="'+escapeHTML(shownNote)+'">'+escapeHTML(shownNote)+'</p>':'')+
         bodyHTML+
         extraHTML+

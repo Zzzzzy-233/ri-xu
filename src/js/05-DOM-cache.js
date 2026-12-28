@@ -29,8 +29,14 @@
       'fClassCourse','fClassWeekday','fClassRoom','fClassStart','fClassEnd','fClassWeeks','fClassTeacher',
       'deleteClass','cancelClass','saveClass','semesterDialog','semesterForm','closeSemesterModal',
       'fSemesterName','fSemesterStart','cancelSemester','courseDialog','courseTitle','courseSub','courseBody',
-      'closeCourseModal','fEstimate','focusBoard','focusList','focusHint','focusRefresh','planOpenBtn',
+      'closeCourseModal','fEstimate','focusBoard','focusList','focusHint','focusRefresh','focusRandomBtn','planOpenBtn',
       'planDialog','planClose','planCancel','planTask','planTaskMeta','planList',
-      'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList'
+      'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList',
+      'appearanceBtn','appearanceBtnInline','appearanceDialog','appearanceForm','appearanceClose','appearanceDone','soundToggle','swipeToggle','themeChoices',
+      'todayRhythm','rhythmTitle','rhythmHint','rhythmTrack','rhythmDetail',
+      'focusDialog','focusForm','focusDialogTitle','focusDialogSub','focusStartBtn','focusClose','focusCancel','focusMinutes',
+      'focusTimerBar','focusTimerRing','focusTimerTime','focusTimerTitle','focusTimerSub','focusPause','focusDone','focusStop',
+      'rescheduleDialog','rescheduleTitle','rescheduleOptions','rescheduleClose','rescheduleCancel',
+      'reviewAchievements','spotlightLayer'
     ].forEach(function(id){els[id]=document.getElementById(id);});
   }

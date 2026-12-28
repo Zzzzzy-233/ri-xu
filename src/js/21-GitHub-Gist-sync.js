@@ -199,7 +199,7 @@
   function memoStamp(memo){return Math.max(0,Number(memo&&memo.updatedAt)||Number(memo&&memo.createdAt)||0);}
   function habitStamp(habit){return Math.max(0,Number(habit&&habit.updatedAt)||Number(habit&&habit.createdAt)||0);}
   function reviewStamp(review){return Math.max(0,Number(review&&review.updatedAt)||Number(review&&review.createdAt)||0);}
-  function mergeSyncState(localTasks,localMemos,localTombs,remoteRaw,localHabits,localHabitLogs,localReviews,localClasses,localMaterials,localSemester){
+  function mergeSyncState(localTasks,localMemos,localTombs,remoteRaw,localHabits,localHabitLogs,localReviews,localClasses,localMaterials,localSemester,localFocusSessions){
     const remote=parseRemotePayload(remoteRaw);
     const tombs=mergeTombstones(localTombs,remote.tombstones);
     const taskMap=new Map();
@@ -208,6 +208,7 @@
     const reviewMap=new Map();
     const classMap=new Map();
     const materialMap=new Map();
+    const focusMap=new Map();
     const habitLogsOut={};
     const takeTask=function(task){
       if(!task||task.demo) return;
@@ -303,18 +304,23 @@
     materialMap.forEach(function(mat,id){
       if((Number(tombs.materials[id])||0)&&Math.max(0,Number(mat.updatedAt)||Number(mat.createdAt)||0)>(Number(tombs.materials[id])||0)) delete tombs.materials[id];
     });
+    const takeFocus=function(item){
+      if(!item) return;
+      const f=normalizeFocusSession(item);
+      if(!f) return;
+      const old=focusMap.get(f.id);
+      if(!old||Number(f.updatedAt||0)>=Number(old.updatedAt||0)) focusMap.set(f.id,f);
+    };
+    (localFocusSessions||[]).forEach(takeFocus);
+    (remote.focusSessions||[]).forEach(takeFocus);
     let semester=normalizeSemesterValue(localSemester);
     if(remote.semester&&Number(remote.semester.updatedAt||0)>Number(semester.updatedAt||0)) semester=remote.semester;
-    return {tasks:Array.from(taskMap.values()),memos:Array.from(memoMap.values()),habits:Array.from(habitMap.values()),habitLogs:habitLogsOut,reviews:Array.from(reviewMap.values()),classes:Array.from(classMap.values()),materials:Array.from(materialMap.values()),semester:semester,tombstones:tombs};
+    return {tasks:Array.from(taskMap.values()),memos:Array.from(memoMap.values()),habits:Array.from(habitMap.values()),habitLogs:habitLogsOut,reviews:Array.from(reviewMap.values()),classes:Array.from(classMap.values()),materials:Array.from(materialMap.values()),focusSessions:Array.from(focusMap.values()),semester:semester,tombstones:tombs};
   }
   function normalizeSemesterValue(raw){
     const value=raw&&typeof raw==='object'?raw:{};
     let name=String(value.name||DEFAULT_SEMESTER.name).slice(0,50);
     let start=/^\d{4}-\d{2}-\d{2}$/.test(value.start||'')?value.start:DEFAULT_SEMESTER.start;
-    if(start==='2026-08-31'&&name.indexOf('秋季学期')!==-1&&name.indexOf('2026-2027')!==-1){
-      name=DEFAULT_SEMESTER.name;
-      start=DEFAULT_SEMESTER.start;
-    }
     return {
       name:name,
       start:start,
@@ -332,7 +338,7 @@
     return stateSeedCache;
   }
   function normalizeState(raw){
-    const out={schemaVersion:SCHEMA_VERSION,tasks:[],memos:[],habits:[],habitLogs:{},reviews:[],classes:[],materials:[],semester:null,tombstones:emptyTombstones()};
+    const out={schemaVersion:SCHEMA_VERSION,tasks:[],memos:[],habits:[],habitLogs:{},reviews:[],classes:[],materials:[],focusSessions:[],semester:null,tombstones:emptyTombstones()};
     if(!raw) return out;
     if(Array.isArray(raw)){
       out.tasks=raw.map(normalizeTask).filter(Boolean);
@@ -347,6 +353,7 @@
     if(Array.isArray(src.reviews)) out.reviews=src.reviews.map(normalizeReview).filter(Boolean);
     if(Array.isArray(src.classes)) out.classes=src.classes.map(normalizeClass).filter(Boolean);
     if(Array.isArray(src.materials)) out.materials=src.materials.map(normalizeMaterial).filter(Boolean);
+    if(Array.isArray(src.focusSessions)) out.focusSessions=src.focusSessions.map(normalizeFocusSession).filter(Boolean);
     if(src.semester&&typeof src.semester==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(src.semester.start||'')){
       out.semester=normalizeSemesterValue(src.semester);
     }
@@ -363,6 +370,7 @@
       reviews:reviews,
       classes:classSchedule,
       materials:courseMaterials,
+      focusSessions:focusSessions,
       semester:semesterConfig,
       tombstones:tombstones
     };
@@ -385,6 +393,7 @@
       reviewCount:s.reviews.length,
       classCount:s.classes.length,
       materialCount:s.materials.length,
+      focusSessionCount:s.focusSessions.length,
       tasks:tasksOut,
       memos:s.memos,
       habits:s.habits,
@@ -393,6 +402,7 @@
       classes:s.classes,
       semester:s.semester||normalizeSemesterValue(null),
       materials:s.materials,
+      focusSessions:s.focusSessions,
       tombstones:s.tombstones
     };
   }
@@ -401,6 +411,7 @@
     return normalizeState(mergeSyncState(
       local.tasks,local.memos,local.tombstones,remoteRaw,
       local.habits,local.habitLogs,local.reviews,local.classes,local.materials,local.semester
+      ,local.focusSessions
     ));
   }
   function applyStateSnapshot(state,options){
@@ -419,6 +430,7 @@
     reviews=s.reviews;
     classSchedule=s.classes;
     courseMaterials=s.materials;
+    focusSessions=s.focusSessions;
     semesterConfig=normalizeSemesterValue(s.semester);
   }
   async function testSyncConnection(){
@@ -477,9 +489,10 @@
       const beforeReviews=JSON.stringify(reviews);
       const beforeClasses=JSON.stringify(classSchedule);
       const beforeMaterials=JSON.stringify(courseMaterials);
+      const beforeFocus=JSON.stringify(focusSessions);
       const beforeSemester=JSON.stringify(semesterConfig);
       applyStateSnapshot(merged,{keepDemo:true});
-      const changed=beforeTasks!==JSON.stringify(tasks)||beforeMemos!==JSON.stringify(memos)||beforeTombs!==JSON.stringify(tombstones)||beforeHabits!==JSON.stringify(habits)||beforeLogs!==JSON.stringify(habitLogs)||beforeReviews!==JSON.stringify(reviews)||beforeClasses!==JSON.stringify(classSchedule)||beforeMaterials!==JSON.stringify(courseMaterials)||beforeSemester!==JSON.stringify(semesterConfig);
+      const changed=beforeTasks!==JSON.stringify(tasks)||beforeMemos!==JSON.stringify(memos)||beforeTombs!==JSON.stringify(tombstones)||beforeHabits!==JSON.stringify(habits)||beforeLogs!==JSON.stringify(habitLogs)||beforeReviews!==JSON.stringify(reviews)||beforeClasses!==JSON.stringify(classSchedule)||beforeMaterials!==JSON.stringify(courseMaterials)||beforeFocus!==JSON.stringify(focusSessions)||beforeSemester!==JSON.stringify(semesterConfig);
       if(changed){
         saveTasks(true);
         saveMemos(true);
@@ -488,6 +501,7 @@
         saveReviews(true);
         saveClasses();
         saveMaterials();
+        saveFocusSessions();
         saveSemester();
         saveTombstones();
         renderAll();

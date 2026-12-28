@@ -16,6 +16,7 @@
     classSchedule=loadClasses();
     semesterConfig=loadSemester();
     courseMaterials=loadMaterials();
+    focusSessions=loadFocusSessions();
     pibbSyncLog=loadPibbLog();
     bindEvents();
     bindPlanningEvents();
@@ -25,6 +26,7 @@
     calCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
     renderAll();
     setView('today');
+    initDelight();
     startReviewReminder();
     const pibbBridgeNow=document.getElementById('pibbBridgeNow');
     if(pibbBridgeNow){
@@ -58,6 +60,7 @@
       getReviews:function(){return reviews.map(function(review){return Object.assign({},review);});},
       getClasses:function(){return classSchedule.map(function(cls){return Object.assign({},cls);});},
       getMaterials:function(){return courseMaterials.map(function(mat){return Object.assign({},mat);});},
+      getFocusSessions:function(){return focusSessions.map(function(session){return Object.assign({},session);});},
       getSemester:function(){return Object.assign({},semesterConfig);},
       getState:function(){return collectState();},
       getSyncPayload:function(){return serializeState(collectState(),{forSync:true});},

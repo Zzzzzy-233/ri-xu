@@ -587,18 +587,39 @@
   }
   function renderRhythm(){
     renderTodayHabits();
+    renderTodayRhythm();
     if(currentView==='habits') renderHabits();
-    if(currentView==='review') renderReview();
+    if(currentView==='review'){
+      renderReview();
+      renderAchievements();
+    }
   }
+  let viewEnterTimer = null;
   function setView(view){
     if(['today','schedule','review','habits'].indexOf(view)<0) view='today';
     if(currentView==='review'&&view!=='review') saveReviewDraftNow(false);
+    const previousView=currentView;
+    const viewOrder={today:0,schedule:1,review:2,habits:3};
     currentView=view;
     document.body.dataset.view=view;
     if(els.todayView) els.todayView.hidden=view!=='today';
     if(els.scheduleView) els.scheduleView.hidden=view!=='schedule';
     if(els.reviewView) els.reviewView.hidden=view!=='review';
     if(els.habitsView) els.habitsView.hidden=view!=='habits';
+    const panels={today:els.todayView,schedule:els.scheduleView,review:els.reviewView,habits:els.habitsView};
+    Object.keys(panels).forEach(function(name){
+      const panel=panels[name];
+      if(panel) panel.classList.remove('view-enter','view-enter-back');
+    });
+    const activePanel=panels[view];
+    if(activePanel&&previousView!==view){
+      void activePanel.offsetWidth;
+      activePanel.classList.add(viewOrder[view]<viewOrder[previousView]?'view-enter-back':'view-enter');
+      window.clearTimeout(viewEnterTimer);
+      viewEnterTimer=window.setTimeout(function(){
+        activePanel.classList.remove('view-enter','view-enter-back');
+      },560);
+    }
     document.querySelectorAll('.view-tab,.bottom-tab').forEach(function(btn){
       const active=btn.dataset.view===view;
       btn.classList.toggle('is-active',active);

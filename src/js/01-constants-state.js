@@ -64,6 +64,8 @@
   const CLASS_KEY = STORAGE_KEY + '.classes';
   const SEMESTER_KEY = STORAGE_KEY + '.semester';
   const MATERIAL_KEY = STORAGE_KEY + '.materials';
+  const FOCUS_KEY = STORAGE_KEY + '.focus-sessions';
+  const DELIGHT_KEY = STORAGE_KEY + '.delight';
   const SCHEMA_KEY = STORAGE_KEY + '.schema';
   const SCHEMA_VERSION = 5;
   const RIXU_STORAGE = (function(){
@@ -90,6 +92,7 @@
   const els = {};
   let tasks = [];
   let memos = [];
+  let focusSessions = [];
   let editingMemoId = null;
   let selectedDate = todayKey();
   let weekStart = startOfWeek(parseKey(selectedDate));

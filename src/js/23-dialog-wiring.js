@@ -163,6 +163,8 @@
       const task=tasks.find(t=>t.id===id);
       if(!task) return;
       if(actionEl.dataset.action==='toggle'){
+        const wasDone=task.done;
+        const wasCompletedAt=task.completedAt;
         task.done=!task.done;
         task.completedAt=task.done?Date.now():null;
         task.updatedAt=Date.now();
@@ -171,12 +173,13 @@
         if(task.done) next=ensureNextOccurrence(task);
         saveTasks();
         renderAll();
-        if(task.done){
-          if(next) showToast('完成一件','下一次已排到 '+mdLabel(parseKey(next.date))+'。',{icon:'check',duration:3200});
-          else showToast('完成一件','「'+task.title+'」完成了，辛苦了。',{icon:'check',duration:3000});
-        }
+        if(typeof afterTaskToggled==='function') afterTaskToggled(task,wasDone,wasCompletedAt,next);
       }else if(actionEl.dataset.action==='edit'){
         openTaskModal(task);
+      }else if(actionEl.dataset.action==='reschedule'){
+        openRescheduleDialog(task.id);
+      }else if(actionEl.dataset.action==='focus'){
+        openFocusDialog(task.id);
       }else if(actionEl.dataset.action==='delete'){
         askConfirm({title:'删除这件事？',message:'<b>'+escapeHTML(task.title)+'</b><br>删除后不可撤销，但不会影响其他日程。',okText:'删除',danger:true}).then(function(ok){
           if(ok) deleteTaskById(task.id);
@@ -398,13 +401,15 @@
           saveReviewDraftNow(false);
           const task=tasks.find(function(t){return t.id===toggleBtn.dataset.reviewToggle;});
           if(!task) return;
+          const wasDone=task.done;
+          const wasCompletedAt=task.completedAt;
           task.done=!task.done;
           task.completedAt=task.done?Date.now():null;
           task.updatedAt=Date.now();
           clearTombstone('tasks',task.id);
           saveTasks();
           renderAll();
-          if(task.done) showToast('完成一件','「'+task.title+'」完成了，辛苦了。',{icon:'check',duration:3000});
+          if(typeof afterTaskToggled==='function') afterTaskToggled(task,wasDone,wasCompletedAt,null);
           return;
         }
       });

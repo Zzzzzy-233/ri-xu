@@ -1981,6 +1981,391 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
   .plan-slot-main{flex:1 1 100%}
 }
 @media print{.focus-board,.plan-modal{display:none!important}}
+
+/* ===== style block 8 ===== */
+/* Delight · themes, focus timer, rhythm, achievements, quick reschedule */
+body{
+  --hero-a:#f1e0cc;--hero-b:#e7cfb5;--hero-c:#d9b791;
+  --hero-ink:#3a2a1f;--hero-muted:#7a5e45;--hero-soft:#654e3b;--hero-contrast:#a84830;
+  --hero-accent:#a94f35;--hero-accent-ring:rgba(169,79,53,.12);
+  --hero-border:rgba(132,92,58,.14);--hero-line:rgba(96,64,40,.17);--hero-sheen:rgba(96,64,40,.18);
+  --hero-ring1:rgba(96,64,40,.035);--hero-ring2:rgba(96,64,40,.022);
+  --hero-shadow:0 24px 54px rgba(120,86,58,.16);--hero-orb-a:#f8ebda;--hero-orb-b:#e3c7a9;
+  --sel-a:#a94f36;--sel-b:#933f29;--sel-border:#8e3b26;--sel-shadow:0 14px 28px rgba(140,65,44,.24);
+  --btn-a:#aa5036;--btn-b:#98412b;--btn-border:#8e3b26;--btn-a-h:#9c462f;--btn-b-h:#893724;
+  --tip-a:#ecd8c1;--tip-b:#dfc2a3;--tip-ink:#3c2c20;--tip-muted:#6f5945;--tip-label:#8a6c53;--tip-link:#8e3c27;
+  --toast-a:#5a4637;--toast-b:#46352a;
+  transition:background-color .35s var(--ease),color .35s var(--ease);
+}
+body[data-theme="sage"]{
+  --paper:#eef0e7;--paper-deep:#e4e8dc;--surface:#f8f9f2;--surface-2:#f1f4eb;--surface-3:#fcfcf6;
+  --ink:#1e2820;--ink-2:#465248;--muted:#7e8b7d;--muted-2:#a1ab9e;--line:#d8dfd4;--line-soft:#e6ebe2;
+  --accent:#5c7b63;--accent-deep:#486650;--accent-soft:#dbe7db;--green:#426a51;--green-soft:#dfeadf;
+  --amber:#977c35;--amber-soft:#f1e6c9;--danger:#a5483a;--danger-soft:#f4dfda;
+  --hero-a:#e8ecdf;--hero-b:#d8e0d0;--hero-c:#c4d3c3;
+  --hero-ink:#263127;--hero-muted:#5f7562;--hero-soft:#4d604f;--hero-contrast:#486650;
+  --hero-accent:#5c7b63;--hero-accent-ring:rgba(92,123,99,.14);
+  --hero-border:rgba(74,100,78,.18);--hero-line:rgba(70,95,74,.18);--hero-sheen:rgba(70,95,74,.18);
+  --hero-ring1:rgba(70,95,74,.04);--hero-ring2:rgba(70,95,74,.025);
+  --hero-shadow:0 24px 54px rgba(64,86,66,.15);--hero-orb-a:#eef4e9;--hero-orb-b:#cddcc9;
+  --sel-a:#5c7b63;--sel-b:#486650;--sel-border:#3f5947;--sel-shadow:0 14px 28px rgba(64,86,66,.24);
+  --btn-a:#5c7b63;--btn-b:#486650;--btn-border:#3f5947;--btn-a-h:#4d6a55;--btn-b-h:#3d5747;
+  --tip-a:#dfe7d7;--tip-b:#c8d7c4;--tip-ink:#263127;--tip-muted:#5f705f;--tip-label:#6c826f;--tip-link:#486650;
+  --toast-a:#4c5b4d;--toast-b:#37443a;
+}
+body[data-theme="dusk"]{
+  --paper:#f4ebee;--paper-deep:#ebe0e5;--surface:#fbf7f6;--surface-2:#f6edef;--surface-3:#fffcfa;
+  --ink:#2c2024;--ink-2:#57444b;--muted:#95808a;--muted-2:#b19da6;--line:#e3d3da;--line-soft:#eee2e7;
+  --accent:#b35873;--accent-deep:#98445f;--accent-soft:#f0d7df;--green:#5f7062;--green-soft:#e6ece4;
+  --amber:#a67a48;--amber-soft:#f2e5d5;--danger:#a9474b;--danger-soft:#f4dcdd;
+  --hero-a:#f4e4e9;--hero-b:#ead2da;--hero-c:#dbbcc9;
+  --hero-ink:#34242b;--hero-muted:#886471;--hero-soft:#6e4e5b;--hero-contrast:#98445f;
+  --hero-accent:#b35873;--hero-accent-ring:rgba(179,88,115,.14);
+  --hero-border:rgba(140,95,110,.18);--hero-line:rgba(120,80,95,.18);--hero-sheen:rgba(120,80,95,.18);
+  --hero-ring1:rgba(120,80,95,.04);--hero-ring2:rgba(120,80,95,.025);
+  --hero-shadow:0 24px 54px rgba(118,76,92,.15);--hero-orb-a:#fbf0f3;--hero-orb-b:#e5cbd4;
+  --sel-a:#b35873;--sel-b:#98445f;--sel-border:#8f3f58;--sel-shadow:0 14px 28px rgba(120,60,82,.22);
+  --btn-a:#b35873;--btn-b:#98445f;--btn-border:#8f3f58;--btn-a-h:#9e4964;--btn-b-h:#843b52;
+  --tip-a:#f1dde4;--tip-b:#e5cbd6;--tip-ink:#34242b;--tip-muted:#6e4e5b;--tip-label:#8a6675;--tip-link:#98445f;
+  --toast-a:#5a4650;--toast-b:#47353e;
+}
+.hero{
+  background:linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 50%,var(--hero-c) 100%);
+  border-color:var(--hero-border);color:var(--hero-ink);box-shadow:var(--hero-shadow),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.hero::before{border-color:var(--hero-border);box-shadow:0 0 0 28px var(--hero-ring1),0 0 0 62px var(--hero-ring2)}
+.hero::after{background:linear-gradient(90deg,transparent,var(--hero-sheen),transparent)}
+.hero-month-line,.hero-weekno{color:var(--hero-muted)}
+.hero-month-line .line{background:var(--hero-line)}
+.hero-day{color:var(--hero-ink);text-shadow:0 8px 26px rgba(0,0,0,.08)}
+.hero-weekday{color:var(--hero-ink)}
+.hero-copy{border-left-color:var(--hero-line)}
+.hero .eyebrow{color:var(--hero-muted)}
+.hero .eyebrow .eyebrow-dot{background:var(--hero-accent);box-shadow:0 0 0 4px var(--hero-accent-ring)}
+.hero-copy h1{color:var(--hero-ink)}
+.hero-copy h1 em{color:var(--hero-contrast)}
+.hero-sub{color:var(--hero-soft)}
+.hero-sub strong{color:var(--hero-ink)}
+.mini-stat span{color:var(--hero-muted)}
+.mini-stat b,.progress-orb-inner b{color:var(--hero-ink)}
+.mini-stat b small,.progress-orb-inner span{color:var(--hero-muted)}
+.progress-orb{background:conic-gradient(var(--hero-accent) calc(var(--p) * 1%),rgba(255,255,255,.5) 0)}
+.progress-orb::after{background:radial-gradient(circle at 34% 28%,var(--hero-orb-a),var(--hero-orb-b))}
+.focus-strip{border-color:var(--hero-line);background:rgba(255,255,255,.3);color:var(--hero-soft)}
+.focus-label{background:var(--hero-accent);color:#fff8ec}
+.focus-text b{color:var(--hero-ink)}
+.focus-btn{color:var(--hero-contrast)}
+.focus-btn:hover{color:var(--hero-contrast);opacity:.8}
+.day-cell.is-selected{background:linear-gradient(180deg,var(--sel-a) 0%,var(--sel-b) 100%);border-color:var(--sel-border);box-shadow:var(--sel-shadow)}
+.day-cell.is-selected:hover{background:linear-gradient(180deg,var(--sel-a) 0%,var(--sel-b) 100%);filter:brightness(1.04)}
+.cal-day.selected{background:var(--sel-a);color:#fffaf0}
+.btn-dark{background:linear-gradient(180deg,var(--btn-a),var(--btn-b));border-color:var(--btn-border);box-shadow:0 8px 18px rgba(80,50,40,.18)}
+.btn-dark:hover{background:linear-gradient(180deg,var(--btn-a-h),var(--btn-b-h));border-color:var(--btn-border)}
+.course-pill.is-active{background:var(--sel-a);border-color:var(--sel-border);color:#fff8ec}
+.tip-card{background:linear-gradient(145deg,var(--tip-a),var(--tip-b));color:var(--tip-ink);border-color:var(--hero-border);box-shadow:0 16px 34px rgba(80,60,40,.12)}
+.tip-card::after{border-color:var(--hero-border);box-shadow:0 0 0 22px var(--hero-ring1),0 0 0 44px var(--hero-ring2)}
+.tip-card .section-label{color:var(--tip-label)}
+.tip-card h3{color:var(--tip-ink)}
+.tip-card p{color:var(--tip-muted)}
+.tip-link{color:var(--tip-link)}
+.toast{background:linear-gradient(135deg,var(--toast-a),var(--toast-b));box-shadow:0 18px 40px rgba(40,30,22,.28)}
+.top-theme{color:var(--muted)}
+
+/* 今日节奏 */
+.rhythm-today{
+  margin-top:15px;padding:15px 18px 14px;border:1px solid var(--line-soft);border-radius:19px;
+  background:linear-gradient(160deg,var(--surface-3),var(--surface-2));box-shadow:var(--shadow-sm);
+  animation:rise .5s .04s var(--ease) both;
+}
+.rhythm-today-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:9px}
+.rhythm-today-head h2{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.2;margin:1px 0 0}
+.rhythm-hint{color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhythm-track{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:thin}
+.rhythm-item{
+  flex:0 0 auto;width:228px;display:flex;align-items:center;gap:9px;padding:9px 11px;
+  border:1px solid var(--line-soft);border-radius:13px;background:linear-gradient(135deg,var(--rhythm-bg),var(--surface-3));
+  color:var(--ink);text-align:left;transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease);
+}
+.rhythm-item:hover{transform:translateY(-2px);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.rhythm-item.is-now{border-color:var(--rhythm-fg);box-shadow:0 0 0 2px color-mix(in srgb,var(--rhythm-fg) 16%,transparent)}
+.rhythm-item.is-past,.rhythm-item.is-done{opacity:.58}
+.rhythm-item.is-next{border-color:color-mix(in srgb,var(--rhythm-fg) 55%,var(--line-soft))}
+.rhythm-time{display:flex;flex-direction:column;flex:none;font-variant-numeric:tabular-nums;line-height:1.25}
+.rhythm-time b{font-size:11.5px;font-weight:800;color:var(--ink)}
+.rhythm-time small{font-size:9px;color:var(--muted)}
+.rhythm-dot{width:8px;height:8px;border-radius:50%;background:var(--rhythm-fg);flex:none}
+.rhythm-main{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.35}
+.rhythm-main b{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhythm-main small{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhythm-state{flex:none;font-size:8.5px;color:var(--muted);text-align:right;line-height:1.4}
+.rhythm-item.is-now .rhythm-state{color:var(--rhythm-fg);font-weight:800}
+.rhythm-empty{
+  flex:1;min-height:64px;display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px dashed var(--line);border-radius:13px;
+  color:var(--muted);font-size:10.5px;flex-wrap:wrap;
+}
+.rhythm-empty b{font-family:var(--serif);font-family:var(--serif);font-size:16px;font-weight:500;color:var(--ink)}
+.rhythm-empty span{min-width:120px;flex:1}
+.rhythm-empty .text-btn{flex:none;color:var(--accent)}
+
+/* 复盘里的自动小结之外，再给一点本周成就 */
+.review-achievements{
+  margin:13px 0 4px;padding:14px 15px 13px;border:1px solid var(--line-soft);border-radius:15px;
+  background:linear-gradient(150deg,var(--surface-2),var(--surface-3));
+}
+.achievements-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.achievements-head h2{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.25;margin:0}
+.achievements-head>span{font-size:9.5px;color:var(--muted);white-space:nowrap}
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:7px}
+.achievement{
+  display:flex;align-items:flex-start;gap:8px;padding:9px 9px;border:1px dashed var(--line);border-radius:11px;
+  background:rgba(255,253,248,.42);opacity:.58;transition:opacity .35s var(--ease),transform .25s var(--ease),border-color .25s var(--ease);
+}
+.achievement.is-unlocked{opacity:1;border-style:solid;border-color:var(--line-soft);background:var(--surface-3);box-shadow:0 4px 12px rgba(60,45,30,.05)}
+.achievement.is-unlocked:hover{transform:translateY(-2px)}
+.achievement-stamp{
+  width:27px;height:27px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--paper-deep);color:var(--muted);font-size:13px;line-height:1;
+  transition:transform .4s var(--ease),background .4s var(--ease),color .4s var(--ease);
+}
+.achievement.is-unlocked .achievement-stamp{background:var(--accent);color:#fff8ec;transform:rotate(-7deg);animation:stampPop .55s .1s var(--ease) both}
+.achievement b{display:block;font-size:11px;font-weight:750;line-height:1.35}
+.achievement p{margin:2px 0 3px;font-size:9px;line-height:1.5;color:var(--muted)}
+.achievement small{font-size:8px;color:var(--accent);font-weight:700}
+
+/* 任务卡快捷操作 */
+.task-quick{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}
+.task-quick-btn{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid var(--line-soft);border-radius:999px;
+  background:var(--surface-2);color:var(--muted);font-size:9px;line-height:1.2;transition:border-color .2s,color .2s,background .2s,transform .2s var(--ease);
+}
+.task-quick-btn svg{width:11px;height:11px}
+.task-quick-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface-3);transform:translateY(-1px)}
+.task.just-done{animation:taskGlow .85s var(--ease) both}
+
+/* 专注计时 */
+.focus-duration{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.focus-duration-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:13px 8px 11px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface-3);color:var(--ink);
+  font-family:var(--serif);font-size:24px;line-height:1.1;transition:all .22s var(--ease);
+}
+.focus-duration-btn small{font-family:var(--sans);font-size:8.5px;color:var(--muted);letter-spacing:.08em}
+.focus-duration-btn.is-active{background:var(--ink);border-color:var(--ink);color:#fff8ec;transform:translateY(-1px);box-shadow:0 8px 18px rgba(40,30,22,.15)}
+.focus-duration-btn.is-active small{color:rgba(255,248,236,.62)}
+.focus-dialog-hint{margin:0;font-size:9.5px;line-height:1.7;color:var(--muted)}
+.focus-timer-bar{
+  position:fixed;z-index:72;left:50%;bottom:22px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:11px;max-width:calc(100vw - 28px);padding:9px 12px 9px 9px;
+  background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 18px 46px rgba(50,35,22,.18);backdrop-filter:blur(12px);
+  animation:focusBarIn .35s var(--ease) both;
+}
+.focus-timer-ring{
+  --p:0;width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--accent) calc(var(--p) * 1%),var(--line-soft) 0);
+}
+.focus-timer-ring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--surface-3)}
+.focus-timer-ring span{position:relative;z-index:1;font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.focus-timer-copy{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.focus-timer-copy strong{font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.focus-timer-copy span{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.focus-timer-actions{display:flex;align-items:center;gap:5px;flex:none}
+.focus-timer-actions .btn{padding:6px 9px;min-height:28px;font-size:9px;border-radius:9px}
+
+/* 快捷改期 */
+.reschedule-options{display:flex;flex-direction:column;gap:8px;min-height:70px}
+.reschedule-option{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:11px 12px;
+  border:1px solid var(--line-soft);border-radius:13px;background:var(--surface-3);text-align:left;
+  transition:border-color .2s,transform .2s var(--ease),box-shadow .2s var(--ease);
+}
+.reschedule-option:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.ro-when{display:flex;flex-direction:column;gap:1px}
+.ro-when b{font-size:9.5px;color:var(--accent);letter-spacing:.06em}
+.ro-when strong{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.ro-sub{font-size:9px;color:var(--muted);grid-column:1}
+.ro-go{grid-column:2;grid-row:1/3;align-self:center;font-size:9.5px;font-weight:750;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:6px 9px;white-space:nowrap}
+.reschedule-empty{padding:20px 14px;border:1px dashed var(--line);border-radius:13px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}
+
+/* 外观与提示音 */
+.theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.theme-choice{
+  padding:8px;border:1px solid var(--line);border-radius:13px;background:var(--surface-3);text-align:left;
+  display:flex;flex-direction:column;gap:2px;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease);
+}
+.theme-choice:hover{transform:translateY(-1px)}
+.theme-choice.is-active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.theme-swatch{display:flex;height:38px;border-radius:9px;overflow:hidden;border:1px solid rgba(70,50,30,.12);margin-bottom:4px}
+.theme-swatch i{flex:1;display:block}
+.theme-choice[data-theme-choice="paper"] .theme-swatch i:nth-child(1){background:#e7cfb5}
+.theme-choice[data-theme-choice="paper"] .theme-swatch i:nth-child(2){background:#f3eee4}
+.theme-choice[data-theme-choice="paper"] .theme-swatch i:nth-child(3){background:#c04b2e}
+.theme-choice[data-theme-choice="sage"] .theme-swatch i:nth-child(1){background:#d8e0d0}
+.theme-choice[data-theme-choice="sage"] .theme-swatch i:nth-child(2){background:#eef0e7}
+.theme-choice[data-theme-choice="sage"] .theme-swatch i:nth-child(3){background:#5c7b63}
+.theme-choice[data-theme-choice="dusk"] .theme-swatch i:nth-child(1){background:#e8d2da}
+.theme-choice[data-theme-choice="dusk"] .theme-swatch i:nth-child(2){background:#f4ebee}
+.theme-choice[data-theme-choice="dusk"] .theme-swatch i:nth-child(3){background:#b35873}
+.theme-choice b{font-size:10.5px;font-weight:750}
+.theme-choice>span:last-child{font-size:8px;color:var(--muted)}
+.sound-row{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border:1px solid var(--line-soft);border-radius:12px;
+  background:var(--surface-2);cursor:pointer;
+}
+.sound-row input{width:15px;height:15px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.sound-row b{display:block;font-size:10.5px;font-weight:750}
+.sound-row small{display:block;font-size:9px;line-height:1.6;color:var(--muted)}
+
+/* 完成时的小亮点 */
+.spotlight-layer{position:fixed;inset:0;z-index:82;pointer-events:none;overflow:hidden}
+.spotlight-layer i{
+  position:absolute;left:var(--x);top:18%;width:7px;height:10px;border-radius:2px;opacity:0;
+  animation:confettiFall 1.3s var(--delay) var(--ease) forwards;
+}
+.spotlight-stamp{
+  position:fixed;left:50%;top:23%;transform:translate(-50%,-50%) rotate(-3deg);
+  padding:13px 21px;border:1px solid var(--line);border-radius:16px;background:var(--surface-3);
+  box-shadow:0 18px 40px rgba(50,35,22,.18);text-align:center;animation:stampFloat 1.8s var(--ease) both;
+}
+.spotlight-stamp b{display:block;font-family:var(--serif);font-size:21px;font-weight:500;color:var(--accent);line-height:1.25}
+.spotlight-stamp span{display:block;font-size:9.5px;color:var(--muted);margin-top:3px}
+
+@keyframes taskGlow{
+  0%{box-shadow:0 0 0 0 rgba(192,75,46,.32);background:var(--surface-3)}
+  45%{box-shadow:0 0 0 8px rgba(192,75,46,.08);background:color-mix(in srgb,var(--green-soft) 70%,var(--surface-3))}
+  100%{box-shadow:0 0 0 0 rgba(192,75,46,0);background:var(--surface-3)}
+}
+@keyframes stampPop{0%{transform:scale(.45) rotate(-18deg)}55%{transform:scale(1.12) rotate(-5deg)}100%{transform:scale(1) rotate(-7deg)}}
+@keyframes confettiFall{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(0) scale(.7)}
+  14%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--dx,0),calc(var(--dy,140px) + 100px),0) rotate(var(--rot,180deg)) scale(1)}
+}
+@keyframes stampFloat{
+  0%{opacity:0;transform:translate(-50%,-38%) scale(.82) rotate(-6deg)}
+  16%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+  72%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-64%) scale(.98) rotate(-1deg)}
+}
+@keyframes focusBarIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media (max-width:1180px){
+  .top-theme{display:none}
+}
+@media (max-width:760px){
+  .rhythm-today{margin-top:11px;padding:12px 13px 11px;border-radius:15px}
+  .rhythm-today-head h2{font-size:18px}
+  .rhythm-item{width:210px}
+  .rhythm-empty{padding:10px}
+  .review-achievements{padding:12px 12px 11px}
+  .achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .achievement p{font-size:8.5px}
+  .theme-choice>span:last-child{font-size:7.5px}
+  .focus-timer-bar{left:9px;right:9px;bottom:86px;transform:none;max-width:none;max-width:none;border-radius:19px;padding:8px 9px}
+  .focus-timer-bar[hidden]{display:none}
+  .focus-timer-copy strong,.focus-timer-copy span{max-width:120px}
+  .focus-timer-actions{gap:3px}
+  .focus-timer-actions .btn{padding:6px 7px;font-size:8.5px}
+  .top-theme{display:none}
+  .spotlight-stamp{top:20%}
+}
+@media (max-width:390px){
+  .focus-timer-copy{display:none}
+  .focus-timer-bar{gap:7px;border-radius:16px}
+}
+@media print{
+  .top-theme,.rhythm-today,.task-quick,.focus-timer-bar,.spotlight-layer,.focus-dialog,.reschedule-dialog,.appearance-dialog{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .rhythm-today,.rhythm-item,.task-quick-btn,.achievement,.theme-choice,.focus-duration-btn,.focus-timer-bar,.spotlight-stamp{animation:none!important;transition:none!important;transform:none!important}
+  .spotlight-layer{display:none}
+}
+
+/* --- v8: drag & swipe interactions --- */
+.task[draggable="true"]{cursor:grab}
+.task.is-dragging{opacity:.42;transform:scale(.99)}
+.task.is-swiping{transition:none!important;position:relative;z-index:2;box-shadow:0 14px 34px rgba(70,50,35,.16);will-change:transform}
+.day-cell.is-drop-target,.cal-day.is-drop-target{outline:2px dashed var(--accent);outline-offset:2px;background:rgba(181,90,63,.1)}
+.focus-card.is-picked{animation:pickedPulse .95s var(--ease) both}
+@keyframes pickedPulse{
+  0%{transform:translateY(0) scale(1)}
+  35%{transform:translateY(-3px) scale(1.015);box-shadow:0 0 0 2px rgba(181,90,63,.35),0 18px 40px rgba(70,50,35,.12)}
+  100%{transform:translateY(0) scale(1);box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .focus-card.is-picked{animation:none}
+}
+
+/* --- v9: motion polish --- */
+.view-panel{will-change:opacity,transform}
+.view-enter{animation:viewInForward .46s cubic-bezier(.2,.8,.2,1) both}
+.view-enter-back{animation:viewInBack .46s cubic-bezier(.2,.8,.2,1) both}
+@keyframes viewInForward{
+  from{opacity:0;transform:translate3d(0,14px,0) scale(.992)}
+  to{opacity:1;transform:none}
+}
+@keyframes viewInBack{
+  from{opacity:0;transform:translate3d(0,-10px,0) scale(.994)}
+  to{opacity:1;transform:none}
+}
+.view-tab{
+  transition:background .22s var(--ease),color .22s var(--ease),
+    transform .26s cubic-bezier(.2,.85,.25,1.15),box-shadow .22s var(--ease);
+}
+.view-tab:active{transform:scale(.94)}
+.view-tab.is-active{transform:translateY(-1px)}
+.bottom-tab{
+  transition:background .22s var(--ease),color .22s var(--ease),
+    transform .24s cubic-bezier(.2,.85,.25,1.15);
+}
+.bottom-tab:active{transform:scale(.93)}
+.bottom-tab.is-active{transform:translateY(-1px)}
+
+.task,.focus-card,.day-cell,.memo-sticky,.course-card,.ddl-item,.cal-day{
+  -webkit-tap-highlight-color:transparent;
+}
+.task:active:not(.is-dragging):not(.is-swiping),
+.focus-card:active,.day-cell:active,.memo-sticky:active,.course-card:active{
+  transform:translateY(0) scale(.985);
+  transition-duration:.1s;
+}
+
+@media (min-width:761px){
+  dialog[open]{animation:modalPop .34s cubic-bezier(.16,.84,.3,1) both}
+  dialog[open] .modal-head{animation:dialogPiece .32s .02s cubic-bezier(.2,.8,.2,1) both}
+  dialog[open] .modal-body{animation:dialogPiece .36s .05s cubic-bezier(.2,.8,.2,1) both}
+  dialog[open] .modal-foot{animation:dialogPiece .32s .08s cubic-bezier(.2,.8,.2,1) both}
+}
+@media (max-width:760px){
+  dialog[open]{animation:sheetIn .38s cubic-bezier(.16,.84,.3,1) both}
+  dialog[open] .modal-shell{animation:sheetRise .44s .02s cubic-bezier(.16,.84,.3,1) both}
+}
+@keyframes modalPop{
+  from{opacity:0;transform:translateY(16px) scale(.96)}
+  to{opacity:1;transform:none}
+}
+@keyframes dialogPiece{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+@keyframes sheetRise{
+  from{opacity:.6;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .view-panel,.view-enter,.view-enter-back,
+  dialog[open],dialog[open] .modal-shell,
+  dialog[open] .modal-head,dialog[open] .modal-body,dialog[open] .modal-foot{
+    animation:none!important;
+  }
+  .view-tab,.bottom-tab,.task,.focus-card,.day-cell,.memo-sticky,.course-card{
+    transition:none!important;
+  }
+  .task:active,.focus-card:active,.day-cell:active,.memo-sticky:active,.course-card:active{
+    transform:none!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -2017,6 +2402,9 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       </button>
       <button class="icon-btn top-sync" id="syncBtn" type="button" title="GitHub 云同步" aria-label="GitHub 云同步">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a4 4 0 0 0-7.6-1.6A5 5 0 1 0 7 18h10a3 3 0 0 0 1-5.8Z"/><path d="M12 12v5m-2-2 2 2 2-2"/></svg>
+      </button>
+      <button class="icon-btn top-theme" id="appearanceBtn" type="button" title="外观与提示音" aria-label="外观与提示音">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
       </button>
       <button class="btn btn-outline" id="exportBtn" type="button" title="导出 / 手机查看">
         <svg class="export-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v6m-2.3-2.3L12 13l2.3-2.3M10.5 18h3"/></svg>
@@ -2101,11 +2489,24 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
         </div>
         <div class="focus-board-tools">
           <button type="button" class="btn btn-ghost btn-sm" id="focusRefresh">换一组</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="focusRandomBtn">抽一件</button>
           <button type="button" class="btn btn-outline btn-sm" id="planOpenBtn">帮我排时间</button>
           <button type="button" class="btn btn-outline btn-sm" id="weekPlanOpenBtn">排一周</button>
         </div>
       </div>
       <div class="focus-cards" id="focusList"></div>
+    </section>
+
+    <section class="rhythm-today" id="todayRhythm" aria-label="今日节奏">
+      <div class="rhythm-today-head">
+        <div>
+          <p class="section-label">DAY RHYTHM</p>
+          <h2 id="rhythmTitle">今天的节奏</h2>
+        </div>
+        <span class="rhythm-hint" id="rhythmHint"></span>
+      </div>
+      <div class="rhythm-track" id="rhythmTrack"></div>
+      <div class="rhythm-detail" id="rhythmDetail" hidden></div>
     </section>
 
     <div class="content-grid">
@@ -2258,6 +2659,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       </div>
     </div>
     <div class="review-banner" id="reviewReminder" hidden></div>
+    <section class="review-achievements" id="reviewAchievements" hidden aria-label="本周成就"></section>
     <div id="reviewContent"></div>
   </section>
 
@@ -2282,7 +2684,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       <div>
         <p class="section-label">SEMESTER SCHEDULE</p>
         <h1>学期课表</h1>
-      <p class="rhythm-sub" id="scheduleSub">示例学期 · 第 1 周从 3 月 1 日开始</p>
+        <p class="rhythm-sub" id="scheduleSub">示例学期 · 第 1 周从 3 月 1 日开始</p>
       </div>
       <div class="rhythm-head-actions">
         <button type="button" class="btn btn-outline" id="semesterBtn">学期设置</button>
@@ -2522,7 +2924,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
         </label>
         <label class="field" for="fClassRoom">
           <span class="field-label">教室 <span class="optional">（可选）</span></span>
-        <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：综合楼 C506">
+          <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：综合楼 C506">
         </label>
         <label class="field" for="fClassStart">
           <span class="field-label">开始节次</span>
@@ -2649,6 +3051,10 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
         <button type="button" id="syncBtnInline">GitHub 云同步设置</button>
         <span>用 Secret Gist 在电脑和手机之间同步；Token 只保存在本机浏览器。</span>
       </div>
+      <div class="import-row">
+        <button type="button" id="appearanceBtnInline">外观与提示音</button>
+        <span>换一套配色，打开或关闭完成提示音。</span>
+      </div>
       <div class="pibb-log-wrap">
         <div class="pibb-log-head"><span>PIBB 同步记录</span><small>最近 6 条</small></div>
         <div id="pibbLog" class="pibb-log"></div>
@@ -2656,6 +3062,109 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     </div>
   </div>
 </dialog>
+
+<dialog class="modal modal-small focus-dialog" id="focusDialog">
+  <form class="modal-shell" id="focusForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label">FOCUS SESSION</p>
+        <h2>专注一会儿</h2>
+      </div>
+      <button type="button" class="modal-close" id="focusClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="plan-intro" id="focusDialogSub">选一小段时间，先只做这一件事。</p>
+      <div class="focus-duration" id="focusMinutes" role="radiogroup" aria-label="专注时长">
+        <button type="button" class="focus-duration-btn" data-focus-minutes="15" role="radio" aria-checked="false">15<small>分钟</small></button>
+        <button type="button" class="focus-duration-btn is-active" data-focus-minutes="25" role="radio" aria-checked="true">25<small>分钟</small></button>
+        <button type="button" class="focus-duration-btn" data-focus-minutes="45" role="radio" aria-checked="false">45<small>分钟</small></button>
+      </div>
+      <p class="focus-dialog-hint">计时只是陪你坐一会儿，不会修改任务状态。完成或结束后会记一笔专注记录。</p>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="focusCancel">取消</button>
+      <button type="submit" class="btn btn-dark" id="focusStartBtn">开始专注</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-small reschedule-dialog" id="rescheduleDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">QUICK RESCHEDULE</p>
+        <h2>改到什么时候</h2>
+      </div>
+      <button type="button" class="modal-close" id="rescheduleClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="plan-intro" id="rescheduleTitle">挑一个更合适的时间。</p>
+      <div class="reschedule-options" id="rescheduleOptions"></div>
+      <p class="plan-footnote">只给避开了课程和已有日程的时间；确认后才会改动任务时间，并可以撤销。</p>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="rescheduleCancel">取消</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal modal-small appearance-dialog" id="appearanceDialog">
+  <form class="modal-shell" id="appearanceForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label">LOOK &amp; SOUND</p>
+        <h2>外观与提示音</h2>
+      </div>
+      <button type="button" class="modal-close" id="appearanceClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="plan-intro">选一套看久了舒服的配色。只改变颜色，不改动任何数据。</p>
+      <div class="theme-grid" id="themeChoices" role="group" aria-label="主题配色">
+        <button type="button" class="theme-choice is-active" data-theme-choice="paper" aria-pressed="true">
+          <span class="theme-swatch"><i></i><i></i><i></i></span>
+          <b>纸白</b><span>暖陶土 · 日常</span>
+        </button>
+        <button type="button" class="theme-choice" data-theme-choice="sage" aria-pressed="false">
+          <span class="theme-swatch"><i></i><i></i><i></i></span>
+          <b>苔绿</b><span>安静 · 留白</span>
+        </button>
+        <button type="button" class="theme-choice" data-theme-choice="dusk" aria-pressed="false">
+          <span class="theme-swatch"><i></i><i></i><i></i></span>
+          <b>暮粉</b><span>柔和 · 傍晚</span>
+        </button>
+      </div>
+      <label class="sound-row" for="soundToggle">
+        <input type="checkbox" id="soundToggle">
+        <span><b>完成提示音</b><small>完成任务或专注结束时，播放一小段轻提示音。默认关闭。</small></span>
+      </label>
+      <label class="sound-row" for="swipeToggle">
+        <input type="checkbox" id="swipeToggle">
+        <span><b>手机滑动快捷操作</b><small>右滑完成任务、左滑改期，默认开启；桌面端可直接把任务卡拖到周条日期。</small></span>
+      </label>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-dark" id="appearanceDone">好了</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="focus-timer-bar" id="focusTimerBar" hidden>
+  <div class="focus-timer-ring" id="focusTimerRing"><span id="focusTimerTime">25:00</span></div>
+  <div class="focus-timer-copy">
+    <strong id="focusTimerTitle">专注中</strong>
+    <span id="focusTimerSub">先只做这一件事。</span>
+  </div>
+  <div class="focus-timer-actions">
+    <button type="button" class="btn btn-outline btn-sm" id="focusPause">暂停</button>
+    <button type="button" class="btn btn-dark btn-sm" id="focusDone">完成</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="focusStop">放弃</button>
+  </div>
+</div>
+
+<div class="spotlight-layer" id="spotlightLayer" aria-live="polite"></div>
 
 <dialog class="modal modal-small" id="memoDialog">
   <form class="modal-shell" id="memoForm" novalidate>
@@ -3102,6 +3611,8 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
   const CLASS_KEY = STORAGE_KEY + '.classes';
   const SEMESTER_KEY = STORAGE_KEY + '.semester';
   const MATERIAL_KEY = STORAGE_KEY + '.materials';
+  const FOCUS_KEY = STORAGE_KEY + '.focus-sessions';
+  const DELIGHT_KEY = STORAGE_KEY + '.delight';
   const SCHEMA_KEY = STORAGE_KEY + '.schema';
   const SCHEMA_VERSION = 5;
   const RIXU_STORAGE = (function(){
@@ -3128,6 +3639,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
   const els = {};
   let tasks = [];
   let memos = [];
+  let focusSessions = [];
   let editingMemoId = null;
   let selectedDate = todayKey();
   let weekStart = startOfWeek(parseKey(selectedDate));
@@ -3390,6 +3902,26 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       if(!/^https?:$/.test(url.protocol)) return '';
       return url.href.slice(0,500);
     }catch(e){return '';}
+  }
+  function normalizeFocusSession(raw){
+    if(!raw||typeof raw!=='object') return null;
+    const minutes=Math.max(1,Math.min(240,Math.round(Number(raw.minutes)||0)));
+    if(!minutes) return null;
+    const startedAt=Number(raw.startedAt)||Date.now();
+    const endedAt=Number(raw.endedAt)||startedAt+minutes*60000;
+    return {
+      id:String(raw.id||('focus-'+startedAt+'-'+Math.random().toString(36).slice(2,7))),
+      taskId:String(raw.taskId||''),
+      taskTitle:String(raw.taskTitle||'').slice(0,120),
+      course:String(raw.course||'').slice(0,60),
+      minutes:minutes,
+      startedAt:startedAt,
+      endedAt:endedAt,
+      date:/^\d{4}-\d{2}-\d{2}$/.test(raw.date||'')?raw.date:toKey(new Date(startedAt)),
+      demo:!!raw.demo,
+      createdAt:Number(raw.createdAt)||startedAt,
+      updatedAt:Number(raw.updatedAt)||endedAt
+    };
   }
 
   /* ---------------- semester timetable & course hub data ---------------- */
@@ -3807,9 +4339,15 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       'fClassCourse','fClassWeekday','fClassRoom','fClassStart','fClassEnd','fClassWeeks','fClassTeacher',
       'deleteClass','cancelClass','saveClass','semesterDialog','semesterForm','closeSemesterModal',
       'fSemesterName','fSemesterStart','cancelSemester','courseDialog','courseTitle','courseSub','courseBody',
-      'closeCourseModal','fEstimate','focusBoard','focusList','focusHint','focusRefresh','planOpenBtn',
+      'closeCourseModal','fEstimate','focusBoard','focusList','focusHint','focusRefresh','focusRandomBtn','planOpenBtn',
       'planDialog','planClose','planCancel','planTask','planTaskMeta','planList',
-      'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList'
+      'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList',
+      'appearanceBtn','appearanceBtnInline','appearanceDialog','appearanceForm','appearanceClose','appearanceDone','soundToggle','swipeToggle','themeChoices',
+      'todayRhythm','rhythmTitle','rhythmHint','rhythmTrack','rhythmDetail',
+      'focusDialog','focusForm','focusDialogTitle','focusDialogSub','focusStartBtn','focusClose','focusCancel','focusMinutes',
+      'focusTimerBar','focusTimerRing','focusTimerTime','focusTimerTitle','focusTimerSub','focusPause','focusDone','focusStop',
+      'rescheduleDialog','rescheduleTitle','rescheduleOptions','rescheduleClose','rescheduleCancel',
+      'reviewAchievements','spotlightLayer'
     ].forEach(function(id){els[id]=document.getElementById(id);});
   }
 
@@ -4402,18 +4940,39 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
   }
   function renderRhythm(){
     renderTodayHabits();
+    renderTodayRhythm();
     if(currentView==='habits') renderHabits();
-    if(currentView==='review') renderReview();
+    if(currentView==='review'){
+      renderReview();
+      renderAchievements();
+    }
   }
+  let viewEnterTimer = null;
   function setView(view){
     if(['today','schedule','review','habits'].indexOf(view)<0) view='today';
     if(currentView==='review'&&view!=='review') saveReviewDraftNow(false);
+    const previousView=currentView;
+    const viewOrder={today:0,schedule:1,review:2,habits:3};
     currentView=view;
     document.body.dataset.view=view;
     if(els.todayView) els.todayView.hidden=view!=='today';
     if(els.scheduleView) els.scheduleView.hidden=view!=='schedule';
     if(els.reviewView) els.reviewView.hidden=view!=='review';
     if(els.habitsView) els.habitsView.hidden=view!=='habits';
+    const panels={today:els.todayView,schedule:els.scheduleView,review:els.reviewView,habits:els.habitsView};
+    Object.keys(panels).forEach(function(name){
+      const panel=panels[name];
+      if(panel) panel.classList.remove('view-enter','view-enter-back');
+    });
+    const activePanel=panels[view];
+    if(activePanel&&previousView!==view){
+      void activePanel.offsetWidth;
+      activePanel.classList.add(viewOrder[view]<viewOrder[previousView]?'view-enter-back':'view-enter');
+      window.clearTimeout(viewEnterTimer);
+      viewEnterTimer=window.setTimeout(function(){
+        activePanel.classList.remove('view-enter','view-enter-back');
+      },560);
+    }
     document.querySelectorAll('.view-tab,.bottom-tab').forEach(function(btn){
       const active=btn.dataset.view===view;
       btn.classList.toggle('is-active',active);
@@ -4887,6 +5446,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       const hasTask=tasks.some(function(t){return !t.demo;});
       els.focusList.innerHTML='<div class="focus-empty"><b>'+(hasTask?'今天的焦点已经清空':'还没有待办任务')+'</b>'+(hasTask?'做得很好，剩下的时间留给自己。':'添加一件小事，日序会帮你判断先做哪几件。')+'</div>';
       els.focusRefresh.hidden=true;
+      if(els.focusRandomBtn) els.focusRandomBtn.hidden=true;
       els.planOpenBtn.hidden=true;
       if(els.weekPlanOpenBtn) els.weekPlanOpenBtn.hidden=true;
       els.focusHint.textContent='按截止时间、优先级和预计耗时推荐。只是建议，不会自动改动任务。';
@@ -4894,6 +5454,10 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     }
     const maxOffset=candidates.length>3?Math.min(3,candidates.length-3):0;
     if(focusOffset>maxOffset) focusOffset=0;
+    els.focusRefresh.hidden=false;
+    if(els.focusRandomBtn) els.focusRandomBtn.hidden=false;
+    els.planOpenBtn.hidden=false;
+    if(els.weekPlanOpenBtn) els.weekPlanOpenBtn.hidden=false;
     const picks=candidates.slice(focusOffset,focusOffset+3);
     els.focusList.innerHTML=picks.map(function(task,index){
       const course=taskCourse(task);
@@ -4911,6 +5475,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
           '<div class="focus-actions">'+
             '<button type="button" class="text-btn" data-focus-view="'+escapeHTML(task.id)+'">查看</button>'+
             '<button type="button" class="btn btn-outline btn-sm" data-focus-plan="'+escapeHTML(task.id)+'">排时间</button>'+
+            '<button type="button" class="btn btn-outline btn-sm focus-start-mini" data-focus-task="'+escapeHTML(task.id)+'">专注</button>'+
           '</div>'+
         '</div>'+
       '</article>';
@@ -5339,7 +5904,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     }
     const extraHTML=extraParts.length?'<div class="task-extra">'+extraParts.join('')+'</div>':'';
     const bodyHTML=(task.body&&task.body.length>Math.max(180,(shownNote||'').length+30))?'<details class="task-body"><summary>展开完整正文</summary><p>'+escapeHTML(task.body)+'</p></details>':'';
-    return '<article class="task '+(task.done?'done':'')+'" data-task-id="'+escapeHTML(task.id)+'" style="--cat:'+cat.color+';--cat-bg:'+cat.bg+'">'+
+    return '<article class="task '+(task.done?'done':'')+'" data-task-id="'+escapeHTML(task.id)+'"'+(task.done?'':' draggable="true"')+' style="--cat:'+cat.color+';--cat-bg:'+cat.bg+'">'+
       '<button type="button" class="task-check" data-action="toggle" role="checkbox" aria-checked="'+(task.done?'true':'false')+'" aria-label="'+(task.done?'标记为未完成':'完成')+'：'+escapeHTML(task.title)+'">'+ICON.check+'</button>'+
       '<div class="task-main">'+
         '<div class="task-title-row"><span class="task-time">'+(task.done?timeText(task):timeText(task))+'</span><h3 class="task-title">'+escapeHTML(task.title)+'</h3>'+(task.priority>=2?'<span class="prio-mark '+(task.priority===3?'p3':'')+'" aria-hidden="true"></span>':'')+'</div>'+
@@ -5352,6 +5917,10 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
           '<span class="chip chip-ddl '+cls+'" title="截止：'+escapeHTML(dl)+'">'+escapeHTML(dl)+(task.done?'':' · '+escapeHTML(countdown))+'</span>'+
           (showReminder?'<span class="chip chip-bell" title="提前提醒">'+ICON.bell+escapeHTML(reminderShort(task.reminderMinutes))+'</span>':'')+
         '</div>'+
+        (!task.done?'<div class="task-quick">'+
+          '<button type="button" class="task-quick-btn" data-action="focus" data-focus-task="'+escapeHTML(task.id)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>专注</button>'+
+          '<button type="button" class="task-quick-btn" data-action="reschedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"/><path d="M4 20v-4h4"/></svg>改期</button>'+
+        '</div>':'')+
         (shownNote?'<p class="task-note" title="'+escapeHTML(shownNote)+'">'+escapeHTML(shownNote)+'</p>':'')+
         bodyHTML+
         extraHTML+
@@ -6331,8 +6900,9 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
         const normalizedReviews=incoming.reviews;
         const normalizedClasses=incoming.classes;
         const normalizedMaterials=incoming.materials;
+        const normalizedFocus=incoming.focusSessions;
         const rawSemester=incoming.semester;
-        if(!normalizedTasks.length&&!normalizedMemos.length&&!normalizedHabits.length&&!Object.keys(normalizedLogs).length&&!normalizedReviews.length&&!normalizedClasses.length&&!normalizedMaterials.length&&!rawSemester) throw new Error('没有有效内容');
+        if(!normalizedTasks.length&&!normalizedMemos.length&&!normalizedHabits.length&&!Object.keys(normalizedLogs).length&&!normalizedReviews.length&&!normalizedClasses.length&&!normalizedMaterials.length&&!normalizedFocus.length&&!rawSemester) throw new Error('没有有效内容');
         let added=0,updated=0,memoAdded=0,memoUpdated=0,habitAdded=0,habitUpdated=0,logCount=0,reviewAdded=0,reviewUpdated=0,classAdded=0,classUpdated=0,matAdded=0,matUpdated=0;
         normalizedTasks.forEach(function(task){
           const idx=tasks.findIndex(t=>t.id===task.id);
@@ -6381,6 +6951,11 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
           }else{courseMaterials.unshift(mat);matAdded++;}
           clearTombstone('materials',mat.id);
         });
+        normalizedFocus.forEach(function(session){
+          const idx=focusSessions.findIndex(function(s){return s.id===session.id;});
+          if(idx>=0){if(Number(session.updatedAt)>=Number(focusSessions[idx].updatedAt)) focusSessions[idx]=session;}
+          else focusSessions.push(session);
+        });
         if(rawSemester&&/^\d{4}-\d{2}-\d{2}$/.test(rawSemester.start||'')&&Number(rawSemester.updatedAt||0)>Number(semesterConfig.updatedAt||0)){
           semesterConfig={name:String(rawSemester.name||DEFAULT_SEMESTER.name).slice(0,50),start:rawSemester.start,updatedAt:Number(rawSemester.updatedAt)||Date.now()};
         }
@@ -6391,6 +6966,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
         if(normalizedReviews.length) saveReviews(true);
         if(normalizedClasses.length) saveClasses();
         if(normalizedMaterials.length) saveMaterials();
+        if(normalizedFocus.length) saveFocusSessions();
         if(rawSemester) saveSemester();
         renderAll();
         els.importFile.value='';
@@ -7062,7 +7638,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
   function memoStamp(memo){return Math.max(0,Number(memo&&memo.updatedAt)||Number(memo&&memo.createdAt)||0);}
   function habitStamp(habit){return Math.max(0,Number(habit&&habit.updatedAt)||Number(habit&&habit.createdAt)||0);}
   function reviewStamp(review){return Math.max(0,Number(review&&review.updatedAt)||Number(review&&review.createdAt)||0);}
-  function mergeSyncState(localTasks,localMemos,localTombs,remoteRaw,localHabits,localHabitLogs,localReviews,localClasses,localMaterials,localSemester){
+  function mergeSyncState(localTasks,localMemos,localTombs,remoteRaw,localHabits,localHabitLogs,localReviews,localClasses,localMaterials,localSemester,localFocusSessions){
     const remote=parseRemotePayload(remoteRaw);
     const tombs=mergeTombstones(localTombs,remote.tombstones);
     const taskMap=new Map();
@@ -7071,6 +7647,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     const reviewMap=new Map();
     const classMap=new Map();
     const materialMap=new Map();
+    const focusMap=new Map();
     const habitLogsOut={};
     const takeTask=function(task){
       if(!task||task.demo) return;
@@ -7166,18 +7743,23 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     materialMap.forEach(function(mat,id){
       if((Number(tombs.materials[id])||0)&&Math.max(0,Number(mat.updatedAt)||Number(mat.createdAt)||0)>(Number(tombs.materials[id])||0)) delete tombs.materials[id];
     });
+    const takeFocus=function(item){
+      if(!item) return;
+      const f=normalizeFocusSession(item);
+      if(!f) return;
+      const old=focusMap.get(f.id);
+      if(!old||Number(f.updatedAt||0)>=Number(old.updatedAt||0)) focusMap.set(f.id,f);
+    };
+    (localFocusSessions||[]).forEach(takeFocus);
+    (remote.focusSessions||[]).forEach(takeFocus);
     let semester=normalizeSemesterValue(localSemester);
     if(remote.semester&&Number(remote.semester.updatedAt||0)>Number(semester.updatedAt||0)) semester=remote.semester;
-    return {tasks:Array.from(taskMap.values()),memos:Array.from(memoMap.values()),habits:Array.from(habitMap.values()),habitLogs:habitLogsOut,reviews:Array.from(reviewMap.values()),classes:Array.from(classMap.values()),materials:Array.from(materialMap.values()),semester:semester,tombstones:tombs};
+    return {tasks:Array.from(taskMap.values()),memos:Array.from(memoMap.values()),habits:Array.from(habitMap.values()),habitLogs:habitLogsOut,reviews:Array.from(reviewMap.values()),classes:Array.from(classMap.values()),materials:Array.from(materialMap.values()),focusSessions:Array.from(focusMap.values()),semester:semester,tombstones:tombs};
   }
   function normalizeSemesterValue(raw){
     const value=raw&&typeof raw==='object'?raw:{};
     let name=String(value.name||DEFAULT_SEMESTER.name).slice(0,50);
     let start=/^\d{4}-\d{2}-\d{2}$/.test(value.start||'')?value.start:DEFAULT_SEMESTER.start;
-    if(start==='2026-08-31'&&name.indexOf('秋季学期')!==-1&&name.indexOf('2026-2027')!==-1){
-      name=DEFAULT_SEMESTER.name;
-      start=DEFAULT_SEMESTER.start;
-    }
     return {
       name:name,
       start:start,
@@ -7195,7 +7777,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     return stateSeedCache;
   }
   function normalizeState(raw){
-    const out={schemaVersion:SCHEMA_VERSION,tasks:[],memos:[],habits:[],habitLogs:{},reviews:[],classes:[],materials:[],semester:null,tombstones:emptyTombstones()};
+    const out={schemaVersion:SCHEMA_VERSION,tasks:[],memos:[],habits:[],habitLogs:{},reviews:[],classes:[],materials:[],focusSessions:[],semester:null,tombstones:emptyTombstones()};
     if(!raw) return out;
     if(Array.isArray(raw)){
       out.tasks=raw.map(normalizeTask).filter(Boolean);
@@ -7210,6 +7792,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     if(Array.isArray(src.reviews)) out.reviews=src.reviews.map(normalizeReview).filter(Boolean);
     if(Array.isArray(src.classes)) out.classes=src.classes.map(normalizeClass).filter(Boolean);
     if(Array.isArray(src.materials)) out.materials=src.materials.map(normalizeMaterial).filter(Boolean);
+    if(Array.isArray(src.focusSessions)) out.focusSessions=src.focusSessions.map(normalizeFocusSession).filter(Boolean);
     if(src.semester&&typeof src.semester==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(src.semester.start||'')){
       out.semester=normalizeSemesterValue(src.semester);
     }
@@ -7226,6 +7809,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       reviews:reviews,
       classes:classSchedule,
       materials:courseMaterials,
+      focusSessions:focusSessions,
       semester:semesterConfig,
       tombstones:tombstones
     };
@@ -7248,6 +7832,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       reviewCount:s.reviews.length,
       classCount:s.classes.length,
       materialCount:s.materials.length,
+      focusSessionCount:s.focusSessions.length,
       tasks:tasksOut,
       memos:s.memos,
       habits:s.habits,
@@ -7256,6 +7841,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       classes:s.classes,
       semester:s.semester||normalizeSemesterValue(null),
       materials:s.materials,
+      focusSessions:s.focusSessions,
       tombstones:s.tombstones
     };
   }
@@ -7264,6 +7850,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     return normalizeState(mergeSyncState(
       local.tasks,local.memos,local.tombstones,remoteRaw,
       local.habits,local.habitLogs,local.reviews,local.classes,local.materials,local.semester
+      ,local.focusSessions
     ));
   }
   function applyStateSnapshot(state,options){
@@ -7282,6 +7869,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     reviews=s.reviews;
     classSchedule=s.classes;
     courseMaterials=s.materials;
+    focusSessions=s.focusSessions;
     semesterConfig=normalizeSemesterValue(s.semester);
   }
   async function testSyncConnection(){
@@ -7340,9 +7928,10 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       const beforeReviews=JSON.stringify(reviews);
       const beforeClasses=JSON.stringify(classSchedule);
       const beforeMaterials=JSON.stringify(courseMaterials);
+      const beforeFocus=JSON.stringify(focusSessions);
       const beforeSemester=JSON.stringify(semesterConfig);
       applyStateSnapshot(merged,{keepDemo:true});
-      const changed=beforeTasks!==JSON.stringify(tasks)||beforeMemos!==JSON.stringify(memos)||beforeTombs!==JSON.stringify(tombstones)||beforeHabits!==JSON.stringify(habits)||beforeLogs!==JSON.stringify(habitLogs)||beforeReviews!==JSON.stringify(reviews)||beforeClasses!==JSON.stringify(classSchedule)||beforeMaterials!==JSON.stringify(courseMaterials)||beforeSemester!==JSON.stringify(semesterConfig);
+      const changed=beforeTasks!==JSON.stringify(tasks)||beforeMemos!==JSON.stringify(memos)||beforeTombs!==JSON.stringify(tombstones)||beforeHabits!==JSON.stringify(habits)||beforeLogs!==JSON.stringify(habitLogs)||beforeReviews!==JSON.stringify(reviews)||beforeClasses!==JSON.stringify(classSchedule)||beforeMaterials!==JSON.stringify(courseMaterials)||beforeFocus!==JSON.stringify(focusSessions)||beforeSemester!==JSON.stringify(semesterConfig);
       if(changed){
         saveTasks(true);
         saveMemos(true);
@@ -7351,6 +7940,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
         saveReviews(true);
         saveClasses();
         saveMaterials();
+        saveFocusSessions();
         saveSemester();
         saveTombstones();
         renderAll();
@@ -7631,6 +8221,8 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       const task=tasks.find(t=>t.id===id);
       if(!task) return;
       if(actionEl.dataset.action==='toggle'){
+        const wasDone=task.done;
+        const wasCompletedAt=task.completedAt;
         task.done=!task.done;
         task.completedAt=task.done?Date.now():null;
         task.updatedAt=Date.now();
@@ -7639,12 +8231,13 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
         if(task.done) next=ensureNextOccurrence(task);
         saveTasks();
         renderAll();
-        if(task.done){
-          if(next) showToast('完成一件','下一次已排到 '+mdLabel(parseKey(next.date))+'。',{icon:'check',duration:3200});
-          else showToast('完成一件','「'+task.title+'」完成了，辛苦了。',{icon:'check',duration:3000});
-        }
+        if(typeof afterTaskToggled==='function') afterTaskToggled(task,wasDone,wasCompletedAt,next);
       }else if(actionEl.dataset.action==='edit'){
         openTaskModal(task);
+      }else if(actionEl.dataset.action==='reschedule'){
+        openRescheduleDialog(task.id);
+      }else if(actionEl.dataset.action==='focus'){
+        openFocusDialog(task.id);
       }else if(actionEl.dataset.action==='delete'){
         askConfirm({title:'删除这件事？',message:'<b>'+escapeHTML(task.title)+'</b><br>删除后不可撤销，但不会影响其他日程。',okText:'删除',danger:true}).then(function(ok){
           if(ok) deleteTaskById(task.id);
@@ -7866,13 +8459,15 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
           saveReviewDraftNow(false);
           const task=tasks.find(function(t){return t.id===toggleBtn.dataset.reviewToggle;});
           if(!task) return;
+          const wasDone=task.done;
+          const wasCompletedAt=task.completedAt;
           task.done=!task.done;
           task.completedAt=task.done?Date.now():null;
           task.updatedAt=Date.now();
           clearTombstone('tasks',task.id);
           saveTasks();
           renderAll();
-          if(task.done) showToast('完成一件','「'+task.title+'」完成了，辛苦了。',{icon:'check',duration:3000});
+          if(typeof afterTaskToggled==='function') afterTaskToggled(task,wasDone,wasCompletedAt,null);
           return;
         }
       });
@@ -7916,6 +8511,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     classSchedule=loadClasses();
     semesterConfig=loadSemester();
     courseMaterials=loadMaterials();
+    focusSessions=loadFocusSessions();
     pibbSyncLog=loadPibbLog();
     bindEvents();
     bindPlanningEvents();
@@ -7925,6 +8521,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
     calCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
     renderAll();
     setView('today');
+    initDelight();
     startReviewReminder();
     const pibbBridgeNow=document.getElementById('pibbBridgeNow');
     if(pibbBridgeNow){
@@ -7958,6 +8555,7 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
       getReviews:function(){return reviews.map(function(review){return Object.assign({},review);});},
       getClasses:function(){return classSchedule.map(function(cls){return Object.assign({},cls);});},
       getMaterials:function(){return courseMaterials.map(function(mat){return Object.assign({},mat);});},
+      getFocusSessions:function(){return focusSessions.map(function(session){return Object.assign({},session);});},
       getSemester:function(){return Object.assign({},semesterConfig);},
       getState:function(){return collectState();},
       getSyncPayload:function(){return serializeState(collectState(),{forSync:true});},
@@ -8112,6 +8710,731 @@ dialog[open]::backdrop{animation:backdropIn .25s ease both}
   if(pwaInstallBtn) pwaInstallBtn.addEventListener('click',promptPwaInstall);
   updatePwaInstallUi();
   registerPwaShell();
+
+  /* ---------------- delight: focus timer, rhythm, reschedule, themes ---------------- */
+  const FOCUS_TIMER_KEY = FOCUS_KEY + '.active';
+  const THEME_COLORS = {paper:'#f3eee4',sage:'#edf1e8',dusk:'#f2e9ee'};
+  let delightSettings = {theme:'paper',sound:false,swipe:true};
+  let focusDialogTaskId = null;
+  let selectedFocusMinutes = 25;
+  let activeFocus = null;
+  let focusTicker = null;
+  let rescheduleTaskId = null;
+  let delightBound = false;
+  let rhythmTicker = null;
+  let swipeGesture = null;
+  let dragTaskId = null;
+
+  function loadDelightSettings(){
+    const raw = RIXU_STORAGE.readJSON(DELIGHT_KEY,{});
+    const theme = ['paper','sage','dusk'].indexOf(raw && raw.theme) >= 0 ? raw.theme : 'paper';
+    delightSettings = {theme:theme,sound:!!(raw && raw.sound),swipe:!(raw && raw.swipe===false)};
+    return delightSettings;
+  }
+  function saveDelightSettings(){
+    RIXU_STORAGE.writeJSON(DELIGHT_KEY,delightSettings);
+  }
+  function applyTheme(theme){
+    const next = ['paper','sage','dusk'].indexOf(theme) >= 0 ? theme : 'paper';
+    delightSettings.theme = next;
+    document.body.dataset.theme = next;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content',THEME_COLORS[next] || THEME_COLORS.paper);
+    document.querySelectorAll('[data-theme-choice]').forEach(function(btn){
+      const on = btn.dataset.themeChoice === next;
+      btn.classList.toggle('is-active',on);
+      btn.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  function openAppearanceDialog(){
+    if(els.exportDialog && els.exportDialog.open) els.exportDialog.close();
+    applyTheme(delightSettings.theme);
+    if(els.soundToggle) els.soundToggle.checked = !!delightSettings.sound;
+    if(els.swipeToggle) els.swipeToggle.checked = delightSettings.swipe!==false;
+    if(els.appearanceDialog && !els.appearanceDialog.open) els.appearanceDialog.showModal();
+  }
+  function playChime(kind){
+    if(!delightSettings.sound) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return;
+    try{
+      const ctx = new Ctx();
+      const now = ctx.currentTime + 0.02;
+      const notes = kind === 'focus' ? [392,523.25,659.25] : kind === 'start' ? [440] : [523.25,659.25];
+      notes.forEach(function(freq,index){
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const at = now + index * 0.13;
+        gain.gain.setValueAtTime(0.0001,at);
+        gain.gain.exponentialRampToValueAtTime(kind === 'start' ? 0.05 : 0.085,at + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001,at + 0.32);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(at);
+        osc.stop(at + 0.36);
+      });
+      window.setTimeout(function(){try{ctx.close();}catch(e){}},900);
+    }catch(e){}
+  }
+  function celebrate(kind){
+    if(!els.spotlightLayer) return;
+    const colors = kind === 'focus' ? ['#b55a3f','#d28c5e','#e8c17a','#7d9a7a','#f1ddd0'] : ['#c04b2e','#da7d58','#e9bf79','#f3d5c4'];
+    const count = kind === 'focus' ? 20 : 14;
+    for(let i=0;i<count;i++){
+      const bit = document.createElement('i');
+      bit.style.setProperty('--x',(Math.random()*100).toFixed(1)+'%');
+      bit.style.setProperty('--dx',(Math.random()*180-90).toFixed(0)+'px');
+      bit.style.setProperty('--dy',(Math.random()*180+40).toFixed(0)+'px');
+      bit.style.setProperty('--rot',(Math.random()*360).toFixed(0)+'deg');
+      bit.style.setProperty('--delay',(Math.random()*0.12).toFixed(2)+'s');
+      bit.style.background = colors[i % colors.length];
+      els.spotlightLayer.appendChild(bit);
+      window.setTimeout(function(){bit.remove();},1500);
+    }
+  }
+  function showStamp(text,sub){
+    if(!els.spotlightLayer) return;
+    const stamp = document.createElement('div');
+    stamp.className = 'spotlight-stamp';
+    stamp.innerHTML = '<b></b><span></span>';
+    stamp.querySelector('b').textContent = text;
+    stamp.querySelector('span').textContent = sub || '';
+    els.spotlightLayer.appendChild(stamp);
+    window.setTimeout(function(){stamp.remove();},1800);
+  }
+
+  function loadFocusSessions(){
+    const seed = getStateSeed();
+    const source = (seed && Array.isArray(seed.focusSessions) && seed.focusSessions.length)
+      ? seed.focusSessions
+      : RIXU_STORAGE.readJSON(FOCUS_KEY,[]);
+    return (Array.isArray(source) ? source : []).map(normalizeFocusSession).filter(Boolean);
+  }
+  function saveFocusSessions(){
+    RIXU_STORAGE.writeJSON(FOCUS_KEY,focusSessions);
+    if(typeof scheduleAutoSync === 'function' && !applyingSync) scheduleAutoSync();
+  }
+  function formatClock(minutes){
+    const m = Math.max(0,Math.round(minutes));
+    return pad(Math.floor(m/60))+':'+pad(m%60);
+  }
+  function formatCountdown(ms){
+    const total = Math.max(0,Math.ceil(Number(ms||0)/1000));
+    return pad(Math.floor(total/60))+':'+pad(total%60);
+  }
+  function cssEscape(value){
+    if(window.CSS && typeof window.CSS.escape === 'function') return window.CSS.escape(value);
+    return String(value).replace(/["\\]/g,'\\$&');
+  }
+
+  function renderTodayRhythm(){
+    if(!els.rhythmTrack) return;
+    const dayKey = selectedDate;
+    const isToday = dayKey === todayKey();
+    const now = new Date();
+    const nowMin = now.getHours()*60 + now.getMinutes();
+    const items = [];
+    if(typeof classesForDay === 'function'){
+      classesForDay(dayKey).forEach(function(cls){
+        const a = CLASS_TIMES[cls.startPeriod], b = CLASS_TIMES[cls.endPeriod];
+        if(!a || !b) return;
+        const start = toMinutes(a[0]), end = toMinutes(b[1]);
+        const col = typeof courseColor === 'function' ? courseColor(cls.course) : {fg:'#5d5347',bg:'#eee6d8'};
+        items.push({kind:'course',id:cls.course,start:start,end:end,title:cls.course,meta:(typeof classPeriodLabel === 'function' ? classPeriodLabel(cls) : '')+(cls.room?' · '+cls.room:''),fg:col.fg,bg:col.bg});
+      });
+    }
+    tasks.filter(function(task){return task.date===dayKey && task.startTime;}).forEach(function(task){
+      const start = toMinutes(task.startTime);
+      const end = Math.max(start+10,taskEndMinutes(task));
+      const cat = CATEGORIES[task.category] || CATEGORIES['其他'];
+      items.push({kind:'task',id:task.id,start:start,end:end,title:task.title,meta:task.done?'已完成':(taskCourse(task)||task.category),done:!!task.done,fg:cat.color,bg:cat.bg});
+    });
+    items.sort(function(a,b){return a.start-b.start || a.end-b.end;});
+    if(els.rhythmTitle) els.rhythmTitle.textContent = isToday ? '今天的节奏' : (mdLabel(parseKey(dayKey))+' 的节奏');
+    if(!items.length){
+      if(els.rhythmHint) els.rhythmHint.textContent = '还没有排时间的课程或日程';
+      els.rhythmTrack.innerHTML = '<div class="rhythm-empty"><b>今天先留一点白</b><span>有具体时间的事会在这里排成一条线。想做点什么，也可以先记下来。</span><button type="button" class="text-btn" data-rhythm-add>记一件事</button></div>';
+      return;
+    }
+    let nextMarked = false;
+    const html = items.map(function(item){
+      let state = '', extra = '';
+      if(isToday){
+        if(item.done){state='已完成';extra='is-done';}
+        else if(nowMin >= item.start && nowMin <= item.end){state='正在进行';extra='is-now';}
+        else if(nowMin > item.end){state='已过去';extra='is-past';}
+        else if(!nextMarked){state='下一段';extra='is-next';nextMarked=true;}
+      }else if(item.done){state='已完成';extra='is-done';}
+      const tag = item.kind === 'course' ? 'data-rhythm-course="'+escapeHTML(item.id)+'"' : 'data-rhythm-task="'+escapeHTML(item.id)+'"';
+      return '<button type="button" class="rhythm-item '+extra+'" '+tag+' style="--rhythm-fg:'+item.fg+';--rhythm-bg:'+item.bg+'">'+
+        '<span class="rhythm-time"><b>'+formatClock(item.start)+'</b><small>'+formatClock(item.end)+'</small></span>'+
+        '<span class="rhythm-dot" aria-hidden="true"></span>'+
+        '<span class="rhythm-main"><b>'+escapeHTML(item.title)+'</b><small>'+escapeHTML(item.meta)+'</small></span>'+
+        '<span class="rhythm-state">'+(item.kind==='course'?'课程':(state||(item.done?'已完成':'日程')))+(state&&item.kind==='course'?' · '+state:'')+'</span>'+
+      '</button>';
+    }).join('');
+    els.rhythmTrack.innerHTML = html;
+    if(els.rhythmHint){
+      const next = items.find(function(item){return isToday && !item.done && item.start > nowMin;});
+      els.rhythmHint.textContent = isToday
+        ? (next ? '下一段 '+formatClock(next.start)+' · '+next.title : '今天的时间都在这了')
+        : (items.length+' 段安排');
+    }
+  }
+
+  function weekAchievementData(){
+    const stats = reviewStatsFor(reviewWeekStart);
+    const startKey = stats.startKey, endKey = stats.endKey;
+    const focusWeek = focusSessions.filter(function(s){return s.date>=startKey && s.date<=endKey;});
+    const focusMinutes = focusWeek.reduce(function(sum,s){return sum + Number(s.minutes||0);},0);
+    let habitChecks = 0;
+    stats.weekKeys.forEach(function(key){
+      Object.keys(habitLogs || {}).forEach(function(habitId){
+        const rec = habitLogs[habitId] && habitLogs[habitId][key];
+        if(rec) habitChecks++;
+      });
+    });
+    const hasReview = reviews.some(function(r){
+      return r.weekStart===startKey && (String(r.wins||'').trim()||String(r.blockers||'').trim()||String(r.next||'').trim()||String(r.note||'').trim());
+    });
+    return {stats:stats,focusCount:focusWeek.length,focusMinutes:focusMinutes,habitChecks:habitChecks,hasReview:hasReview};
+  }
+  function renderAchievements(){
+    if(!els.reviewAchievements) return;
+    const data = weekAchievementData();
+    const completed = data.stats.completedThisWeek.length;
+    const cards = [
+      {key:'start',icon:'✓',title:'开始收尾',note:completed>=1?'这一周已经完成了一件事。':'完成第一件事，就点亮它。',done:completed>=1,progress:Math.min(completed,1)+' / 1'},
+      {key:'three',icon:'✦',title:'三件小事',note:completed>=3?'三件事，一件一件落下来了。':'再完成几件，就能凑齐三件。',done:completed>=3,progress:Math.min(completed,3)+' / 3'},
+      {key:'focus',icon:'◷',title:'专注一会儿',note:data.focusCount?'一共专注了 '+data.focusMinutes+' 分钟。':'用专注计时陪自己做一小段。',done:data.focusCount>=1,progress:data.focusCount?data.focusCount+' 次':'0 次'},
+      {key:'habit',icon:'♧',title:'习惯有迹',note:data.habitChecks>=3?'这周已经留下 '+data.habitChecks+' 次打卡。':'打几次卡，让坚持有个形状。',done:data.habitChecks>=3,progress:Math.min(data.habitChecks,3)+' / 3'},
+      {key:'review',icon:'✎',title:'写下这一周',note:data.hasReview?'这一周已经被你认真看过了。':'写几句复盘，给这周收个尾。',done:data.hasReview,progress:data.hasReview?'已写下':'还没写'}
+    ];
+    const unlocked = cards.filter(function(c){return c.done;}).length;
+    els.reviewAchievements.hidden = false;
+    els.reviewAchievements.innerHTML =
+      '<div class="achievements-head"><div><p class="section-label">SMALL WINS</p><h2>这一周，你做到的事</h2></div><span>已点亮 '+unlocked+' / '+cards.length+'</span></div>'+
+      '<div class="achievement-grid">'+cards.map(function(card){
+        return '<div class="achievement '+(card.done?'is-unlocked':'')+'">'+
+          '<span class="achievement-stamp" aria-hidden="true">'+card.icon+'</span>'+
+          '<div><b>'+card.title+'</b><p>'+card.note+'</p><small>'+card.progress+'</small></div>'+
+        '</div>';
+      }).join('')+'</div>';
+  }
+
+  function afterTaskToggled(task,wasDone,wasCompletedAt,next){
+    if(!task || !task.done) return;
+    const card = document.querySelector('.task[data-task-id="'+cssEscape(task.id)+'"]');
+    if(card){
+      card.classList.add('just-done');
+      window.setTimeout(function(){if(card.isConnected) card.classList.remove('just-done');},900);
+    }
+    playChime('done');
+    celebrate('done');
+    const today=todayKey();
+    const todayTasks=tasks.filter(function(t){return t.date===today;});
+    const allDoneToday=task.date===today && todayTasks.length>0 && todayTasks.every(function(t){return t.done;});
+    if(allDoneToday){
+      celebrate('focus');
+      showStamp('今天全部完成','可以安心收工了');
+    }
+    const message = allDoneToday
+      ? '今天 '+todayTasks.length+' 件待办全部完成了，辛苦了。'
+      : (next ? '下一次已排到 '+mdLabel(parseKey(next.date))+'。' : '「'+task.title+'」完成了，辛苦了。');
+    showToast('完成一件',message,{icon:'check',duration:5200,action:'撤销',onAction:function(){
+      undoTaskToggle(task.id,wasDone,wasCompletedAt,next);
+    }});
+  }
+  function undoTaskToggle(taskId,wasDone,wasCompletedAt,next){
+    if(next && next.id) tasks = tasks.filter(function(t){return t.id!==next.id;});
+    const task = tasks.find(function(t){return t.id===taskId;});
+    if(!task) return;
+    task.done = !!wasDone;
+    task.completedAt = task.done ? wasCompletedAt : null;
+    task.updatedAt = Date.now();
+    saveTasks();
+    renderAll();
+    showToast('已撤销','任务又回到待办列表。',{icon:'check'});
+  }
+
+  function openFocusDialog(taskId){
+    const task = tasks.find(function(t){return t.id===taskId;}) || focusCandidateTasks()[0];
+    if(!task) return;
+    if(activeFocus){
+      showToast('正在专注','先把当前这一段专注完成或结束，再开始下一段。',{icon:'clock'});
+      return;
+    }
+    focusDialogTaskId = task.id;
+    selectedFocusMinutes = 25;
+    if(els.focusDialogTitle) els.focusDialogTitle.textContent = '专注一会儿';
+    updateFocusDialogCopy();
+    updateFocusDurationButtons();
+    if(els.focusDialog && !els.focusDialog.open) els.focusDialog.showModal();
+  }
+  function updateFocusDialogCopy(){
+    if(!els.focusDialogSub) return;
+    const task = tasks.find(function(t){return t.id===focusDialogTaskId;});
+    els.focusDialogSub.textContent = task
+      ? '先只做「'+task.title+'」'+selectedFocusMinutes+' 分钟。'
+      : '选一小段时间，先只做这一件事。';
+  }
+  function updateFocusDurationButtons(){
+    document.querySelectorAll('[data-focus-minutes]').forEach(function(btn){
+      const on = Number(btn.dataset.focusMinutes) === selectedFocusMinutes;
+      btn.classList.toggle('is-active',on);
+      btn.setAttribute('aria-checked',on?'true':'false');
+    });
+  }
+  function saveActiveFocus(){
+    if(activeFocus) RIXU_STORAGE.writeJSON(FOCUS_TIMER_KEY,activeFocus);
+    else RIXU_STORAGE.removeItem(FOCUS_TIMER_KEY);
+  }
+  function startFocus(taskId,minutes){
+    if(activeFocus) return;
+    const task = tasks.find(function(t){return t.id===taskId;});
+    if(!task) return;
+    const mins = Math.max(1,Math.min(180,Number(minutes)||25));
+    activeFocus = {
+      taskId:task.id,
+      taskTitle:task.title,
+      course:taskCourse(task),
+      minutes:mins,
+      totalMs:mins*60000,
+      remainingMs:mins*60000,
+      elapsedMs:0,
+      running:true,
+      startedAt:Date.now(),
+      lastTick:Date.now()
+    };
+    saveActiveFocus();
+    if(els.focusDialog && els.focusDialog.open) els.focusDialog.close();
+    if(els.focusTimerBar) els.focusTimerBar.hidden=false;
+    updateFocusBar();
+    focusTicker = window.setInterval(focusTick,500);
+    playChime('start');
+    showToast('专注开始',(mins+' 分钟，先只做「'+task.title+'」。'),{icon:'clock',duration:2800});
+  }
+  function updateFocusBar(){
+    if(!els.focusTimerBar) return;
+    if(!activeFocus){els.focusTimerBar.hidden=true;return;}
+    const total = activeFocus.totalMs || 1;
+    const p = Math.max(0,Math.min(100,Math.round((1-activeFocus.remainingMs/total)*100)));
+    if(els.focusTimerRing) els.focusTimerRing.style.setProperty('--p',p);
+    if(els.focusTimerTime) els.focusTimerTime.textContent = formatCountdown(activeFocus.remainingMs);
+    if(els.focusTimerTitle) els.focusTimerTitle.textContent = activeFocus.taskTitle || '专注中';
+    if(els.focusTimerSub) els.focusTimerSub.textContent = (activeFocus.paused ? '已暂停 · ' : '')+(activeFocus.course ? activeFocus.course+' · ' : '')+'还剩 '+(Math.ceil(activeFocus.remainingMs/60000))+' 分钟';
+    if(els.focusPause) els.focusPause.textContent = activeFocus.paused ? '继续' : '暂停';
+    els.focusTimerBar.hidden = false;
+  }
+  function focusTick(){
+    if(!activeFocus) return;
+    const now = Date.now();
+    if(activeFocus.running && !activeFocus.paused){
+      const delta = Math.max(0,now-activeFocus.lastTick);
+      activeFocus.lastTick = now;
+      activeFocus.elapsedMs += delta;
+      activeFocus.remainingMs = Math.max(0,activeFocus.remainingMs-delta);
+      if(activeFocus.remainingMs <= 0){
+        finishFocus(true,false);
+        return;
+      }
+    }
+    updateFocusBar();
+  }
+  function clearFocusTimer(){
+    if(focusTicker){window.clearInterval(focusTicker);focusTicker=null;}
+    activeFocus=null;
+    RIXU_STORAGE.removeItem(FOCUS_TIMER_KEY);
+    if(els.focusTimerBar) els.focusTimerBar.hidden=true;
+  }
+  function finishFocus(auto,abandoned){
+    if(!activeFocus) return;
+    const current = activeFocus;
+    const elapsed = Math.max(0,current.elapsedMs);
+    const tooShort = !auto && elapsed < 15000;
+    clearFocusTimer();
+    if(abandoned){
+      showToast('已放弃这段专注','没关系，下一次再开始。',{icon:'clock',duration:2600});
+      return;
+    }
+    if(tooShort){
+      showToast('这段太短了','没有记入专注记录，准备好再开始一段。',{icon:'clock',duration:2800});
+      return;
+    }
+    const minutes = auto ? current.minutes : Math.max(1,Math.round(elapsed/60000));
+    const endedAt = Date.now();
+    const session = normalizeFocusSession({
+      id:'focus-'+current.startedAt+'-'+Math.random().toString(36).slice(2,6),
+      taskId:current.taskId,taskTitle:current.taskTitle,course:current.course,
+      minutes:minutes,startedAt:current.startedAt,endedAt:endedAt,
+      date:toKey(new Date(current.startedAt)),createdAt:current.startedAt,updatedAt:endedAt
+    });
+    if(session){
+      focusSessions.unshift(session);
+      saveFocusSessions();
+    }
+    renderAll();
+    playChime('focus');
+    celebrate('focus');
+    showStamp('专注完成',minutes+' 分钟 · '+(current.taskTitle||'一小段'));
+    const focusNotes = [
+      '把刚才做到的地方写成一句话，下一次更容易接上。',
+      '离开座位走两分钟，再决定要不要继续。',
+      '已经往前推了一段，不用一次做完。',
+      '明天可以先从最不想开始的那五分钟做起。'
+    ];
+    const note = focusNotes[Math.floor(Math.random()*focusNotes.length)];
+    showToast('专注完成','把「'+(current.taskTitle||'这件事')+'」往前推了 '+minutes+' 分钟。'+note,{icon:'check',duration:4800});
+  }
+  function resumeActiveFocus(){
+    const saved = RIXU_STORAGE.readJSON(FOCUS_TIMER_KEY,null);
+    if(!saved || !saved.taskId || !(Number(saved.remainingMs)>0)) return;
+    if(!tasks.some(function(t){return t.id===saved.taskId;})) return;
+    activeFocus = {
+      taskId:saved.taskId,taskTitle:String(saved.taskTitle||''),course:String(saved.course||''),
+      minutes:Math.max(1,Number(saved.minutes)||25),totalMs:Math.max(1,Number(saved.totalMs)||25*60000),
+      remainingMs:Math.max(0,Number(saved.remainingMs)||0),elapsedMs:Math.max(0,Number(saved.elapsedMs)||0),
+      running:false,paused:true,startedAt:Number(saved.startedAt)||Date.now(),lastTick:Date.now()
+    };
+    if(els.focusTimerBar) els.focusTimerBar.hidden=false;
+    updateFocusBar();
+    focusTicker = window.setInterval(focusTick,500);
+  }
+
+  function taskRescheduleDuration(task){
+    let dur = taskEstimateMinutes(task);
+    if(task.startTime && task.endTime) dur = Math.max(15,taskEndMinutes(task)-toMinutes(task.startTime));
+    return Math.max(15,Math.min(240,Math.round(dur/5)*5));
+  }
+  function rescheduleOptionsFor(task){
+    const now = new Date();
+    const today = todayKey();
+    const nowMin = now.getHours()*60 + now.getMinutes();
+    const dur = taskRescheduleDuration(task);
+    const tomorrow = addDays(new Date(parseKey(today)),1);
+    const dayAfter = addDays(new Date(parseKey(today)),2);
+    let sat = new Date(parseKey(today));
+    const add = (7 - (sat.getDay() || 7)) % 7;
+    sat = addDays(sat,add || 7);
+    const defs = [
+      {key:'tonight',label:'今晚',date:today,start:Math.max(19*60,Math.ceil((nowMin+10)/5)*5),end:23*60},
+      {key:'tomorrow',label:'明天',date:toKey(tomorrow),start:8*60,end:22*60},
+      {key:'tomorrowNight',label:'明晚',date:toKey(tomorrow),start:19*60,end:2230},
+      {key:'weekend',label:'周末',date:toKey(sat),start:9*60,end:21*60},
+      {key:'after',label:'后天',date:toKey(dayAfter),start:9*60,end:22*60}
+    ].filter(function(d){return d.end-d.start>=dur;});
+    const rows = [];
+    const seen = new Set();
+    defs.forEach(function(def){
+      if(def.start+dur>def.end) return;
+      const slot = findPlanSlot(planBusyIntervals(def.date),def.start,def.end,dur);
+      if(!slot) return;
+      const endMs = new Date(def.date+'T'+formatClock(slot.end)+':00').getTime();
+      const dlMs = task.deadline ? deadlineMs(task) : Infinity;
+      if(isFinite(dlMs) && endMs > dlMs) return;
+      const key = def.date+'|'+slot.start+'|'+slot.end;
+      if(seen.has(key)) return;
+      seen.add(key);
+      rows.push({key:def.key,label:def.label,date:def.date,start:slot.start,end:slot.end});
+    });
+    return rows;
+  }
+  function openRescheduleDialog(taskId){
+    const task = tasks.find(function(t){return t.id===taskId;});
+    if(!task) return;
+    rescheduleTaskId = task.id;
+    const rows = rescheduleOptionsFor(task);
+    if(els.rescheduleTitle) els.rescheduleTitle.textContent = '把「'+task.title+'」改到什么时候？';
+    if(els.rescheduleOptions){
+      els.rescheduleOptions.innerHTML = rows.length ? rows.map(function(row){
+        const date = parseKey(row.date);
+        const dayText = row.date===todayKey() ? '今天' : (row.label==='明天'||row.label==='明晚' ? row.label : (row.label==='周末' ? '周末' : mdLabel(date)));
+        return '<button type="button" class="reschedule-option" data-resched-date="'+row.date+'" data-resched-start="'+row.start+'" data-resched-end="'+row.end+'">'+
+          '<span class="ro-when"><b>'+escapeHTML(dayText)+'</b><strong>'+formatClock(row.start)+'–'+formatClock(row.end)+'</strong></span>'+
+          '<span class="ro-sub">空档 · 已避开课程和已有日程</span>'+
+          '<span class="ro-go">放这里</span>'+
+        '</button>';
+      }).join('') : '<p class="reschedule-empty">这几天暂时没有合适的空档。可以缩短预计耗时，或直接编辑时间。</p>';
+    }
+    if(els.rescheduleDialog && !els.rescheduleDialog.open) els.rescheduleDialog.showModal();
+  }
+  function applyTaskReschedule(dateKey,startMin,endMin){
+    const task = tasks.find(function(t){return t.id===rescheduleTaskId;});
+    if(!task) return;
+    const old = {date:task.date,startTime:task.startTime,endTime:task.endTime,deadline:task.deadline,deadlineHistory:task.deadlineHistory ? task.deadlineHistory.slice() : []};
+    const start = formatClock(startMin), end = formatClock(endMin);
+    task.date = dateKey;
+    task.startTime = start;
+    task.endTime = end;
+    const endMs = new Date(dateKey+'T'+end+':00').getTime();
+    if(task.deadline && isFinite(deadlineMs(task)) && endMs > deadlineMs(task)){
+      const from = task.deadline;
+      const timePart = /T\d{2}:\d{2}/.test(from) ? from.slice(11,16) : '23:59';
+      task.deadline = dateKey+'T'+timePart;
+      task.deadlineHistory = (Array.isArray(task.deadlineHistory)?task.deadlineHistory:[]).concat([{from:from,to:task.deadline,at:Date.now()}]).slice(-20);
+    }
+    task.updatedAt = Date.now();
+    saveTasks();
+    if(els.rescheduleDialog && els.rescheduleDialog.open) els.rescheduleDialog.close();
+    renderAll();
+    showToast('已改期','「'+task.title+'」改到 '+mdLabel(parseKey(dateKey))+' '+start+'–'+end+'。',{icon:'check',duration:5200,action:'撤销',onAction:function(){
+      const current = tasks.find(function(t){return t.id===task.id;});
+      if(!current) return;
+      Object.assign(current,old);
+      current.updatedAt = Date.now();
+      saveTasks();
+      renderAll();
+      showToast('已撤销','时间恢复为原来的安排。',{icon:'check'});
+    }});
+  }
+
+  function moveTaskToDate(taskId,dateKey){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+    const task = tasks.find(function(t){return t.id===taskId;});
+    if(!task || task.done || task.date===dateKey) return;
+    const old = {
+      date:task.date,
+      deadline:task.deadline,
+      deadlineHistory:task.deadlineHistory ? task.deadlineHistory.slice() : []
+    };
+    const oldDate = task.date;
+    task.date = dateKey;
+    if(task.deadline){
+      const deadlineDate = String(task.deadline).slice(0,10);
+      if(deadlineDate===oldDate || dateKey>deadlineDate){
+        const timePart = /T\d{2}:\d{2}/.test(String(task.deadline)) ? String(task.deadline).slice(11,16) : '23:59';
+        const nextDeadline = dateKey+'T'+timePart;
+        if(nextDeadline!==task.deadline){
+          task.deadlineHistory = (Array.isArray(task.deadlineHistory)?task.deadlineHistory:[])
+            .concat([{from:task.deadline,to:nextDeadline,at:Date.now()}]).slice(-20);
+          task.deadline = nextDeadline;
+        }
+      }
+    }
+    task.updatedAt = Date.now();
+    saveTasks();
+    renderAll();
+    showToast('已挪一天','「'+task.title+'」移到 '+mdLabel(parseKey(dateKey))+'。',{icon:'check',duration:5200,action:'撤销',onAction:function(){
+      const current = tasks.find(function(t){return t.id===task.id;});
+      if(!current) return;
+      current.date = old.date;
+      current.deadline = old.deadline;
+      current.deadlineHistory = old.deadlineHistory;
+      current.updatedAt = Date.now();
+      saveTasks();
+      renderAll();
+      showToast('已撤销','任务回到原来的日期。',{icon:'check'});
+    }});
+  }
+
+  function pickRandomFocus(){
+    const candidates = focusCandidateTasks();
+    if(!candidates.length){
+      showToast('没有候选','今天没有可以抽的待办。',{icon:'alert'});
+      return;
+    }
+    const task = candidates[Math.floor(Math.random()*candidates.length)];
+    const card = document.querySelector('[data-focus-card="'+cssEscape(task.id)+'"]');
+    if(card){
+      card.classList.add('is-picked');
+      window.setTimeout(function(){if(card.isConnected) card.classList.remove('is-picked');},1400);
+      if(card.scrollIntoView) card.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    showStamp('就它了',task.title.slice(0,16));
+    showToast('今天就先做','从焦点里抽到了「'+task.title+'」。不想做就再抽一次。',{icon:'alert',duration:4200});
+  }
+
+  function clearDropTargets(){
+    document.querySelectorAll('.is-drop-target').forEach(function(cell){cell.classList.remove('is-drop-target');});
+  }
+  function bindDragAndSwipe(){
+    document.addEventListener('dragstart',function(e){
+      const taskEl = e.target.closest && e.target.closest('.task:not(.done)');
+      if(!taskEl) return;
+      dragTaskId = taskEl.dataset.taskId;
+      taskEl.classList.add('is-dragging');
+      if(e.dataTransfer){
+        e.dataTransfer.effectAllowed = 'move';
+        try{e.dataTransfer.setData('text/plain',dragTaskId);}catch(err){}
+      }
+    });
+    document.addEventListener('dragover',function(e){
+      if(!dragTaskId) return;
+      const cell = e.target.closest && e.target.closest('.day-cell, .cal-day');
+      if(!cell) return;
+      e.preventDefault();
+      if(e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      document.querySelectorAll('.is-drop-target').forEach(function(other){if(other!==cell) other.classList.remove('is-drop-target');});
+      cell.classList.add('is-drop-target');
+    });
+    document.addEventListener('dragleave',function(e){
+      const cell = e.target.closest && e.target.closest('.day-cell, .cal-day');
+      if(!cell) return;
+      if(!e.relatedTarget || !cell.contains(e.relatedTarget)) cell.classList.remove('is-drop-target');
+    });
+    document.addEventListener('drop',function(e){
+      if(!dragTaskId) return;
+      const cell = e.target.closest && e.target.closest('.day-cell, .cal-day');
+      if(!cell) return;
+      e.preventDefault();
+      const id = dragTaskId;
+      dragTaskId = null;
+      clearDropTargets();
+      document.querySelectorAll('.task.is-dragging').forEach(function(el){el.classList.remove('is-dragging');});
+      moveTaskToDate(id,cell.dataset.date);
+    });
+    document.addEventListener('dragend',function(){
+      dragTaskId = null;
+      clearDropTargets();
+      document.querySelectorAll('.task.is-dragging').forEach(function(el){el.classList.remove('is-dragging');});
+    });
+    document.addEventListener('touchstart',function(e){
+      if(!delightSettings.swipe || e.touches.length!==1) return;
+      const target = e.target;
+      if(!target || !target.closest) return;
+      if(target.closest('button, a, input, textarea, select, summary, label')) return;
+      const taskEl = target.closest('.task:not(.done)');
+      if(!taskEl) return;
+      const touch = e.touches[0];
+      swipeGesture = {taskEl:taskEl,taskId:taskEl.dataset.taskId,startX:touch.clientX,startY:touch.clientY,dx:0,active:false};
+    },{passive:true});
+    document.addEventListener('touchmove',function(e){
+      if(!swipeGesture || !e.touches.length) return;
+      const touch = e.touches[0];
+      const dx = touch.clientX-swipeGesture.startX;
+      const dy = touch.clientY-swipeGesture.startY;
+      if(!swipeGesture.active){
+        if(Math.abs(dx)>10 && Math.abs(dx)>Math.abs(dy)) swipeGesture.active = true;
+        else if(Math.abs(dy)>12){swipeGesture = null;return;}
+      }
+      if(!swipeGesture.active) return;
+      e.preventDefault();
+      swipeGesture.dx = dx;
+      swipeGesture.taskEl.classList.add('is-swiping');
+      swipeGesture.taskEl.style.transform = 'translateX('+Math.max(-130,Math.min(130,dx))+'px)';
+    },{passive:false});
+    document.addEventListener('touchend',function(){
+      if(!swipeGesture) return;
+      const gesture = swipeGesture;
+      swipeGesture = null;
+      gesture.taskEl.classList.remove('is-swiping');
+      gesture.taskEl.style.transform = '';
+      if(!gesture.active) return;
+      if(gesture.dx>64){
+        const check = gesture.taskEl.querySelector('.task-check');
+        if(check) check.click();
+      }else if(gesture.dx<-64){
+        openRescheduleDialog(gesture.taskId);
+      }
+    },{passive:true});
+    document.addEventListener('touchcancel',function(){
+      if(!swipeGesture) return;
+      swipeGesture.taskEl.classList.remove('is-swiping');
+      swipeGesture.taskEl.style.transform = '';
+      swipeGesture = null;
+    },{passive:true});
+  }
+
+  function bindDelightEvents(){
+    if(els.appearanceBtn) els.appearanceBtn.addEventListener('click',openAppearanceDialog);
+    if(els.appearanceBtnInline) els.appearanceBtnInline.addEventListener('click',openAppearanceDialog);
+    if(els.appearanceForm) els.appearanceForm.addEventListener('submit',function(e){e.preventDefault();});
+    if(els.appearanceClose) els.appearanceClose.addEventListener('click',function(){if(els.appearanceDialog&&els.appearanceDialog.open)els.appearanceDialog.close();});
+    if(els.appearanceDone) els.appearanceDone.addEventListener('click',function(){if(els.appearanceDialog&&els.appearanceDialog.open)els.appearanceDialog.close();});
+    if(els.themeChoices){
+      els.themeChoices.addEventListener('click',function(e){
+        const btn = e.target.closest('[data-theme-choice]');
+        if(!btn) return;
+        applyTheme(btn.dataset.themeChoice);
+        saveDelightSettings();
+      });
+    }
+    if(els.soundToggle){
+      els.soundToggle.addEventListener('change',function(){
+        delightSettings.sound = !!els.soundToggle.checked;
+        saveDelightSettings();
+        if(delightSettings.sound) playChime('done');
+      });
+    }
+    if(els.swipeToggle){
+      els.swipeToggle.addEventListener('change',function(){
+        delightSettings.swipe = !!els.swipeToggle.checked;
+        saveDelightSettings();
+      });
+    }
+    if(els.focusRandomBtn) els.focusRandomBtn.addEventListener('click',pickRandomFocus);
+    if(els.focusMinutes){
+      els.focusMinutes.addEventListener('click',function(e){
+        const btn = e.target.closest('[data-focus-minutes]');
+        if(!btn) return;
+        selectedFocusMinutes = Number(btn.dataset.focusMinutes) || 25;
+        updateFocusDurationButtons();
+        updateFocusDialogCopy();
+      });
+    }
+    if(els.focusClose) els.focusClose.addEventListener('click',function(){if(els.focusDialog&&els.focusDialog.open)els.focusDialog.close();});
+    if(els.focusCancel) els.focusCancel.addEventListener('click',function(){if(els.focusDialog&&els.focusDialog.open)els.focusDialog.close();});
+    if(els.focusForm) els.focusForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(focusDialogTaskId) startFocus(focusDialogTaskId,selectedFocusMinutes);
+    });
+    if(els.focusPause) els.focusPause.addEventListener('click',function(){
+      if(!activeFocus) return;
+      activeFocus.running = !activeFocus.running;
+      activeFocus.paused = !activeFocus.running;
+      activeFocus.lastTick = Date.now();
+      saveActiveFocus();
+      updateFocusBar();
+    });
+    if(els.focusDone) els.focusDone.addEventListener('click',function(){finishFocus(false,false);});
+    if(els.focusStop) els.focusStop.addEventListener('click',function(){finishFocus(false,true);});
+    if(els.rescheduleClose) els.rescheduleClose.addEventListener('click',function(){if(els.rescheduleDialog&&els.rescheduleDialog.open)els.rescheduleDialog.close();});
+    if(els.rescheduleCancel) els.rescheduleCancel.addEventListener('click',function(){if(els.rescheduleDialog&&els.rescheduleDialog.open)els.rescheduleDialog.close();});
+    if(els.rescheduleOptions){
+      els.rescheduleOptions.addEventListener('click',function(e){
+        const btn = e.target.closest('[data-resched-date]');
+        if(!btn) return;
+        applyTaskReschedule(btn.dataset.reschedDate,Number(btn.dataset.reschedStart),Number(btn.dataset.reschedEnd));
+      });
+    }
+    document.addEventListener('click',function(e){
+      if(e.target.closest('[data-action]')) return;
+      const focusBtn = e.target.closest('[data-focus-task]');
+      if(focusBtn){openFocusDialog(focusBtn.dataset.focusTask);return;}
+      const addBtn = e.target.closest('[data-rhythm-add]');
+      if(addBtn){openTaskModal();return;}
+    });
+    if(els.rhythmTrack){
+      els.rhythmTrack.addEventListener('click',function(e){
+        const taskBtn = e.target.closest('[data-rhythm-task]');
+        if(taskBtn){focusTask(taskBtn.dataset.rhythmTask);return;}
+        const courseBtn = e.target.closest('[data-rhythm-course]');
+        if(courseBtn){openCourseHome(courseBtn.dataset.rhythmCourse);}
+      });
+    }
+    bindDragAndSwipe();
+  }
+  function initDelight(){
+    if(delightBound) return;
+    delightBound = true;
+    loadDelightSettings();
+    applyTheme(delightSettings.theme);
+    if(els.soundToggle) els.soundToggle.checked = !!delightSettings.sound;
+    if(els.swipeToggle) els.swipeToggle.checked = delightSettings.swipe!==false;
+    bindDelightEvents();
+    renderTodayRhythm();
+    resumeActiveFocus();
+    if(!rhythmTicker){
+      rhythmTicker = window.setInterval(function(){
+        if(document.visibilityState==='visible'){
+          if(currentView==='today') renderTodayRhythm();
+          if(activeFocus) updateFocusBar();
+        }
+      },60000);
+    }
+  }
 })();
 </script>
 </body>
