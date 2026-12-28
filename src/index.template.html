@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee4">
+<meta name="description" content="日序 —— 以天为单位的轻量日程管理，DDL 提醒、一句话添加、可导出到手机。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日序">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23c04b2e'/%3E%3Ctext x='32' y='44' font-size='36' font-family='serif' text-anchor='middle' fill='%23fff8ee'%3E日%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>日序 · 把每一天过好</title>
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" aria-label="日序">
+      <div class="brand-seal" aria-hidden="true">日</div>
+      <div class="brand-text">
+        <div class="brand-name">日序</div>
+        <div class="brand-sub" id="brandSub">DAY BY DAY</div>
+      </div>
+    </div>
+    <nav class="view-nav" id="viewNav" aria-label="主导航">
+      <button class="view-tab is-active" type="button" data-view="today" aria-current="page">今日</button>
+      <button class="view-tab" type="button" data-view="schedule">课表</button>
+      <button class="view-tab" type="button" data-view="review">复盘</button>
+      <button class="view-tab" type="button" data-view="habits">习惯</button>
+    </nav>
+    <div class="topbar-note">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="topbarDate">2026.10.20 · 周二</span>
+      <span class="slash" aria-hidden="true"></span>
+      <span class="quote">把今天，过成今天。</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="notifyBtn" type="button" title="开启 DDL 提醒" aria-label="开启 DDL 提醒">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <span class="notify-mark" aria-hidden="true"></span>
+      </button>
+      <button class="top-search" id="searchBtn" type="button" title="搜索日程、课程或备忘 (Ctrl+K)" aria-label="搜索日程">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <span>搜索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn top-sync" id="syncBtn" type="button" title="GitHub 云同步" aria-label="GitHub 云同步">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a4 4 0 0 0-7.6-1.6A5 5 0 1 0 7 18h10a3 3 0 0 0 1-5.8Z"/><path d="M12 12v5m-2-2 2 2 2-2"/></svg>
+      </button>
+      <button class="btn btn-outline" id="exportBtn" type="button" title="导出 / 手机查看">
+        <svg class="export-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v6m-2.3-2.3L12 13l2.3-2.3M10.5 18h3"/></svg>
+        <span class="export-label">导出 / 手机</span>
+      </button>
+      <button class="btn btn-dark" id="addTop" type="button"><span>＋ 新建日程</span></button>
+    </div>
+  </header>
+
+  <main class="page">
+  <div id="todayView" class="view-panel" data-view-panel="today">
+    <section class="hero" aria-label="当日概览">
+      <div class="hero-date">
+        <div class="hero-month-line"><span class="line" aria-hidden="true"></span><span id="heroMonth">OCTOBER</span><span id="heroYear">2026</span></div>
+        <div class="hero-day-line">
+          <span class="hero-day" id="heroDay">20</span>
+          <div class="hero-day-meta">
+            <span class="hero-weekday" id="heroWeekday">星期二</span>
+            <span class="hero-weekno" id="heroWeekno">第 43 周</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span id="heroEyebrow">晚上好 · TODAY</span></p>
+        <h1 id="heroTitle">今天也，<em>一件件来。</em></h1>
+        <p class="hero-sub" id="heroSub">今天有 5 项安排，最近一个 DDL 在今天 23:59。</p>
+        <div class="focus-strip" id="focusStrip" hidden>
+          <span class="focus-label" id="focusLabel">现在</span>
+          <span class="focus-text" id="focusText"></span>
+          <button type="button" class="focus-btn" id="focusBtn">查看</button>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="完成情况">
+        <div class="mini-stat"><span>当日待办</span><b id="statOpen">4<small>件</small></b></div>
+        <div class="mini-stat"><span>临近 DDL</span><b id="statDdl">1<small>个</small></b></div>
+        <div class="progress-orb" id="progressOrb" style="--p:20" role="img" aria-label="当日完成进度 20%">
+          <div class="progress-orb-inner"><b id="progressText">1/5</b><span>完成</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="sampleBanner" class="sample-banner" hidden>
+      <span class="sample-tag">示例</span>
+      <p>先用一份示例日程帮你快速上手。之后可以随时清空，换成你自己的安排。</p>
+      <button type="button" id="clearSample">清空示例</button>
+    </div>
+
+    <section class="memo-bar" aria-label="备忘录">
+      <div class="memo-head">
+        <span class="memo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>
+        </span>
+        <div>
+          <p class="section-label">MEMO</p>
+          <div class="memo-title-line"><h2>备忘录</h2><span class="memo-count" id="memoCount">1 条</span></div>
+        </div>
+      </div>
+      <div class="memo-list" id="memoList" aria-live="polite"></div>
+      <button type="button" class="memo-add" id="memoAdd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        写备忘
+      </button>
+    </section>
+
+    <section class="today-habits" id="todayHabits" hidden aria-label="今日习惯">
+      <div class="today-habits-head">
+        <div>
+          <p class="section-label">DAILY RHYTHM</p>
+          <h2>今日习惯 <span id="todayHabitCount"></span></h2>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="todayHabitManage">管理习惯 →</button>
+      </div>
+      <div class="today-habit-list" id="todayHabitList"></div>
+    </section>
+
+    <section class="focus-board" id="focusBoard" hidden aria-label="今日焦点建议">
+      <div class="focus-board-head">
+        <div>
+          <p class="section-label">TODAY'S FOCUS</p>
+          <h2>今天，先做这几件</h2>
+          <p class="focus-board-hint" id="focusHint">按截止时间、优先级和预计耗时推荐。只是建议，不会自动改动任务。</p>
+        </div>
+        <div class="focus-board-tools">
+          <button type="button" class="btn btn-ghost btn-sm" id="focusRefresh">换一组</button>
+          <button type="button" class="btn btn-outline btn-sm" id="planOpenBtn">帮我排时间</button>
+          <button type="button" class="btn btn-outline btn-sm" id="weekPlanOpenBtn">排一周</button>
+        </div>
+      </div>
+      <div class="focus-cards" id="focusList"></div>
+    </section>
+
+    <div class="content-grid">
+      <div class="main-column">
+        <section class="week-card" aria-label="本周日程">
+          <div class="week-head">
+            <div>
+              <p class="section-label">WEEK AT A GLANCE</p>
+              <div class="week-title">
+                <h2 id="weekRange">10月19日 — 10月25日</h2>
+                <span class="week-chip" id="weekChip">本周</span>
+              </div>
+            </div>
+            <div class="week-tools">
+              <button type="button" class="text-btn" id="weekToday">回到今天</button>
+              <div class="nav-pair">
+                <button type="button" id="prevWeek" aria-label="上一周"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button type="button" id="nextWeek" aria-label="下一周"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="week-grid" id="weekGrid"></div>
+        </section>
+
+        <section class="today-classes" id="todayClasses" aria-label="今日课程" hidden>
+          <div class="today-classes-head">
+            <div>
+              <p class="section-label">TODAY'S CLASSES</p>
+              <h2>今日课程 <span id="todayClassCount"></span></h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="openScheduleBtn">查看周课表 →</button>
+          </div>
+          <div class="today-class-list" id="todayClassList"></div>
+        </section>
+
+        <section class="day-card" id="dayCard" aria-label="当日任务">
+          <div class="day-head">
+            <div>
+              <p class="section-label">DAY PLAN</p>
+              <div class="day-title-line">
+                <h2><span id="dayTitle">10月20日</span><small id="dayWeekday">星期二</small></h2>
+                <span class="relative-pill" id="relativePill">今天</span>
+              </div>
+              <p class="day-meta" id="dayMeta">4 项待办 · 共 5 项</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="addDayBtn">＋ 添加</button>
+          </div>
+
+          <div class="quick-add-block">
+            <form class="quick-form" id="quickForm" autocomplete="off">
+              <span class="quick-spark" aria-hidden="true">✦</span>
+              <input class="quick-input" id="quickInput" type="text" maxlength="120" placeholder="一句话添加：周五下午3点交作业" aria-label="一句话添加日程">
+              <button class="btn btn-dark" type="submit">识别</button>
+            </form>
+            <div class="quick-examples" aria-label="输入示例">
+              <span>试试：</span>
+              <button type="button" class="example-chip" data-example="明天上午10点 小组会议，提前1小时提醒">明天上午10点 小组会议</button>
+              <button type="button" class="example-chip" data-example="周五18:00前交英语作文，提前1天提醒">周五18:00交英语作文</button>
+              <button type="button" class="example-chip" data-example="下周一 体测，重要">下周一 体测</button>
+            </div>
+            <div class="quick-preview" id="quickPreview" hidden>
+              <div class="preview-mark" aria-hidden="true">✦</div>
+              <div class="preview-copy">
+                <span class="preview-label">识别结果</span>
+                <h4 id="previewTitle"></h4>
+                <p id="previewMeta"></p>
+              </div>
+              <div class="preview-actions">
+                <button type="button" class="btn btn-dark" id="previewConfirm">加入</button>
+                <button type="button" class="btn btn-ghost" id="previewTweak">微调</button>
+                <button type="button" class="preview-close" id="previewCancel" aria-label="取消">×</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-filter" id="courseFilter" hidden></div>
+          <div class="task-groups" id="taskList"></div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="side-card" aria-label="截止日期提醒">
+          <div class="side-head">
+            <div>
+              <p class="section-label">DEADLINE RADAR</p>
+              <div class="side-title"><h2>DDL 雷达</h2><span class="count-badge" id="ddlCount">0</span></div>
+            </div>
+            <button type="button" class="icon-btn" id="notifyBtn2" title="设置提醒" aria-label="设置提醒" style="width:32px;height:32px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            </button>
+          </div>
+          <p class="side-sub" id="ddlSub">最近的截止时间，按紧急程度排好。</p>
+          <div class="ddl-list" id="ddlList"></div>
+          <div class="ddl-foot">
+            <span id="ddlFoot">共 0 个待截止</span>
+            <div class="ddl-foot-actions">
+              <button type="button" id="cleanupDdlBtn" title="删除今天及以前截止的日程">清理到今天</button>
+              <button type="button" id="exportQuick">加入手机日历 ↗</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-card calendar-card" aria-label="月历">
+          <div class="cal-head">
+            <h3 id="calTitle">2026年10月</h3>
+            <div class="cal-nav">
+              <button type="button" id="prevMonth" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" id="nextMonth" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span class="legend-item"><span class="legend-dot"></span>日程</span>
+            <span class="legend-item"><span class="legend-dot ddl"></span>DDL</span>
+            <span class="legend-item today-label"><span class="legend-ring"></span>今天</span>
+          </div>
+        </section>
+
+        <section class="tip-card">
+          <p class="section-label">A SMALL REMINDER</p>
+          <h3>把提醒交给日历，<br>把今天留给自己。</h3>
+          <p>浏览器提醒需要页面开着才生效；导出 .ics 到手机系统日历，DDL 才会准时震你一下。</p>
+          <button type="button" class="tip-link" id="tipIcs">导出一份日历 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-left">
+        <span>日序 · 所有数据只保存在这台设备</span>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <span>快捷键 <kbd>N</kbd> 新建 · <kbd>T</kbd> 今天 · <kbd>/</kbd> 一句话添加 · <kbd>Ctrl K</kbd> 搜索</span>
+      </div>
+      <div class="footer-right" id="footerRight">慢慢来，比较快。</div>
+    </footer>
+  </div>
+
+  <section class="view-panel rhythm-page" id="reviewView" data-view-panel="review" hidden aria-label="周复盘">
+    <div class="rhythm-head">
+      <div>
+        <p class="section-label">WEEKLY REVIEW</p>
+        <h1>周复盘</h1>
+        <p class="rhythm-sub" id="reviewSub">每周日晚上，花三分钟把这一周收个尾。</p>
+      </div>
+      <div class="review-week-tools">
+        <button type="button" class="btn btn-outline btn-sm" id="reviewPrev">← 上周</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="reviewThis">回到本周</button>
+        <button type="button" class="btn btn-outline btn-sm" id="reviewNext">下周 →</button>
+      </div>
+    </div>
+    <div class="review-banner" id="reviewReminder" hidden></div>
+    <div id="reviewContent"></div>
+  </section>
+
+  <section class="view-panel rhythm-page" id="habitsView" data-view-panel="habits" hidden aria-label="习惯打卡">
+    <div class="rhythm-head">
+      <div>
+        <p class="section-label">HABITS</p>
+        <h1>习惯</h1>
+        <p class="rhythm-sub">背单词、运动、早睡……不用完美，只要今天也做了一点点。</p>
+      </div>
+      <div class="rhythm-head-actions">
+        <button type="button" class="btn btn-dark" id="habitAddTop">＋ 添加习惯</button>
+      </div>
+    </div>
+    <div class="rhythm-stats" id="habitSummary"></div>
+    <div id="habitGrid" class="habit-grid"></div>
+    <p class="habit-tip">打卡不代表任务，只是给坚持留个痕迹。频率支持「每天」「指定星期」和「每周 N 次」；连续记录以周为单位计算。</p>
+  </section>
+
+  <section class="view-panel schedule-page" id="scheduleView" data-view-panel="schedule" hidden aria-label="学期课表">
+    <div class="rhythm-head">
+      <div>
+        <p class="section-label">SEMESTER SCHEDULE</p>
+        <h1>学期课表</h1>
+      <p class="rhythm-sub" id="scheduleSub">示例学期 · 第 1 周从 3 月 1 日开始</p>
+      </div>
+      <div class="rhythm-head-actions">
+        <button type="button" class="btn btn-outline" id="semesterBtn">学期设置</button>
+        <button type="button" class="btn btn-dark" id="classAddTop">＋ 添加课程</button>
+      </div>
+    </div>
+    <div class="schedule-toolbar">
+      <button type="button" class="btn btn-outline btn-sm" id="ttPrev">← 上一周</button>
+      <div class="tt-week-title"><b id="ttWeekLabel">第 17 周</b><span id="ttWeekRange"></span></div>
+      <button type="button" class="btn btn-outline btn-sm" id="ttNext">下一周 →</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="ttThis">回到本周</button>
+    </div>
+    <div class="tt-wrap"><div class="tt-grid" id="ttGrid"></div></div>
+    <p class="tt-hint">按周显示本学期的固定课程；点击课程可打开课程主页。手机端可左右滑动查看整周。</p>
+    <div class="course-list-head"><p class="section-label">COURSES</p><h2>本学期课程</h2><span id="courseCount"></span></div>
+    <div id="courseList" class="course-list"></div>
+  </section>
+  </main>
+</div>
+
+<button type="button" class="mobile-add" id="mobileAdd" aria-label="新建日程"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建日程</button>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="主导航">
+  <button type="button" class="bottom-tab is-active" data-view="today" aria-label="今日">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+    <span>今日</span>
+  </button>
+  <button type="button" class="bottom-tab" data-view="schedule" aria-label="课表">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h2M14 14h2M8 17h2"/></svg>
+    <span>课表</span>
+  </button>
+  <button type="button" class="bottom-tab" data-view="review" aria-label="复盘">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h10v15H7z"/><path d="M9.5 9h5M9.5 12h5M9.5 15h3"/></svg>
+    <span>复盘</span>
+  </button>
+  <button type="button" class="bottom-tab" data-view="habits" aria-label="习惯">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.2L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.5 4.2L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg>
+    <span>习惯</span>
+  </button>
+</nav>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<dialog class="modal" id="taskDialog">
+  <form class="modal-shell" id="taskForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label" id="taskModalLabel">NEW ENTRY</p>
+        <h2 id="taskModalTitle">新建日程</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeTaskModal" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-error" id="formError" hidden></div>
+      <label class="field field-full" for="fTitle">
+        <span class="field-label">做什么</span>
+        <input id="fTitle" name="title" type="text" maxlength="80" placeholder="例如：高等数学作业 / 小组会议" required>
+      </label>
+      <label class="field field-full" for="fCourse">
+        <span class="field-label">课程 / 项目 <span class="optional">（可选）</span></span>
+        <input id="fCourse" name="course" type="text" maxlength="60" placeholder="例如：计算机网络">
+        <span class="hint">PIBB 同步会自动填入；保存时会写进备注。</span>
+      </label>
+      <div class="form-grid">
+        <label class="field" for="fDate">
+          <span class="field-label">安排在哪天</span>
+          <input id="fDate" name="date" type="date" required>
+        </label>
+        <label class="field" for="fCategory">
+          <span class="field-label">分类</span>
+          <select id="fCategory" name="category">
+            <option value="作业">作业</option>
+            <option value="课程">课程</option>
+            <option value="实验">实验</option>
+            <option value="考试">考试</option>
+            <option value="活动">活动</option>
+            <option value="生活">生活</option>
+            <option value="其他">其他</option>
+          </select>
+        </label>
+        <label class="field" for="fStart">
+          <span class="field-label">开始时间 <span class="optional">（可选）</span></span>
+          <input id="fStart" name="start" type="time">
+        </label>
+        <label class="field" for="fEnd">
+          <span class="field-label">结束时间 <span class="optional">（可选）</span></span>
+          <input id="fEnd" name="end" type="time">
+        </label>
+        <label class="field" for="fDeadline">
+          <span class="field-label">截止时间（DDL）</span>
+          <input id="fDeadline" name="deadline" type="datetime-local">
+          <span class="hint">留空则按当天结束时间 / 23:59 计算。</span>
+        </label>
+        <label class="field" for="fReminder">
+          <span class="field-label">提前提醒</span>
+          <select id="fReminder" name="reminder">
+            <option value="-1">不提醒</option>
+            <option value="0">准时提醒</option>
+            <option value="15">提前 15 分钟</option>
+            <option value="30">提前 30 分钟</option>
+            <option value="60" selected>提前 1 小时</option>
+            <option value="120">提前 2 小时</option>
+            <option value="1440">提前 1 天</option>
+            <option value="2880">提前 2 天</option>
+          </select>
+        </label>
+        <label class="field" for="fEstimate">
+          <span class="field-label">预计耗时</span>
+          <select id="fEstimate" name="estimate">
+            <option value="">按分类估算</option>
+            <option value="15">15 分钟</option>
+            <option value="30">30 分钟</option>
+            <option value="45">45 分钟</option>
+            <option value="60">1 小时</option>
+            <option value="90">1.5 小时</option>
+            <option value="120">2 小时</option>
+            <option value="180">3 小时</option>
+            <option value="240">4 小时</option>
+          </select>
+          <span class="hint">用于今日焦点和排时间建议。</span>
+        </label>
+      </div>
+      <div class="field">
+        <span class="field-label">优先级</span>
+        <div class="segmented" role="radiogroup" aria-label="优先级">
+          <label><input type="radio" name="priority" value="1" checked><span class="seg"><span class="seg-dot"></span>普通</span></label>
+          <label><input type="radio" name="priority" value="2"><span class="seg"><span class="seg-dot"></span>重要</span></label>
+          <label><input type="radio" name="priority" value="3"><span class="seg"><span class="seg-dot"></span>紧急</span></label>
+        </div>
+      </div>
+      <label class="field field-full" for="fNote">
+        <span class="field-label">备注 <span class="optional">（可选）</span></span>
+        <textarea id="fNote" name="note" rows="3" maxlength="300" placeholder="要带的东西、地点、进度……"></textarea>
+      </label>
+      <div class="form-grid">
+        <label class="field" for="fNextStep">
+          <span class="field-label">下一步 <span class="optional">（可选）</span></span>
+          <input id="fNextStep" name="nextStep" type="text" maxlength="120" placeholder="例如：先打开第 3 题">
+        </label>
+        <label class="field" for="fRepeat">
+          <span class="field-label">重复规则</span>
+          <select id="fRepeat" name="repeat">
+            <option value="">不重复</option>
+            <option value="daily">每天</option>
+            <option value="weekly">每周</option>
+            <option value="biweekly">每两周</option>
+            <option value="monthly">每月</option>
+          </select>
+        </label>
+      </div>
+      <label class="field field-full" for="fSubtasks">
+        <span class="field-label">子任务 <span class="optional">（可选，每行一项）</span></span>
+        <textarea id="fSubtasks" name="subtasks" rows="2" maxlength="500" placeholder="打开题目&#10;完成第 1-3 题&#10;检查并提交"></textarea>
+      </label>
+      <label class="field field-full" for="fLinks">
+        <span class="field-label">相关链接 <span class="optional">（可选，每行一条：名称 | 链接）</span></span>
+        <textarea id="fLinks" name="links" rows="2" maxlength="800" placeholder="课程平台 | https://pibb.scu.edu.cn"></textarea>
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-danger" id="deleteTask" hidden>删除日程</button>
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="cancelTask">取消</button>
+      <button type="submit" class="btn btn-dark" id="saveTask">保存日程</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal plan-modal" id="planDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">LIGHT SCHEDULING</p>
+        <h2>轻量排程</h2>
+      </div>
+      <button type="button" class="modal-close" id="planClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="plan-intro">按你的空课时间和已排日程找几个不冲突的时段。这里只给建议，是否放进日程由你决定。</p>
+      <label class="field field-full" for="planTask">
+        <span class="field-label">要安排哪件事</span>
+        <select id="planTask"></select>
+      </label>
+      <div class="plan-task-meta" id="planTaskMeta"></div>
+      <div class="plan-list" id="planList"></div>
+      <p class="plan-footnote">建议已避开课程、已有日程和过去的时段；点「放进去」后才会修改任务时间。</p>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="planCancel">关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal plan-modal" id="weekPlanDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">WEEKLY FOCUS PLAN</p>
+        <h2>这一周怎么排</h2>
+      </div>
+      <button type="button" class="modal-close" id="weekPlanClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="plan-intro">按截止时间和优先级，为今天最值得做的 3 件事各找一个不冲突的时段；这里仍然只给建议，点「放进去」才会写入日程。</p>
+      <div class="plan-list" id="weekPlanList"></div>
+      <p class="plan-footnote">已避开课程、已有日程、过去的时段和本次其他建议；不会自动改动任务时间。</p>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="weekPlanCancel">关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="classDialog">
+  <form class="modal-shell" id="classForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label" id="classModalLabel">NEW CLASS</p>
+        <h2 id="classModalTitle">添加课程</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeClassModal" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-error" id="classFormError" hidden></div>
+      <label class="field field-full" for="fClassCourse">
+        <span class="field-label">课程名称</span>
+        <input id="fClassCourse" name="course" type="text" maxlength="60" placeholder="例如：高等数学" required>
+      </label>
+      <div class="form-grid">
+        <label class="field" for="fClassWeekday">
+          <span class="field-label">星期</span>
+          <select id="fClassWeekday" name="weekday">
+            <option value="1">周一</option><option value="2">周二</option><option value="3">周三</option><option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option>
+          </select>
+        </label>
+        <label class="field" for="fClassRoom">
+          <span class="field-label">教室 <span class="optional">（可选）</span></span>
+        <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：综合楼 C506">
+        </label>
+        <label class="field" for="fClassStart">
+          <span class="field-label">开始节次</span>
+          <select id="fClassStart" name="startPeriod"></select>
+        </label>
+        <label class="field" for="fClassEnd">
+          <span class="field-label">结束节次</span>
+          <select id="fClassEnd" name="endPeriod"></select>
+        </label>
+      </div>
+      <label class="field field-full" for="fClassWeeks">
+        <span class="field-label">上课周次</span>
+        <input id="fClassWeeks" name="weeks" type="text" maxlength="60" placeholder="1-17 或 1-8,10-16" value="1-17">
+        <span class="hint">用逗号分隔多段，支持单双周写法如 1-15单。</span>
+      </label>
+      <label class="field field-full" for="fClassTeacher">
+        <span class="field-label">教师 <span class="optional">（可选）</span></span>
+        <input id="fClassTeacher" name="teacher" type="text" maxlength="40" placeholder="例如：王老师">
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-danger" id="deleteClass" hidden>删除课程</button>
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="cancelClass">取消</button>
+      <button type="submit" class="btn btn-dark" id="saveClass">保存课程</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="semesterDialog">
+  <form class="modal-shell" id="semesterForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label">SEMESTER</p>
+        <h2>学期设置</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeSemesterModal" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <label class="field field-full" for="fSemesterName">
+        <span class="field-label">学期名称</span>
+        <input id="fSemesterName" name="name" type="text" maxlength="50" placeholder="2026-2027 春季学期" required>
+      </label>
+      <label class="field field-full" for="fSemesterStart">
+        <span class="field-label">第 1 周星期一</span>
+        <input id="fSemesterStart" name="start" type="date" required>
+        <span class="hint">用来计算当前是第几周，并决定课表每门课在哪一周显示。</span>
+      </label>
+    </div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="cancelSemester">取消</button>
+      <button type="submit" class="btn btn-dark">保存设置</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-wide" id="courseDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">COURSE HOME</p>
+        <h2 id="courseTitle">课程主页</h2>
+        <p class="hint" id="courseSub"></p>
+      </div>
+      <button type="button" class="modal-close" id="closeCourseModal" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body course-body" id="courseBody"></div>
+  </div>
+</dialog>
+
+<dialog class="modal modal-wide" id="exportDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">TAKE IT WITH YOU</p>
+        <h2>导出到手机</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeExportModal" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="export-lead">选一种适合你的方式。手机网页像一本随身日程册；日历文件负责准时提醒；JSON 用来备份。</p>
+      <div class="export-grid">
+        <button type="button" class="export-option" data-export="phone">
+          <span class="export-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></svg></span>
+          <span><h3>手机网页版 <span class="export-badge">推荐</span></h3><p>单个 HTML 文件，发到微信 / QQ，用手机浏览器打开就能看；日程、习惯打卡和周复盘都在里面。</p></span>
+        </button>
+        <button type="button" class="export-option" data-export="ics">
+          <span class="export-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg></span>
+          <span><h3>手机日历提醒</h3><p>生成 .ics 文件，导入系统日历，每个 DDL 都会按设置时间提醒。</p></span>
+        </button>
+        <button type="button" class="export-option" data-export="json">
+          <span class="export-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M4 7h16M4 7v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7M9 12h6"/></svg></span>
+          <span><h3>数据备份（JSON）</h3><p>完整保存全部日程、备忘、习惯打卡与周复盘，换设备或重装浏览器后可以恢复。</p></span>
+        </button>
+        <button type="button" class="export-option" data-export="print">
+          <span class="export-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></span>
+          <span><h3>打印 / 存为 PDF</h3><p>当前日期的任务清单会排成清爽的 A4 纸面。</p></span>
+        </button>
+      </div>
+      <div class="import-row" id="pwaInstallRow">
+        <button type="button" id="installBtn">安装到手机桌面</button>
+        <span id="installHint">通过 HTTPS 打开后可安装成应用，离线也能打开你的日程。</span>
+      </div>
+      <div class="export-note">
+        <b>手机上怎么打开？</b> 把下载的 <code>rixu-手机版.html</code> 发到微信「文件传输助手」，在手机上点开并选择用浏览器打开。网页会离线保存，也能继续勾选完成。
+      </div>
+      <div class="import-row">
+        <button type="button" id="importBtn">从 JSON 备份恢复</button>
+        <span>导入会合并日程、备忘、习惯打卡与周复盘，不会删除现有内容。</span>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <div class="import-row">
+        <button type="button" id="icsBtn">从 PIBB 日历 (.ics) 导入</button>
+        <span>在 PIBB「日历 → 共享 / 导出」得到 .ics；按 UID 合并，不会删除已有日程。</span>
+        <input type="file" id="icsFile" accept="text/calendar,.ics,application/ics" hidden>
+      </div>
+      <div class="import-row" id="pibbBridgeRow">
+        <button type="button" id="pibbBridgeNow">读取 PIBB 网页桥</button>
+        <span id="pibbBridgeHint">需安装 Tampermonkey 脚本；在已登录 PIBB 的浏览器里读取课程作业。</span>
+      </div>
+      <div class="pibb-bridge-status" id="pibbBridgeStatus" hidden></div>
+      <div class="import-row">
+        <button type="button" id="syncBtnInline">GitHub 云同步设置</button>
+        <span>用 Secret Gist 在电脑和手机之间同步；Token 只保存在本机浏览器。</span>
+      </div>
+      <div class="pibb-log-wrap">
+        <div class="pibb-log-head"><span>PIBB 同步记录</span><small>最近 6 条</small></div>
+        <div id="pibbLog" class="pibb-log"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal modal-small" id="memoDialog">
+  <form class="modal-shell" id="memoForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label">MEMO</p>
+        <h2 id="memoModalTitle">写一条备忘</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeMemoModal" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-error" id="memoError" hidden></div>
+      <label class="field field-full" for="memoText">
+        <span class="field-label">记下什么</span>
+        <textarea id="memoText" rows="5" maxlength="300" placeholder="一个想法、要查的资料、不想忘的小事……"></textarea>
+      </label>
+      <p class="memo-dialog-hint">不必完整，先记下来。Ctrl / ⌘ + Enter 也可以保存。</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-danger" id="memoDelete" hidden>删除备忘</button>
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="memoCancel">取消</button>
+      <button type="submit" class="btn btn-dark" id="memoSave">保存备忘</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-small" id="confirmDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">PLEASE CONFIRM</p>
+        <h2 id="confirmTitle">确认操作</h2>
+      </div>
+      <button type="button" class="modal-close" id="confirmClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-copy" id="confirmCopy"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">取消</button>
+        <button type="button" class="btn btn-dark" id="confirmOk">确认</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal search-modal" id="searchDialog">
+  <div class="modal-shell">
+    <div class="search-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input class="search-input" id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索日程、课程或备忘…" aria-label="搜索日程、课程或备忘">
+      <button type="button" class="modal-close" id="searchClose" aria-label="关闭搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="search-body" id="searchResults" aria-live="polite"></div>
+    <div class="search-foot"><span>Enter 打开第一条结果</span><span><kbd>Esc</kbd> 关闭搜索</span></div>
+  </div>
+</dialog>
+
+<dialog class="modal modal-small sync-modal" id="syncDialog">
+  <form class="modal-shell" id="syncForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label">CLOUD SYNC</p>
+        <h2>GitHub 云同步</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeSyncModal" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="sync-intro">
+        同步文件是 Gist 里的 <b>rixu-sync.json</b>。第一次同步会合并本机与远端数据；以后每天的日程和备忘都可以在电脑、手机之间流动。
+      </div>
+      <div class="form-error" id="syncError" hidden></div>
+      <label class="field field-full" for="syncGistId">
+        <span class="field-label">Gist ID 或链接</span>
+        <input id="syncGistId" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴 Gist 链接，或填 Gist ID">
+      </label>
+      <label class="field field-full" for="syncToken">
+        <span class="field-label">GitHub Token <span class="optional">（只保存在本机）</span></span>
+        <input id="syncToken" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴只勾了 gist 权限的 Token">
+      </label>
+      <p class="sync-hint">Token 不会写入 Gist、JSON 备份或导出的手机页面。公用电脑用完请点「清除凭据」。<a href="https://github.com/settings/tokens" target="_blank" rel="noopener">打开 GitHub Token 设置 ↗</a></p>
+      <label class="sync-check"><input type="checkbox" id="syncAuto"> 自动同步（打开页面、保存修改后）</label>
+      <div class="sync-status" id="syncStatus" aria-live="polite">尚未配置云同步。</div>
+      <div class="sync-actions">
+        <button type="button" class="btn btn-ghost" id="syncTestBtn">测试连接</button>
+        <button type="button" class="btn btn-dark" id="syncNowBtn">立即同步</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-danger" id="syncClearBtn">清除凭据</button>
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="syncClose">关闭</button>
+      <button type="submit" class="btn btn-dark" id="syncSave">保存设置</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-small habit-dio" id="habitDialog">
+  <form class="modal-shell" id="habitForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="section-label">HABIT</p>
+        <h2 id="habitModalTitle">新建习惯</h2>
+      </div>
+      <button type="button" class="modal-close" id="habitClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-error" id="habitError" hidden></div>
+      <label class="field field-full" for="habitName">
+        <span class="field-label">习惯名称</span>
+        <input id="habitName" type="text" maxlength="40" autocomplete="off" placeholder="例如：背单词、运动、23:30 前睡">
+      </label>
+      <div class="field field-full">
+        <span class="field-label">颜色</span>
+        <div class="habit-colors" id="habitColors" role="group" aria-label="习惯颜色"></div>
+      </div>
+      <div class="field field-full">
+        <span class="field-label">频率</span>
+        <div class="habit-freq-tabs" id="habitFreqTabs" role="radiogroup" aria-label="习惯频率">
+          <label><input type="radio" name="habitFreq" value="daily" checked><span>每天</span></label>
+          <label><input type="radio" name="habitFreq" value="weekdays"><span>指定星期</span></label>
+          <label><input type="radio" name="habitFreq" value="weekly"><span>每周 N 次</span></label>
+        </div>
+      </div>
+      <div class="field field-full" id="habitWeekdays" hidden>
+        <span class="field-label">选择星期</span>
+        <div class="habit-days" id="habitDays" role="group" aria-label="选择星期">
+          <label><input type="checkbox" name="habitDay" value="1" checked><span>一</span></label>
+          <label><input type="checkbox" name="habitDay" value="2" checked><span>二</span></label>
+          <label><input type="checkbox" name="habitDay" value="3" checked><span>三</span></label>
+          <label><input type="checkbox" name="habitDay" value="4" checked><span>四</span></label>
+          <label><input type="checkbox" name="habitDay" value="5" checked><span>五</span></label>
+          <label><input type="checkbox" name="habitDay" value="6"><span>六</span></label>
+          <label><input type="checkbox" name="habitDay" value="7"><span>日</span></label>
+        </div>
+      </div>
+      <div class="field field-full" id="habitWeekly" hidden>
+        <span class="field-label">每周次数</span>
+        <div class="habit-weekly-row">
+          每周 <input id="habitTimes" type="number" min="1" max="7" step="1" value="3" inputmode="numeric"> 次
+        </div>
+      </div>
+      <p class="habit-field-hint" id="habitFreqHint">每天：周一到周日都可以打卡。指定星期：只在选中的星期需要打卡。每周 N 次：一周内任意 N 天打卡即可。</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-danger" id="habitDelete" hidden>删除习惯</button>
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="habitCancel">取消</button>
+      <button type="submit" class="btn btn-dark" id="habitSave">保存习惯</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/*__APP_JS__*/
+</script>
+</body>
+</html>

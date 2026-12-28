@@ -1,0 +1,36 @@
+  /* ---------------- DOM cache ---------------- */
+  function cacheEls(){
+    [
+      'topbarDate','brandSub','notifyBtn','notifyBtn2','exportBtn','addTop','heroMonth','heroYear','heroDay',
+      'heroWeekday','heroWeekno','heroEyebrow','heroTitle','heroSub','statOpen','statDdl','progressOrb',
+      'progressText','sampleBanner','clearSample','weekRange','weekChip','weekGrid','prevWeek','nextWeek',
+      'weekToday','dayTitle','dayWeekday','relativePill','dayMeta','addDayBtn','quickForm','quickInput',
+      'quickPreview','previewTitle','previewMeta','previewConfirm','previewTweak','previewCancel','taskList',
+      'ddlCount','ddlSub','ddlList','ddlFoot','cleanupDdlBtn','exportQuick','calTitle','calGrid','prevMonth','nextMonth',
+      'tipIcs','footerRight','mobileAdd','toastStack','taskDialog','taskForm','taskModalLabel','taskModalTitle',
+      'closeTaskModal','formError','fTitle','fCourse','fDate','fCategory','fStart','fEnd','fDeadline','fReminder','fNote',
+      'deleteTask','cancelTask','saveTask','exportDialog','closeExportModal','importBtn','importFile','icsBtn','icsFile',
+      'confirmDialog','confirmTitle','confirmCopy','confirmClose','confirmCancel','confirmOk','dayCard',
+      'memoList','memoCount','memoAdd','memoDialog','memoForm','memoModalTitle','memoText','memoError',
+      'memoDelete','memoCancel','memoSave','closeMemoModal','focusStrip','focusLabel','focusText','focusBtn',
+      'courseFilter','searchBtn','searchDialog','searchInput','searchResults','searchClose',
+      'syncBtn','syncBtnInline','syncDialog','syncForm','syncGistId','syncToken','syncAuto','syncStatus',
+      'syncTestBtn','syncNowBtn','syncClearBtn','syncClose','syncSave','syncError','closeSyncModal',
+      'viewNav','bottomNav','todayView','reviewView','habitsView','todayHabits','todayHabitCount',
+      'todayHabitList','todayHabitManage','reviewReminder','reviewContent','reviewSub','reviewPrev',
+      'reviewThis','reviewNext','habitAddTop','habitSummary','habitGrid','habitDialog','habitForm',
+      'habitModalTitle','habitClose','habitError','habitName','habitColors','habitFreqTabs',
+      'habitWeekdays','habitDays','habitWeekly','habitTimes','habitFreqHint','habitDelete',
+      'habitCancel','habitSave'
+      ,'fNextStep','fRepeat','fSubtasks','fLinks','todayClasses','todayClassList','todayClassCount',
+      'openScheduleBtn','scheduleView','scheduleSub','semesterBtn','classAddTop','ttPrev','ttNext','ttThis',
+      'ttWeekLabel','ttWeekRange','ttGrid','courseCount','courseList',
+      'classDialog','classForm','classModalLabel','classModalTitle','classFormError','closeClassModal',
+      'fClassCourse','fClassWeekday','fClassRoom','fClassStart','fClassEnd','fClassWeeks','fClassTeacher',
+      'deleteClass','cancelClass','saveClass','semesterDialog','semesterForm','closeSemesterModal',
+      'fSemesterName','fSemesterStart','cancelSemester','courseDialog','courseTitle','courseSub','courseBody',
+      'closeCourseModal','fEstimate','focusBoard','focusList','focusHint','focusRefresh','planOpenBtn',
+      'planDialog','planClose','planCancel','planTask','planTaskMeta','planList',
+      'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList'
+    ].forEach(function(id){els[id]=document.getElementById(id);});
+  }
