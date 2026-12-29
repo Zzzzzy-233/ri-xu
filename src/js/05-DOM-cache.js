@@ -28,7 +28,7 @@
       'classDialog','classForm','classModalLabel','classModalTitle','classFormError','closeClassModal',
       'fClassCourse','fClassWeekday','fClassRoom','fClassStart','fClassEnd','fClassWeeks','fClassTeacher',
       'deleteClass','cancelClass','saveClass','semesterDialog','semesterForm','closeSemesterModal',
-      'fSemesterName','fSemesterStart','cancelSemester','courseDialog','courseTitle','courseSub','courseBody',
+      'fSemesterName','fSemesterStart','cancelSemester','switchSemesterBtn','semesterSwitchHint','courseDialog','courseTitle','courseSub','courseBody',
       'closeCourseModal','fEstimate','focusBoard','focusList','focusHint','focusRefresh','focusRandomBtn','planOpenBtn',
       'planDialog','planClose','planCancel','planTask','planTaskMeta','planList',
       'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList',
@@ -37,6 +37,10 @@
       'focusDialog','focusForm','focusDialogTitle','focusDialogSub','focusStartBtn','focusClose','focusCancel','focusMinutes',
       'focusTimerBar','focusTimerRing','focusTimerTime','focusTimerTitle','focusTimerSub','focusPause','focusDone','focusStop',
       'rescheduleDialog','rescheduleTitle','rescheduleOptions','rescheduleClose','rescheduleCancel',
-      'reviewAchievements','spotlightLayer'
+      'reviewAchievements','spotlightLayer',
+      'examBoard','examCount','examHint','examList','examPlanBtn',
+      'examDialog','examClose','examCancel','examDialogTitle','examDialogSub','examDialogBody',
+      'calendarView','calendarSub','calModeTabs','calPagePrev','calPageNext','calPageTitle','calPageRange',
+      'calPageToday','calPageAdd','calMain','calDayPanel'
     ].forEach(function(id){els[id]=document.getElementById(id);});
   }

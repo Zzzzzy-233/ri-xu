@@ -55,7 +55,12 @@
       let index=tasks.findIndex(function(t){return t.pibbContentId&&t.pibbContentId===task.pibbContentId;});
       if(index<0) index=tasks.findIndex(function(t){return t.externalId&&t.externalId===task.pibbContentId;});
       if(index<0) index=tasks.findIndex(function(t){
-        return (t.source==='pibb'||t.source==='ics')&&t.title===task.title&&t.date===task.deadline.slice(0,10);
+        return (t.source==='pibb'||t.source==='ics')&&pibbTaskMatches(t,{
+          title:task.title,
+          course:task.course,
+          date:task.deadline.slice(0,10),
+          deadline:task.deadline
+        });
       });
       if(index>=0){
         existing++;

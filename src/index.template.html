@@ -30,6 +30,7 @@
     </div>
     <nav class="view-nav" id="viewNav" aria-label="主导航">
       <button class="view-tab is-active" type="button" data-view="today" aria-current="page">今日</button>
+      <button class="view-tab" type="button" data-view="calendar">日历</button>
       <button class="view-tab" type="button" data-view="schedule">课表</button>
       <button class="view-tab" type="button" data-view="review">复盘</button>
       <button class="view-tab" type="button" data-view="habits">习惯</button>
@@ -145,6 +146,18 @@
         </div>
       </div>
       <div class="focus-cards" id="focusList"></div>
+    </section>
+
+    <section class="exam-board" id="examBoard" hidden aria-label="考试周">
+      <div class="exam-board-head">
+        <div>
+          <p class="section-label">EXAM WEEK</p>
+          <h2>考试周 <span class="exam-board-count" id="examCount"></span></h2>
+          <p class="exam-board-hint" id="examHint"></p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="examPlanBtn">考试安排与复习建议</button>
+      </div>
+      <div class="exam-board-list" id="examList"></div>
     </section>
 
     <section class="rhythm-today" id="todayRhythm" aria-label="今日节奏">
@@ -295,6 +308,37 @@
     </footer>
   </div>
 
+  <section class="view-panel calendar-page" id="calendarView" data-view-panel="calendar" hidden aria-label="日历">
+    <div class="rhythm-head calendar-head">
+      <div>
+        <p class="section-label">CALENDAR</p>
+        <h1>日历</h1>
+        <p class="rhythm-sub" id="calendarSub">按日、周、月看看接下来要做的事。</p>
+      </div>
+      <div class="calendar-head-tools">
+        <div class="cal-mode-tabs" id="calModeTabs" role="group" aria-label="日历视图切换">
+          <button type="button" class="cal-mode-btn" data-cal-mode="day">日</button>
+          <button type="button" class="cal-mode-btn" data-cal-mode="week">周</button>
+          <button type="button" class="cal-mode-btn is-active" data-cal-mode="month" aria-pressed="true">月</button>
+        </div>
+      </div>
+    </div>
+    <div class="cal-toolbar">
+      <div class="cal-move">
+        <button type="button" class="cal-arrow" id="calPagePrev" aria-label="上一段时间">‹</button>
+        <button type="button" class="cal-arrow" id="calPageNext" aria-label="下一段时间">›</button>
+      </div>
+      <div class="cal-titlewrap">
+        <h2 id="calPageTitle">2026年12月</h2>
+        <span id="calPageRange"></span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="calPageToday">回到今天</button>
+      <button type="button" class="btn btn-outline btn-sm" id="calPageAdd">＋ 加一件事</button>
+    </div>
+    <div class="cal-main" id="calMain"></div>
+    <div class="cal-day-panel" id="calDayPanel"></div>
+  </section>
+
   <section class="view-panel rhythm-page" id="reviewView" data-view-panel="review" hidden aria-label="周复盘">
     <div class="rhythm-head">
       <div>
@@ -361,6 +405,10 @@
   <button type="button" class="bottom-tab is-active" data-view="today" aria-label="今日">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
     <span>今日</span>
+  </button>
+  <button type="button" class="bottom-tab" data-view="calendar" aria-label="日历">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3M8 17h7"/></svg>
+    <span>日历</span>
   </button>
   <button type="button" class="bottom-tab" data-view="schedule" aria-label="课表">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h2M14 14h2M8 17h2"/></svg>
@@ -550,6 +598,24 @@
   </div>
 </dialog>
 
+<dialog class="modal exam-dialog" id="examDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">EXAM WEEK</p>
+        <h2 id="examDialogTitle">考试周</h2>
+        <p class="exam-dialog-sub" id="examDialogSub"></p>
+      </div>
+      <button type="button" class="modal-close" id="examClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body" id="examDialogBody"></div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="examCancel">关闭</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="modal" id="classDialog">
   <form class="modal-shell" id="classForm" novalidate>
     <div class="modal-head">
@@ -563,7 +629,7 @@
       <div class="form-error" id="classFormError" hidden></div>
       <label class="field field-full" for="fClassCourse">
         <span class="field-label">课程名称</span>
-        <input id="fClassCourse" name="course" type="text" maxlength="60" placeholder="例如：高等数学" required>
+        <input id="fClassCourse" name="course" type="text" maxlength="60" placeholder="例如：高等数学2（全英文）" required>
       </label>
       <div class="form-grid">
         <label class="field" for="fClassWeekday">
@@ -574,7 +640,7 @@
         </label>
         <label class="field" for="fClassRoom">
           <span class="field-label">教室 <span class="optional">（可选）</span></span>
-          <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：综合楼 C506">
+          <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：示例楼 A101">
         </label>
         <label class="field" for="fClassStart">
           <span class="field-label">开始节次</span>
@@ -616,7 +682,7 @@
     <div class="modal-body">
       <label class="field field-full" for="fSemesterName">
         <span class="field-label">学期名称</span>
-        <input id="fSemesterName" name="name" type="text" maxlength="50" placeholder="2026-2027 春季学期" required>
+        <input id="fSemesterName" name="name" type="text" maxlength="50" placeholder="示例学期" required>
       </label>
       <label class="field field-full" for="fSemesterStart">
         <span class="field-label">第 1 周星期一</span>

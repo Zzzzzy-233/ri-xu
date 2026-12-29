@@ -109,7 +109,7 @@
     if(!els.courseBody) return;
     const exact=activeCourse.replace(/_([0-9]{2})$/,'');
     const match=function(course){return course===activeCourse||course===exact;};
-    const courseTasks=tasks.filter(function(t){const c=taskCourse(t);return c===activeCourse||c===exact;})
+    const courseTasks=tasks.filter(function(t){const c=taskCourse(t)||(typeof examCourseName==='function'?examCourseName(t):'');return c===activeCourse||c===exact;})
       .sort(function(a,b){
         if(a.done!==b.done) return a.done?1:-1;
         const am=deadlineMs(a)||0,bm=deadlineMs(b)||0;return am-bm;
@@ -123,7 +123,8 @@
     const rowsHTML=rows.map(function(c){return '周'+WEEKDAYS[c.weekday%7]+' '+classPeriodLabel(c)+(c.room?' · '+c.room:'');}).join('　');
     const taskRow=function(t){
       const c=taskCourse(t);
-      return '<button type="button" class="course-task'+(t.done?' done':'')+'" data-course-task="'+escapeHTML(t.id)+'"><span class="ct-check">✓</span><span><b>'+escapeHTML(t.title)+'</b><small>'+escapeHTML(t.category)+(c?' · '+escapeHTML(c):'')+' · '+escapeHTML(t.deadline?deadlineAbsolute(t.deadline):'未设置截止')+'</small></span><span class="ct-meta">'+(t.done?'已完成':escapeHTML(relativeDeadlineLabel(deadlineMs(t)||Date.now())))+'</span></button>';
+      const examMeta=t.category==='考试'&&typeof examMetaLine==='function'?examMetaLine(t):'';
+      return '<button type="button" class="course-task'+(t.done?' done':'')+'" data-course-task="'+escapeHTML(t.id)+'"><span class="ct-check">✓</span><span><b>'+escapeHTML(t.title)+'</b><small>'+escapeHTML(t.category)+(c?' · '+escapeHTML(c):'')+' · '+escapeHTML(t.deadline?deadlineAbsolute(t.deadline):'未设置截止')+(examMeta?' · '+escapeHTML(examMeta):'')+'</small></span><span class="ct-meta">'+(t.done?'已完成':escapeHTML(relativeDeadlineLabel(deadlineMs(t)||Date.now())))+'</span></button>';
     };
     const matRows=mats.length?mats.map(function(m){
       const url=m.url?'<a href="'+escapeHTML(m.url)+'" target="_blank" rel="noopener noreferrer">打开链接 ↗</a>':'';
@@ -143,7 +144,7 @@
       '<section class="course-section"><div class="course-section-head"><h3>资料与备忘</h3><span>'+mats.length+' 条</span></div>'+matRows+
       '<form class="material-form" data-material-form="'+escapeHTML(activeCourse)+'">'+
       '<label class="field field-full"><span class="field-label">添加资料 / 备忘</span><input name="mTitle" type="text" maxlength="80" placeholder="例如：第 3 章课件 / 作业要求在 PIBB / 考试范围" required></label>'+
-      '<label class="field"><span class="field-label">类型</span><select name="mType"><option>资料</option><option>课件</option><option>作业链接</option><option>备忘</option><option>其他</option></select></label>'+
+      '<label class="field"><span class="field-label">类型</span><select name="mType"><option>资料</option><option>课件</option><option>作业链接</option><option>考试范围</option><option>错题</option><option>公式</option><option>备忘</option><option>其他</option></select></label>'+
       '<label class="field"><span class="field-label">链接（可选）</span><input name="mUrl" type="url" maxlength="500" placeholder="https://..."></label>'+
       '<label class="field field-full"><span class="field-label">备注（可选）</span><textarea name="mNote" maxlength="300" placeholder="考试范围、截止时间、要带的东西……"></textarea></label>'+
       '<div class="form-actions"><button type="submit" class="btn btn-dark btn-sm">存到课程主页</button></div></form></section>';
@@ -224,6 +225,16 @@
   function openSemesterModal(){
     els.fSemesterName.value=semesterConfig.name||DEFAULT_SEMESTER.name;
     els.fSemesterStart.value=semesterConfig.start||DEFAULT_SEMESTER.start;
+    if(typeof semesterPresetTarget==='function'){
+      const target=semesterPresetTarget();
+      const targetClasses=semesterPresetClasses(target.start);
+      if(els.semesterSwitchHint){
+        els.semesterSwitchHint.textContent='当前：'+semesterConfig.name+'（'+classSchedule.length+' 个上课时段）。切换到 '+target.name+'（'+targetClasses.length+' 个时段'+'）不会删除当前课表，可随时切回。';
+      }
+      if(els.switchSemesterBtn){
+        els.switchSemesterBtn.textContent=target.start===NEXT_SEMESTER.start?'切换到下学期课表':'切回上学期课表';
+      }
+    }
     if(els.semesterDialog&&!els.semesterDialog.open) els.semesterDialog.showModal();
   }
   function closeSemesterModal(){if(els.semesterDialog&&els.semesterDialog.open) els.semesterDialog.close();}

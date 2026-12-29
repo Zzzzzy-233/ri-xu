@@ -81,6 +81,7 @@
     return {getItem:getItem,setItem:setItem,removeItem:removeItem,readJSON:readJSON,writeJSON:writeJSON};
   })();
   const DEFAULT_SEMESTER = {name:'示例学期',start:'2027-03-01',updatedAt:0};
+  const NEXT_SEMESTER = {name:'示例学期 · 下学期',start:'2027-08-30',updatedAt:0};
   const CLASS_TIMES = [
     null,
     ['08:15','09:00'],['09:10','09:55'],['10:15','11:00'],['11:10','11:55'],
@@ -88,6 +89,11 @@
     ['17:40','18:25'],['19:20','20:05'],['20:15','21:00'],['21:10','21:55']
   ];
   const DEFAULT_CLASSES = [];
+  const NEXT_DEFAULT_CLASSES = [];
+  const OLD_SPRING_CLASS_IDS = [];
+  const TIMETABLE_PRESET_ID = 'public-demo-v1';
+  const TIMETABLE_PRESET_KEY = STORAGE_KEY + '.timetable-preset';
+  const SEMESTER_ARCHIVE_KEY = STORAGE_KEY + '.semester-archive';
 
   const els = {};
   let tasks = [];
@@ -97,6 +103,8 @@
   let selectedDate = todayKey();
   let weekStart = startOfWeek(parseKey(selectedDate));
   let calCursor = new Date(parseKey(selectedDate).getFullYear(),parseKey(selectedDate).getMonth(),1);
+  let calendarDate = startOfDay(parseKey(todayKey()));
+  let calendarMode = 'month';
   let editingId = null;
   let quickDraft = null;
   let deadlineAuto = true;

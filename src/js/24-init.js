@@ -15,18 +15,23 @@
     reviews=loadReviews();
     classSchedule=loadClasses();
     semesterConfig=loadSemester();
+    applyTimetablePreset();
+    applyKnownTimetableFixes();
     courseMaterials=loadMaterials();
     focusSessions=loadFocusSessions();
     pibbSyncLog=loadPibbLog();
     bindEvents();
     bindPlanningEvents();
+    if(typeof bindExamEvents==='function') bindExamEvents();
     renderAll();
     selectedDate=todayKey();
     weekStart=startOfWeek(new Date());
     calCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+    calendarDate=startOfDay(parseKey(todayKey()));
     renderAll();
     setView('today');
     initDelight();
+    if(typeof bindCalendarEvents==='function') bindCalendarEvents();
     startReviewReminder();
     const pibbBridgeNow=document.getElementById('pibbBridgeNow');
     if(pibbBridgeNow){

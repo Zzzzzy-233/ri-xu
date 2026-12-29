@@ -66,13 +66,19 @@ def check_js(script: str) -> bool:
     if not node:
         print("node not found; skipped JS syntax check", file=sys.stderr)
         return True
-    with tempfile.TemporaryDirectory() as td:
-        f = Path(td) / "app.js"
-        f.write_text(script, encoding="utf-8")
+    # Keep the check file inside the project so sandboxed runs never need OS temp.
+    f = ROOT / ".build-check.js"
+    f.write_text(script, encoding="utf-8")
+    try:
         r = subprocess.run([node, "--check", str(f)], capture_output=True, text=True)
-        if r.returncode != 0:
-            print(r.stderr, file=sys.stderr)
-            return False
+    finally:
+        try:
+            f.unlink()
+        except OSError:
+            pass
+    if r.returncode != 0:
+        print(r.stderr, file=sys.stderr)
+        return False
     return True
 
 

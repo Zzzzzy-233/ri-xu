@@ -2350,3 +2350,69 @@ body[data-theme="dusk"]{
     transform:none!important;
   }
 }
+
+/* ===== exam week ===== */
+.exam-board{margin-top:18px;padding:18px 20px 16px;border:1px solid var(--line-soft);border-radius:18px;background:linear-gradient(135deg,var(--surface-3),var(--surface-2));box-shadow:var(--shadow-sm);animation:rise .5s .03s var(--ease) both}
+.exam-board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.exam-board-head h2{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.25;margin:2px 0 4px;letter-spacing:-.01em}
+.exam-board-count{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-family:var(--sans);font-size:10px;font-weight:700;vertical-align:middle;letter-spacing:0}
+.exam-board-hint{margin:0;color:var(--muted);font-size:10.5px;line-height:1.6}
+.exam-board-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.exam-card{display:flex;align-items:stretch;gap:12px;width:100%;padding:12px;border:1px solid var(--line-soft);border-radius:14px;background:var(--surface-3);text-align:left;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease)}
+.exam-card:hover{transform:translateY(-2px);border-color:var(--line);box-shadow:0 12px 26px rgba(51,42,28,.08)}
+.exam-card:active{transform:translateY(0) scale(.99)}
+.exam-card-date{flex:none;width:50px;padding:8px 4px 7px;border-radius:11px;background:var(--accent-soft);color:var(--accent-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.exam-card-date em{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.04em}
+.exam-card-date strong{font-family:var(--serif);font-size:27px;font-weight:500;letter-spacing:-.02em}
+.exam-card-date small{font-size:9px;opacity:.8}
+.exam-card-main{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.exam-card-main b{display:block;font-size:12.5px;font-weight:800;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.exam-card-main small{display:block;font-size:9.5px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.exam-card-main em{font-style:normal;font-size:9.5px;color:var(--accent-deep);opacity:.86}
+.exam-countdown{display:inline-block;margin-bottom:2px;padding:1px 7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-soft);color:var(--ink-2);font-size:9px;font-weight:700;white-space:nowrap}
+.exam-countdown.is-near{background:var(--accent);border-color:var(--accent);color:#fff8ef}
+.exam-focus-flag{color:var(--accent-deep)!important;font-weight:800}
+.exam-focus-flag::before{content:"◆";margin-right:3px;font-size:7px;vertical-align:1px}
+
+dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
+.exam-dialog .modal-shell{max-width:780px}
+.exam-dialog-sub{margin:4px 0 0;color:var(--muted);font-size:10.5px;line-height:1.55}
+.exam-plan-list{display:flex;flex-direction:column;gap:10px}
+.exam-plan{border:1px solid var(--line-soft);border-radius:14px;background:var(--surface-3);padding:13px 14px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.exam-plan.is-focused{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.exam-plan-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.exam-plan-date{padding:2px 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent-deep);font-size:9.5px;font-weight:700;white-space:nowrap}
+.exam-plan-head b{flex:1;min-width:120px;font-size:12.5px;line-height:1.45}
+.exam-plan-meta{margin:7px 0 9px;color:var(--muted);font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.exam-review-list{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exam-review-label{font-size:9px;color:var(--muted);margin-right:2px}
+.exam-review-list .btn{font-size:10px;padding:7px 10px;border-radius:9px}
+.exam-review-done{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--green-soft);color:var(--green);font-size:10px;line-height:1.5}
+.exam-review-done b{font-weight:800}
+.exam-review-done .btn{font-size:9.5px;padding:5px 8px;border-radius:8px}
+.exam-no-slot{padding:8px 10px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:10px;line-height:1.55;background:var(--surface-2)}
+.exam-empty{padding:24px 16px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px}
+
+@media (max-width:980px){
+  .exam-board-list{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .exam-board{padding:15px 15px 14px;border-radius:15px;margin-top:14px}
+  .exam-board-head{align-items:flex-start;gap:10px}
+  .exam-board-head h2{font-size:21px}
+  .exam-board-head .btn{font-size:9.5px;padding:7px 9px;white-space:nowrap}
+  .exam-board-list{display:flex;overflow-x:auto;gap:9px;padding-bottom:3px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .exam-card{min-width:255px;scroll-snap-align:start}
+  .exam-plan-head b{flex-basis:100%;order:3}
+  .exam-plan{padding:12px}
+  .exam-review-list .btn{width:100%;justify-content:center;white-space:normal}
+}
+@media print{
+  .exam-board{display:none!important}
+}
+
+/* semester switch */
+.semester-switch-box{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.42)}
+.semester-switch-box .field-label{margin:0 0 3px}
+.semester-switch-box .hint{margin:0;font-size:9px}
+@media (max-width:760px){.semester-switch-box{flex-direction:column;align-items:stretch}.semester-switch-box .btn{width:100%}}

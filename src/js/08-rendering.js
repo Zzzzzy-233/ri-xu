@@ -3,6 +3,7 @@
     renderTopbar();
     renderHero();
     renderFocusBoard();
+    renderExamBoard();
     renderWeek();
     renderCourseFilter();
     renderDay();
@@ -13,6 +14,7 @@
     renderRhythm();
     renderTodayClasses();
     renderSchedule();
+    renderCalendarPage();
   }
 
   function renderTopbar(){

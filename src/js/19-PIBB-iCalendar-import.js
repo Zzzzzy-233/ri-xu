@@ -128,6 +128,50 @@
     }
     return (h>>>0).toString(36);
   }
+  function pibbTitleKey(value){
+    return String(value||'').toLowerCase()
+      .replace(/（全英文）|\(全英文\)/g,'')
+      .replace(/[\s\-–—_·:：|｜,，.。()（）\[\]【】]/g,'');
+  }
+  function pibbTitleCore(title,course){
+    let text=String(title||'').trim();
+    const rawCourse=String(course||'').trim();
+    if(rawCourse){
+      const cleanCourse=rawCourse.replace(/（全英文）|\(全英文\)/g,'').trim();
+      const prefixes=[rawCourse,cleanCourse].filter(function(v,index,arr){return v&&arr.indexOf(v)===index;});
+      for(const prefix of prefixes){
+        if(text.indexOf(prefix)===0){
+          text=text.slice(prefix.length).replace(/^[\s\-–—_·:：|｜]+/,'');
+          break;
+        }
+      }
+    }
+    return pibbTitleKey(text);
+  }
+  function pibbTaskDateKeys(task){
+    const values=[];
+    [task&&task.date,task&&task.deadline].forEach(function(value){
+      const day=String(value||'').slice(0,10);
+      if(/^\d{4}-\d{2}-\d{2}$/.test(day)&&values.indexOf(day)<0) values.push(day);
+    });
+    return values;
+  }
+  function pibbTitlesLikelySame(taskA,taskB){
+    if(!taskA||!taskB) return false;
+    const titleA=pibbTitleKey(taskA.title);
+    const titleB=pibbTitleKey(taskB.title);
+    if(titleA&&titleA===titleB) return true;
+    const coreA=pibbTitleCore(taskA.title,taskA.course);
+    const coreB=pibbTitleCore(taskB.title,taskB.course);
+    return !!coreA&&coreA===coreB;
+  }
+  function pibbTaskMatches(taskA,taskB){
+    if(!taskA||!taskB) return false;
+    const daysA=pibbTaskDateKeys(taskA);
+    const daysB=pibbTaskDateKeys(taskB);
+    if(!daysA.length||!daysB.length||!daysA.some(function(day){return daysB.indexOf(day)>=0;})) return false;
+    return pibbTitlesLikelySame(taskA,taskB);
+  }
   const ICS_COURSE_NOISE=/^(作业|考试|实验|课程|其他|未分类|默认|全部|assignment|homework|exam|quiz|test|lab|paper|essay|report|project|due|deadline|calendar|日历|pibb|blackboard)$/i;
   function icsCleanCourse(value){
     let v=icsPlainText(value).replace(/\s+/g,' ').trim();
@@ -260,12 +304,16 @@
       if(!opts.silent) showToast(rawEvents.length?'没有新的日程':'没有读到日历事件',rawEvents.length?'这些事件已经清理过，或发生在清理日之前。':'请确认这是 PIBB 导出的 .ics 文件，并且里面包含作业截止日期。',{icon:rawEvents.length?'check':'alert'});
       return {added:0,updated:0,skipped:rawEvents.length,total:0};
     }
-    let added=0,updated=0;
+    let added=0,updated=0,bridgeSkipped=0;
     incoming.forEach(function(task){
       let index=tasks.findIndex(function(t){return t.externalId&&t.externalId===task.externalId;});
       if(index<0) index=tasks.findIndex(function(t){return t.id===task.id;});
       if(index>=0){
         const old=tasks[index];
+        if(old.pibbContentId){
+          bridgeSkipped++;
+          return;
+        }
         const effectiveCourse=task.course||old.course||'';
         const noteBody=stripCourseNote(task.note||old.note||'');
         const effectiveNote=(effectiveCourse?('课程：'+effectiveCourse+(noteBody?' · '+noteBody:'')):noteBody).slice(0,300);
@@ -285,10 +333,14 @@
         if(changed) updated++;
       }else{
         const pibbMatch=tasks.find(function(t){
-          return t.pibbContentId&&t.title===task.title&&t.date===task.date;
+          return t.pibbContentId&&pibbTaskMatches(t,task);
         });
+        if(pibbMatch){
+          bridgeSkipped++;
+          return;
+        }
         const duplicate=pibbMatch||tasks.find(function(t){
-          return !t.externalId&&t.title===task.title&&t.date===task.date;
+          return !t.externalId&&pibbTaskMatches(t,task);
         });
         if(duplicate){
           const effectiveCourse=task.course||duplicate.course||'';
@@ -332,7 +384,7 @@
       else showToast('没有新的日程','这些事件已经都在日序里了。',{icon:'check'});
     }
     if(opts.closeDialog&&els.exportDialog&&els.exportDialog.open) els.exportDialog.close();
-    return {added:added,updated:updated,skipped:rawEvents.length-incoming.length,total:incoming.length};
+    return {added:added,updated:updated,bridgeSkipped:bridgeSkipped,skipped:rawEvents.length-incoming.length+bridgeSkipped,total:incoming.length};
   }
   function importICSFile(file){
     if(!file) return;

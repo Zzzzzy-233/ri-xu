@@ -1,6 +1,7 @@
   /* ---------------- today focus & light scheduling ---------------- */
   function focusCandidateTasks(){
-    return RIXU_CORE.rankFocusTasks(tasks,Date.now(),todayKey(),{deadlineMs:deadlineMs,estimateMinutes:taskEstimateMinutes});
+    const ranked=RIXU_CORE.rankFocusTasks(tasks,Date.now(),todayKey(),{deadlineMs:deadlineMs,estimateMinutes:taskEstimateMinutes});
+    return typeof examPrioritizeFocusTasks==='function'?examPrioritizeFocusTasks(ranked):ranked;
   }
   function focusScore(task){
     return RIXU_CORE.scoreTask(task,Date.now(),todayKey(),{deadlineMs:deadlineMs,estimateMinutes:taskEstimateMinutes});
@@ -46,6 +47,7 @@
     els.focusList.innerHTML=picks.map(function(task,index){
       const course=taskCourse(task);
       const meta=[];
+      if(typeof examBoostForTask==='function'&&examBoostForTask(task)>0) meta.push('<span class="exam-focus-flag">考试周</span>');
       meta.push('<span>预计 <b>'+escapeHTML(estimateLabel(taskEstimateMinutes(task)))+'</b></span>');
       if(course) meta.push('<span>'+escapeHTML(course)+'</span>');
       else if(task.category) meta.push('<span>'+escapeHTML(task.category)+'</span>');

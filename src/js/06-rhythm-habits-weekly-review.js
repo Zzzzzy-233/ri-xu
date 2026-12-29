@@ -596,17 +596,18 @@
   }
   let viewEnterTimer = null;
   function setView(view){
-    if(['today','schedule','review','habits'].indexOf(view)<0) view='today';
+    if(['today','calendar','schedule','review','habits'].indexOf(view)<0) view='today';
     if(currentView==='review'&&view!=='review') saveReviewDraftNow(false);
     const previousView=currentView;
-    const viewOrder={today:0,schedule:1,review:2,habits:3};
+    const viewOrder={today:0,calendar:1,schedule:2,review:3,habits:4};
     currentView=view;
     document.body.dataset.view=view;
     if(els.todayView) els.todayView.hidden=view!=='today';
+    if(els.calendarView) els.calendarView.hidden=view!=='calendar';
     if(els.scheduleView) els.scheduleView.hidden=view!=='schedule';
     if(els.reviewView) els.reviewView.hidden=view!=='review';
     if(els.habitsView) els.habitsView.hidden=view!=='habits';
-    const panels={today:els.todayView,schedule:els.scheduleView,review:els.reviewView,habits:els.habitsView};
+    const panels={today:els.todayView,calendar:els.calendarView,schedule:els.scheduleView,review:els.reviewView,habits:els.habitsView};
     Object.keys(panels).forEach(function(name){
       const panel=panels[name];
       if(panel) panel.classList.remove('view-enter','view-enter-back');
@@ -627,6 +628,7 @@
     });
     renderRhythm();
     renderSchedule();
+    if(typeof renderCalendarPage==='function') renderCalendarPage();
     window.scrollTo(0,0);
   }
   function changeReviewWeek(delta){

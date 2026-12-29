@@ -2366,6 +2366,217 @@ body[data-theme="dusk"]{
     transform:none!important;
   }
 }
+
+/* ===== exam week ===== */
+.exam-board{margin-top:18px;padding:18px 20px 16px;border:1px solid var(--line-soft);border-radius:18px;background:linear-gradient(135deg,var(--surface-3),var(--surface-2));box-shadow:var(--shadow-sm);animation:rise .5s .03s var(--ease) both}
+.exam-board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.exam-board-head h2{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.25;margin:2px 0 4px;letter-spacing:-.01em}
+.exam-board-count{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-family:var(--sans);font-size:10px;font-weight:700;vertical-align:middle;letter-spacing:0}
+.exam-board-hint{margin:0;color:var(--muted);font-size:10.5px;line-height:1.6}
+.exam-board-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.exam-card{display:flex;align-items:stretch;gap:12px;width:100%;padding:12px;border:1px solid var(--line-soft);border-radius:14px;background:var(--surface-3);text-align:left;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease)}
+.exam-card:hover{transform:translateY(-2px);border-color:var(--line);box-shadow:0 12px 26px rgba(51,42,28,.08)}
+.exam-card:active{transform:translateY(0) scale(.99)}
+.exam-card-date{flex:none;width:50px;padding:8px 4px 7px;border-radius:11px;background:var(--accent-soft);color:var(--accent-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.exam-card-date em{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.04em}
+.exam-card-date strong{font-family:var(--serif);font-size:27px;font-weight:500;letter-spacing:-.02em}
+.exam-card-date small{font-size:9px;opacity:.8}
+.exam-card-main{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.exam-card-main b{display:block;font-size:12.5px;font-weight:800;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.exam-card-main small{display:block;font-size:9.5px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.exam-card-main em{font-style:normal;font-size:9.5px;color:var(--accent-deep);opacity:.86}
+.exam-countdown{display:inline-block;margin-bottom:2px;padding:1px 7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-soft);color:var(--ink-2);font-size:9px;font-weight:700;white-space:nowrap}
+.exam-countdown.is-near{background:var(--accent);border-color:var(--accent);color:#fff8ef}
+.exam-focus-flag{color:var(--accent-deep)!important;font-weight:800}
+.exam-focus-flag::before{content:"◆";margin-right:3px;font-size:7px;vertical-align:1px}
+
+dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
+.exam-dialog .modal-shell{max-width:780px}
+.exam-dialog-sub{margin:4px 0 0;color:var(--muted);font-size:10.5px;line-height:1.55}
+.exam-plan-list{display:flex;flex-direction:column;gap:10px}
+.exam-plan{border:1px solid var(--line-soft);border-radius:14px;background:var(--surface-3);padding:13px 14px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.exam-plan.is-focused{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.exam-plan-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.exam-plan-date{padding:2px 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent-deep);font-size:9.5px;font-weight:700;white-space:nowrap}
+.exam-plan-head b{flex:1;min-width:120px;font-size:12.5px;line-height:1.45}
+.exam-plan-meta{margin:7px 0 9px;color:var(--muted);font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.exam-review-list{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exam-review-label{font-size:9px;color:var(--muted);margin-right:2px}
+.exam-review-list .btn{font-size:10px;padding:7px 10px;border-radius:9px}
+.exam-review-done{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--green-soft);color:var(--green);font-size:10px;line-height:1.5}
+.exam-review-done b{font-weight:800}
+.exam-review-done .btn{font-size:9.5px;padding:5px 8px;border-radius:8px}
+.exam-no-slot{padding:8px 10px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:10px;line-height:1.55;background:var(--surface-2)}
+.exam-empty{padding:24px 16px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px}
+
+@media (max-width:980px){
+  .exam-board-list{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .exam-board{padding:15px 15px 14px;border-radius:15px;margin-top:14px}
+  .exam-board-head{align-items:flex-start;gap:10px}
+  .exam-board-head h2{font-size:21px}
+  .exam-board-head .btn{font-size:9.5px;padding:7px 9px;white-space:nowrap}
+  .exam-board-list{display:flex;overflow-x:auto;gap:9px;padding-bottom:3px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .exam-card{min-width:255px;scroll-snap-align:start}
+  .exam-plan-head b{flex-basis:100%;order:3}
+  .exam-plan{padding:12px}
+  .exam-review-list .btn{width:100%;justify-content:center;white-space:normal}
+}
+@media print{
+  .exam-board{display:none!important}
+}
+
+/* semester switch */
+.semester-switch-box{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.42)}
+.semester-switch-box .field-label{margin:0 0 3px}
+.semester-switch-box .hint{margin:0;font-size:9px}
+@media (max-width:760px){.semester-switch-box{flex-direction:column;align-items:stretch}.semester-switch-box .btn{width:100%}}
+
+/* ===== calendar: day / week / month ===== */
+.calendar-page{padding-top:8px;min-height:60vh}
+.calendar-head{margin-bottom:16px}
+.calendar-head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cal-mode-tabs{display:inline-flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.cal-mode-btn{appearance:none;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:11px;font-weight:650;letter-spacing:.04em;padding:7px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.cal-mode-btn:hover{background:var(--surface-2)}
+.cal-mode-btn.is-active{background:var(--ink);color:#faf6ec;box-shadow:0 4px 10px rgba(45,37,28,.14)}
+.cal-mode-btn:active{transform:scale(.95)}
+.cal-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.cal-move{display:flex;align-items:center;gap:5px}
+.cal-arrow{appearance:none;width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--ink-2);font-size:21px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .18s var(--ease),background .18s,color .18s}
+.cal-arrow:hover{background:var(--surface-3);color:var(--ink);transform:translateY(-1px)}
+.cal-arrow:active{transform:scale(.93)}
+.cal-titlewrap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-right:auto;min-width:0}
+.cal-titlewrap h2{font-family:var(--serif);font-size:22px;line-height:1.15;font-weight:600;margin:0;letter-spacing:.01em}
+.cal-titlewrap span{font-size:9.5px;color:var(--muted);white-space:nowrap}
+.cal-main{min-width:0}
+
+/* month */
+.cal-month{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+.cal-month-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:9px 0;text-align:center;background:var(--surface-2);border-bottom:1px solid var(--line);color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.08em}
+.cal-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-month-cell{min-height:116px;min-width:0;padding:8px 8px 7px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);display:flex;flex-direction:column;gap:3px;cursor:pointer;position:relative;transition:background .18s,box-shadow .18s;outline:none}
+.cal-month-cell:nth-child(7n){border-right:0}
+.cal-month-cell:hover{background:var(--surface-2)}
+.cal-month-cell.is-out{background:rgba(120,100,70,.025)}
+.cal-month-cell.is-out .cal-month-date{color:var(--muted-2)}
+.cal-month-cell.is-today .cal-month-date{color:var(--accent);font-weight:800}
+.cal-month-cell.is-selected{background:linear-gradient(180deg,var(--accent-soft),rgba(255,255,255,0) 62%);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.cal-month-cellhead{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.cal-month-date{font-family:var(--serif);font-size:17px;line-height:1;font-weight:600;color:var(--ink)}
+.cal-month-count{font-size:8px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 5px;background:rgba(255,255,255,.45);white-space:nowrap}
+.cal-month-dots{display:none;gap:3px;flex-wrap:wrap;margin-top:1px}
+.cal-month-dot{width:5px;height:5px;border-radius:50%;display:block}
+.cal-month-chips{display:flex;flex-direction:column;gap:3px;margin-top:1px;min-width:0}
+.cal-chip{appearance:none;display:flex;align-items:center;gap:4px;min-width:0;max-width:100%;border:0;border-radius:5px;background:var(--ev-bg);color:var(--ev-fg);padding:2px 4px;font:inherit;font-size:8.5px;line-height:1.35;text-align:left;cursor:pointer;transition:transform .14s var(--ease),filter .14s}
+.cal-chip:hover{filter:brightness(.97);transform:translateY(-1px)}
+.cal-chip i{width:4px;height:4px;border-radius:50%;background:var(--ev-fg);flex:none}
+.cal-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cal-chip.is-done{opacity:.58;text-decoration:line-through}
+.cal-month-more{font-size:8px;color:var(--muted);padding-left:2px}
+
+/* selected-day panel */
+.cal-day-panel{margin-top:16px;padding:15px 18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.cal-daypanel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cal-daypanel-head h3{font-family:var(--serif);font-size:22px;line-height:1.2;font-weight:600;margin:2px 0 2px}
+.cal-daypanel-head p:last-child{font-size:10px;color:var(--muted);margin:0}
+.cal-daypanel-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cal-daypanel-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+.cal-daypanel-section h4{display:flex;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cal-daypanel-section h4 span{font-weight:600;letter-spacing:0}
+.cal-daypanel-empty{font-size:10px;color:var(--muted);margin:0;padding:5px 0}
+.cal-day-item{appearance:none;display:flex;align-items:center;gap:8px;width:100%;margin-bottom:6px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface-2);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.cal-day-item:hover{transform:translateX(2px);background:var(--surface-3)}
+.cal-day-item i{width:6px;height:6px;border-radius:50%;background:var(--ev-fg);flex:none}
+.cal-day-item span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cal-day-item b{font-size:11.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-day-item small{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-day-item.is-done b{text-decoration:line-through;color:var(--muted)}
+
+/* week / day timeline */
+.cal-tl-wrap{padding:12px 14px 10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden}
+.cal-tl-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.cal-tl-scroll.is-week .cal-tl-inner{min-width:840px}
+.cal-tl-head{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:stretch}
+.cal-tl-gutter{width:52px;flex:none}
+.cal-tl-days{display:grid;border-bottom:1px solid var(--line-soft);min-width:0}
+.cal-tl-dayhead{appearance:none;border:0;background:transparent;padding:7px 4px 8px;font:inherit;color:var(--ink-2);display:flex;align-items:baseline;justify-content:center;gap:4px;flex-wrap:wrap;cursor:pointer;border-radius:10px 10px 0 0;transition:background .18s,color .18s}
+.cal-tl-dayhead:hover{background:var(--surface-2)}
+.cal-tl-dayhead span{font-size:9px;color:var(--muted);font-weight:650}
+.cal-tl-dayhead b{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1}
+.cal-tl-dayhead small{font-size:8px;color:var(--muted)}
+.cal-tl-dayhead.is-today,.cal-tl-dayhead.is-today span{color:var(--accent)}
+.cal-tl-dayhead.is-selected{background:var(--accent-soft)}
+.cal-allday-row{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:30px;border-bottom:1px solid var(--line-soft)}
+.cal-allday-label{display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--muted);letter-spacing:.05em}
+.cal-allday-cells{display:grid;min-width:0}
+.cal-allday-cell{display:flex;flex-wrap:wrap;align-items:center;gap:3px;min-width:0;padding:4px 3px;border-left:1px solid var(--line-soft)}
+.cal-allday-cell .cal-chip{max-width:100%}
+.cal-allday-empty{font-size:8px;color:var(--muted-2);padding:1px 4px}
+.cal-more{font-size:8px;color:var(--muted);padding:1px 2px}
+.cal-tl-body{display:grid;grid-template-columns:52px minmax(0,1fr);height:720px}
+.cal-tl-axis{position:relative;height:720px}
+.cal-axis-label{position:absolute;right:7px;transform:translateY(-50%);font-size:8px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.cal-axis-label:first-child{transform:none}
+.cal-axis-label:last-child{transform:translateY(-100%)}
+.cal-tl-cols{display:grid;height:720px;min-width:0}
+.cal-tl-col{position:relative;height:720px;min-width:0;border-left:1px solid var(--line-soft);cursor:cell}
+.cal-tl-col.is-today{background:rgba(181,90,63,.025)}
+.cal-col-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);background-size:100% calc(100% / 18)}
+.cal-event{appearance:none;position:absolute;left:calc(var(--lane,0) * (100% / var(--lanes,1)) + 3px);width:calc(100% / var(--lanes,1) - 6px);border:0;border-left:2.5px solid var(--ev-fg);border-radius:6px;background:var(--ev-bg);color:var(--ev-fg);padding:3px 5px;overflow:hidden;text-align:left;font:inherit;cursor:pointer;z-index:2;box-shadow:0 1px 2px rgba(60,45,30,.05);transition:transform .15s var(--ease),box-shadow .15s}
+.cal-event:hover{transform:translateY(-1px);box-shadow:0 7px 14px rgba(60,45,30,.13);z-index:5}
+.cal-event-title{display:block;font-size:9px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-event-time{display:block;margin-top:1px;font-size:8px;line-height:1.25;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-event.is-done{opacity:.62}
+.cal-event.is-done .cal-event-title{text-decoration:line-through}
+.cal-now-line{position:absolute;left:0;right:0;z-index:4;border-top:1.5px dashed var(--accent);pointer-events:none}
+.cal-now-line span{position:absolute;left:2px;top:-8px;padding:1px 4px;border-radius:99px;background:var(--accent);color:#fff;font-size:7px;line-height:1.2;white-space:nowrap}
+.cal-tl-hint{margin:9px 2px 0;font-size:9px;color:var(--muted)}
+
+@media (max-width:1180px) and (min-width:901px){
+  .view-nav{margin-left:8px}
+  .view-tab{padding:6px 9px;font-size:10.5px}
+}
+@media (max-width:900px){
+  .calendar-page{padding-top:4px}
+  .calendar-head{margin-bottom:12px}
+  .calendar-head h1{font-size:34px}
+  .cal-mode-btn{padding:7px 15px}
+}
+@media (max-width:760px){
+  .cal-toolbar{gap:8px;padding:9px 11px;border-radius:14px}
+  .cal-titlewrap{order:2;width:100%;margin:0;gap:6px}
+  .cal-titlewrap h2{font-size:20px}
+  .cal-titlewrap span{font-size:9px}
+  .cal-move{order:1}
+  #calPageToday{order:3;margin-left:auto}
+  #calPageAdd{order:4;flex:1}
+  .cal-month{border-radius:14px}
+  .cal-month-weekdays{padding:7px 0;font-size:8px}
+  .cal-month-cell{min-height:68px;padding:5px 4px;gap:2px}
+  .cal-month-date{font-size:14px}
+  .cal-month-count{font-size:7px;padding:0 4px}
+  .cal-month-dots{display:flex}
+  .cal-month-chips{display:none}
+  .cal-month-cell.is-selected{background:var(--accent-soft)}
+  .cal-day-panel{padding:13px 14px;border-radius:14px}
+  .cal-daypanel-head h3{font-size:20px}
+  .cal-daypanel-grid{grid-template-columns:1fr;gap:12px}
+  .cal-daypanel-actions .btn{flex:1}
+  .cal-tl-wrap{padding:9px 10px 8px;border-radius:14px}
+  .cal-tl-scroll.is-week .cal-tl-inner{min-width:760px}
+  .cal-tl-body,.cal-tl-axis,.cal-tl-col{height:600px}
+  .cal-event{padding:2px 4px}
+  .cal-event-title{font-size:8px}
+  .cal-event-time{font-size:7px}
+  .cal-tl-dayhead b{font-size:17px}
+  .cal-tl-hint{font-size:8px}
+}
+@media print{
+  .cal-toolbar,.cal-day-panel,.cal-tl-hint{display:none!important}
+  .cal-month-cell{min-height:0}
+}
 </style>
 </head>
 <body>
@@ -2380,6 +2591,7 @@ body[data-theme="dusk"]{
     </div>
     <nav class="view-nav" id="viewNav" aria-label="主导航">
       <button class="view-tab is-active" type="button" data-view="today" aria-current="page">今日</button>
+      <button class="view-tab" type="button" data-view="calendar">日历</button>
       <button class="view-tab" type="button" data-view="schedule">课表</button>
       <button class="view-tab" type="button" data-view="review">复盘</button>
       <button class="view-tab" type="button" data-view="habits">习惯</button>
@@ -2495,6 +2707,18 @@ body[data-theme="dusk"]{
         </div>
       </div>
       <div class="focus-cards" id="focusList"></div>
+    </section>
+
+    <section class="exam-board" id="examBoard" hidden aria-label="考试周">
+      <div class="exam-board-head">
+        <div>
+          <p class="section-label">EXAM WEEK</p>
+          <h2>考试周 <span class="exam-board-count" id="examCount"></span></h2>
+          <p class="exam-board-hint" id="examHint"></p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="examPlanBtn">考试安排与复习建议</button>
+      </div>
+      <div class="exam-board-list" id="examList"></div>
     </section>
 
     <section class="rhythm-today" id="todayRhythm" aria-label="今日节奏">
@@ -2645,6 +2869,37 @@ body[data-theme="dusk"]{
     </footer>
   </div>
 
+  <section class="view-panel calendar-page" id="calendarView" data-view-panel="calendar" hidden aria-label="日历">
+    <div class="rhythm-head calendar-head">
+      <div>
+        <p class="section-label">CALENDAR</p>
+        <h1>日历</h1>
+        <p class="rhythm-sub" id="calendarSub">按日、周、月看看接下来要做的事。</p>
+      </div>
+      <div class="calendar-head-tools">
+        <div class="cal-mode-tabs" id="calModeTabs" role="group" aria-label="日历视图切换">
+          <button type="button" class="cal-mode-btn" data-cal-mode="day">日</button>
+          <button type="button" class="cal-mode-btn" data-cal-mode="week">周</button>
+          <button type="button" class="cal-mode-btn is-active" data-cal-mode="month" aria-pressed="true">月</button>
+        </div>
+      </div>
+    </div>
+    <div class="cal-toolbar">
+      <div class="cal-move">
+        <button type="button" class="cal-arrow" id="calPagePrev" aria-label="上一段时间">‹</button>
+        <button type="button" class="cal-arrow" id="calPageNext" aria-label="下一段时间">›</button>
+      </div>
+      <div class="cal-titlewrap">
+        <h2 id="calPageTitle">2026年12月</h2>
+        <span id="calPageRange"></span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="calPageToday">回到今天</button>
+      <button type="button" class="btn btn-outline btn-sm" id="calPageAdd">＋ 加一件事</button>
+    </div>
+    <div class="cal-main" id="calMain"></div>
+    <div class="cal-day-panel" id="calDayPanel"></div>
+  </section>
+
   <section class="view-panel rhythm-page" id="reviewView" data-view-panel="review" hidden aria-label="周复盘">
     <div class="rhythm-head">
       <div>
@@ -2711,6 +2966,10 @@ body[data-theme="dusk"]{
   <button type="button" class="bottom-tab is-active" data-view="today" aria-label="今日">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
     <span>今日</span>
+  </button>
+  <button type="button" class="bottom-tab" data-view="calendar" aria-label="日历">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3M8 17h7"/></svg>
+    <span>日历</span>
   </button>
   <button type="button" class="bottom-tab" data-view="schedule" aria-label="课表">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h2M14 14h2M8 17h2"/></svg>
@@ -2900,6 +3159,24 @@ body[data-theme="dusk"]{
   </div>
 </dialog>
 
+<dialog class="modal exam-dialog" id="examDialog">
+  <div class="modal-shell">
+    <div class="modal-head">
+      <div>
+        <p class="section-label">EXAM WEEK</p>
+        <h2 id="examDialogTitle">考试周</h2>
+        <p class="exam-dialog-sub" id="examDialogSub"></p>
+      </div>
+      <button type="button" class="modal-close" id="examClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body" id="examDialogBody"></div>
+    <div class="modal-foot">
+      <div class="foot-spacer"></div>
+      <button type="button" class="btn btn-ghost" id="examCancel">关闭</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="modal" id="classDialog">
   <form class="modal-shell" id="classForm" novalidate>
     <div class="modal-head">
@@ -2913,7 +3190,7 @@ body[data-theme="dusk"]{
       <div class="form-error" id="classFormError" hidden></div>
       <label class="field field-full" for="fClassCourse">
         <span class="field-label">课程名称</span>
-        <input id="fClassCourse" name="course" type="text" maxlength="60" placeholder="例如：高等数学" required>
+        <input id="fClassCourse" name="course" type="text" maxlength="60" placeholder="例如：高等数学2（全英文）" required>
       </label>
       <div class="form-grid">
         <label class="field" for="fClassWeekday">
@@ -2924,7 +3201,7 @@ body[data-theme="dusk"]{
         </label>
         <label class="field" for="fClassRoom">
           <span class="field-label">教室 <span class="optional">（可选）</span></span>
-          <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：综合楼 C506">
+          <input id="fClassRoom" name="room" type="text" maxlength="60" placeholder="例如：示例楼 A101">
         </label>
         <label class="field" for="fClassStart">
           <span class="field-label">开始节次</span>
@@ -2966,7 +3243,7 @@ body[data-theme="dusk"]{
     <div class="modal-body">
       <label class="field field-full" for="fSemesterName">
         <span class="field-label">学期名称</span>
-        <input id="fSemesterName" name="name" type="text" maxlength="50" placeholder="2026-2027 春季学期" required>
+        <input id="fSemesterName" name="name" type="text" maxlength="50" placeholder="示例学期" required>
       </label>
       <label class="field field-full" for="fSemesterStart">
         <span class="field-label">第 1 周星期一</span>
@@ -3628,6 +3905,7 @@ body[data-theme="dusk"]{
     return {getItem:getItem,setItem:setItem,removeItem:removeItem,readJSON:readJSON,writeJSON:writeJSON};
   })();
   const DEFAULT_SEMESTER = {name:'示例学期',start:'2027-03-01',updatedAt:0};
+  const NEXT_SEMESTER = {name:'示例学期 · 下学期',start:'2027-08-30',updatedAt:0};
   const CLASS_TIMES = [
     null,
     ['08:15','09:00'],['09:10','09:55'],['10:15','11:00'],['11:10','11:55'],
@@ -3635,6 +3913,11 @@ body[data-theme="dusk"]{
     ['17:40','18:25'],['19:20','20:05'],['20:15','21:00'],['21:10','21:55']
   ];
   const DEFAULT_CLASSES = [];
+  const NEXT_DEFAULT_CLASSES = [];
+  const OLD_SPRING_CLASS_IDS = [];
+  const TIMETABLE_PRESET_ID = 'public-demo-v1';
+  const TIMETABLE_PRESET_KEY = STORAGE_KEY + '.timetable-preset';
+  const SEMESTER_ARCHIVE_KEY = STORAGE_KEY + '.semester-archive';
 
   const els = {};
   let tasks = [];
@@ -3644,6 +3927,8 @@ body[data-theme="dusk"]{
   let selectedDate = todayKey();
   let weekStart = startOfWeek(parseKey(selectedDate));
   let calCursor = new Date(parseKey(selectedDate).getFullYear(),parseKey(selectedDate).getMonth(),1);
+  let calendarDate = startOfDay(parseKey(todayKey()));
+  let calendarMode = 'month';
   let editingId = null;
   let quickDraft = null;
   let deadlineAuto = true;
@@ -4043,6 +4328,41 @@ body[data-theme="dusk"]{
     try{RIXU_STORAGE.setItem(SEMESTER_KEY,JSON.stringify(semesterConfig));}catch(e){}
     if(!applyingSync) scheduleAutoSync();
   }
+  function applyTimetablePreset(){ return false; }
+  function readSemesterArchive(){
+    try{
+      const raw=RIXU_STORAGE.getItem(SEMESTER_ARCHIVE_KEY);
+      const parsed=raw?JSON.parse(raw):{};
+      return parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:{};
+    }catch(e){return {};}
+  }
+  function semesterPresetTarget(){
+    const start=normalizeSemesterValue(semesterConfig).start;
+    return start===NEXT_SEMESTER.start?DEFAULT_SEMESTER:NEXT_SEMESTER;
+  }
+  function semesterPresetClasses(start){
+    const archive=readSemesterArchive();
+    const saved=archive[start];
+    if(saved&&Array.isArray(saved.classes)&&saved.classes.length) return saved.classes.map(normalizeClass).filter(Boolean);
+    const preset=start===NEXT_SEMESTER.start?NEXT_DEFAULT_CLASSES:DEFAULT_CLASSES;
+    return preset.map(normalizeClass).filter(Boolean);
+  }
+  function switchSemesterPreset(){
+    const current=normalizeSemesterValue(semesterConfig);
+    const target=semesterPresetTarget();
+    const archive=readSemesterArchive();
+    archive[current.start]={semester:current,classes:classSchedule.map(normalizeClass).filter(Boolean)};
+    const nextClasses=semesterPresetClasses(target.start);
+    RIXU_STORAGE.setItem(SEMESTER_ARCHIVE_KEY,JSON.stringify(archive));
+    semesterConfig=Object.assign({},target,{updatedAt:Date.now()});
+    classSchedule=nextClasses.map(function(c){return normalizeClass(Object.assign({},c,{createdAt:c.createdAt||Date.now(),updatedAt:Date.now()}));}).filter(Boolean);
+    RIXU_STORAGE.setItem(SEMESTER_KEY,JSON.stringify(semesterConfig));
+    RIXU_STORAGE.setItem(CLASS_KEY,JSON.stringify(classSchedule));
+    scheduleWeekOffset=0;
+    if(typeof scheduleAutoSync==='function'&&!applyingSync) scheduleAutoSync();
+    return target;
+  }
+  function applyKnownTimetableFixes(){ return false; }
   function normalizeMaterial(raw){
     if(!raw||typeof raw!=='object') return null;
     const title=String(raw.title||'').trim().slice(0,80);
@@ -4052,7 +4372,7 @@ body[data-theme="dusk"]{
       id:String(raw.id||uid()),
       course:String(raw.course||'').slice(0,60),
       title:title,
-      type:['资料','课件','作业链接','备忘','其他'].includes(raw.type)?raw.type:'资料',
+      type:['资料','课件','作业链接','考试范围','错题','公式','备忘','其他'].includes(raw.type)?raw.type:'资料',
       url:String(raw.url||'').slice(0,500),
       note:String(raw.note||'').slice(0,300),
       createdAt:created,
@@ -4338,7 +4658,7 @@ body[data-theme="dusk"]{
       'classDialog','classForm','classModalLabel','classModalTitle','classFormError','closeClassModal',
       'fClassCourse','fClassWeekday','fClassRoom','fClassStart','fClassEnd','fClassWeeks','fClassTeacher',
       'deleteClass','cancelClass','saveClass','semesterDialog','semesterForm','closeSemesterModal',
-      'fSemesterName','fSemesterStart','cancelSemester','courseDialog','courseTitle','courseSub','courseBody',
+      'fSemesterName','fSemesterStart','cancelSemester','switchSemesterBtn','semesterSwitchHint','courseDialog','courseTitle','courseSub','courseBody',
       'closeCourseModal','fEstimate','focusBoard','focusList','focusHint','focusRefresh','focusRandomBtn','planOpenBtn',
       'planDialog','planClose','planCancel','planTask','planTaskMeta','planList',
       'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList',
@@ -4347,7 +4667,11 @@ body[data-theme="dusk"]{
       'focusDialog','focusForm','focusDialogTitle','focusDialogSub','focusStartBtn','focusClose','focusCancel','focusMinutes',
       'focusTimerBar','focusTimerRing','focusTimerTime','focusTimerTitle','focusTimerSub','focusPause','focusDone','focusStop',
       'rescheduleDialog','rescheduleTitle','rescheduleOptions','rescheduleClose','rescheduleCancel',
-      'reviewAchievements','spotlightLayer'
+      'reviewAchievements','spotlightLayer',
+      'examBoard','examCount','examHint','examList','examPlanBtn',
+      'examDialog','examClose','examCancel','examDialogTitle','examDialogSub','examDialogBody',
+      'calendarView','calendarSub','calModeTabs','calPagePrev','calPageNext','calPageTitle','calPageRange',
+      'calPageToday','calPageAdd','calMain','calDayPanel'
     ].forEach(function(id){els[id]=document.getElementById(id);});
   }
 
@@ -4949,17 +5273,18 @@ body[data-theme="dusk"]{
   }
   let viewEnterTimer = null;
   function setView(view){
-    if(['today','schedule','review','habits'].indexOf(view)<0) view='today';
+    if(['today','calendar','schedule','review','habits'].indexOf(view)<0) view='today';
     if(currentView==='review'&&view!=='review') saveReviewDraftNow(false);
     const previousView=currentView;
-    const viewOrder={today:0,schedule:1,review:2,habits:3};
+    const viewOrder={today:0,calendar:1,schedule:2,review:3,habits:4};
     currentView=view;
     document.body.dataset.view=view;
     if(els.todayView) els.todayView.hidden=view!=='today';
+    if(els.calendarView) els.calendarView.hidden=view!=='calendar';
     if(els.scheduleView) els.scheduleView.hidden=view!=='schedule';
     if(els.reviewView) els.reviewView.hidden=view!=='review';
     if(els.habitsView) els.habitsView.hidden=view!=='habits';
-    const panels={today:els.todayView,schedule:els.scheduleView,review:els.reviewView,habits:els.habitsView};
+    const panels={today:els.todayView,calendar:els.calendarView,schedule:els.scheduleView,review:els.reviewView,habits:els.habitsView};
     Object.keys(panels).forEach(function(name){
       const panel=panels[name];
       if(panel) panel.classList.remove('view-enter','view-enter-back');
@@ -4980,6 +5305,7 @@ body[data-theme="dusk"]{
     });
     renderRhythm();
     renderSchedule();
+    if(typeof renderCalendarPage==='function') renderCalendarPage();
     window.scrollTo(0,0);
   }
   function changeReviewWeek(delta){
@@ -5137,7 +5463,7 @@ body[data-theme="dusk"]{
     if(!els.courseBody) return;
     const exact=activeCourse.replace(/_([0-9]{2})$/,'');
     const match=function(course){return course===activeCourse||course===exact;};
-    const courseTasks=tasks.filter(function(t){const c=taskCourse(t);return c===activeCourse||c===exact;})
+    const courseTasks=tasks.filter(function(t){const c=taskCourse(t)||(typeof examCourseName==='function'?examCourseName(t):'');return c===activeCourse||c===exact;})
       .sort(function(a,b){
         if(a.done!==b.done) return a.done?1:-1;
         const am=deadlineMs(a)||0,bm=deadlineMs(b)||0;return am-bm;
@@ -5151,7 +5477,8 @@ body[data-theme="dusk"]{
     const rowsHTML=rows.map(function(c){return '周'+WEEKDAYS[c.weekday%7]+' '+classPeriodLabel(c)+(c.room?' · '+c.room:'');}).join('　');
     const taskRow=function(t){
       const c=taskCourse(t);
-      return '<button type="button" class="course-task'+(t.done?' done':'')+'" data-course-task="'+escapeHTML(t.id)+'"><span class="ct-check">✓</span><span><b>'+escapeHTML(t.title)+'</b><small>'+escapeHTML(t.category)+(c?' · '+escapeHTML(c):'')+' · '+escapeHTML(t.deadline?deadlineAbsolute(t.deadline):'未设置截止')+'</small></span><span class="ct-meta">'+(t.done?'已完成':escapeHTML(relativeDeadlineLabel(deadlineMs(t)||Date.now())))+'</span></button>';
+      const examMeta=t.category==='考试'&&typeof examMetaLine==='function'?examMetaLine(t):'';
+      return '<button type="button" class="course-task'+(t.done?' done':'')+'" data-course-task="'+escapeHTML(t.id)+'"><span class="ct-check">✓</span><span><b>'+escapeHTML(t.title)+'</b><small>'+escapeHTML(t.category)+(c?' · '+escapeHTML(c):'')+' · '+escapeHTML(t.deadline?deadlineAbsolute(t.deadline):'未设置截止')+(examMeta?' · '+escapeHTML(examMeta):'')+'</small></span><span class="ct-meta">'+(t.done?'已完成':escapeHTML(relativeDeadlineLabel(deadlineMs(t)||Date.now())))+'</span></button>';
     };
     const matRows=mats.length?mats.map(function(m){
       const url=m.url?'<a href="'+escapeHTML(m.url)+'" target="_blank" rel="noopener noreferrer">打开链接 ↗</a>':'';
@@ -5171,7 +5498,7 @@ body[data-theme="dusk"]{
       '<section class="course-section"><div class="course-section-head"><h3>资料与备忘</h3><span>'+mats.length+' 条</span></div>'+matRows+
       '<form class="material-form" data-material-form="'+escapeHTML(activeCourse)+'">'+
       '<label class="field field-full"><span class="field-label">添加资料 / 备忘</span><input name="mTitle" type="text" maxlength="80" placeholder="例如：第 3 章课件 / 作业要求在 PIBB / 考试范围" required></label>'+
-      '<label class="field"><span class="field-label">类型</span><select name="mType"><option>资料</option><option>课件</option><option>作业链接</option><option>备忘</option><option>其他</option></select></label>'+
+      '<label class="field"><span class="field-label">类型</span><select name="mType"><option>资料</option><option>课件</option><option>作业链接</option><option>考试范围</option><option>错题</option><option>公式</option><option>备忘</option><option>其他</option></select></label>'+
       '<label class="field"><span class="field-label">链接（可选）</span><input name="mUrl" type="url" maxlength="500" placeholder="https://..."></label>'+
       '<label class="field field-full"><span class="field-label">备注（可选）</span><textarea name="mNote" maxlength="300" placeholder="考试范围、截止时间、要带的东西……"></textarea></label>'+
       '<div class="form-actions"><button type="submit" class="btn btn-dark btn-sm">存到课程主页</button></div></form></section>';
@@ -5252,6 +5579,16 @@ body[data-theme="dusk"]{
   function openSemesterModal(){
     els.fSemesterName.value=semesterConfig.name||DEFAULT_SEMESTER.name;
     els.fSemesterStart.value=semesterConfig.start||DEFAULT_SEMESTER.start;
+    if(typeof semesterPresetTarget==='function'){
+      const target=semesterPresetTarget();
+      const targetClasses=semesterPresetClasses(target.start);
+      if(els.semesterSwitchHint){
+        els.semesterSwitchHint.textContent='当前：'+semesterConfig.name+'（'+classSchedule.length+' 个上课时段）。切换到 '+target.name+'（'+targetClasses.length+' 个时段'+'）不会删除当前课表，可随时切回。';
+      }
+      if(els.switchSemesterBtn){
+        els.switchSemesterBtn.textContent=target.start===NEXT_SEMESTER.start?'切换到下学期课表':'切回上学期课表';
+      }
+    }
     if(els.semesterDialog&&!els.semesterDialog.open) els.semesterDialog.showModal();
   }
   function closeSemesterModal(){if(els.semesterDialog&&els.semesterDialog.open) els.semesterDialog.close();}
@@ -5294,6 +5631,7 @@ body[data-theme="dusk"]{
     renderTopbar();
     renderHero();
     renderFocusBoard();
+    renderExamBoard();
     renderWeek();
     renderCourseFilter();
     renderDay();
@@ -5304,6 +5642,7 @@ body[data-theme="dusk"]{
     renderRhythm();
     renderTodayClasses();
     renderSchedule();
+    renderCalendarPage();
   }
 
   function renderTopbar(){
@@ -5416,7 +5755,8 @@ body[data-theme="dusk"]{
 
   /* ---------------- today focus & light scheduling ---------------- */
   function focusCandidateTasks(){
-    return RIXU_CORE.rankFocusTasks(tasks,Date.now(),todayKey(),{deadlineMs:deadlineMs,estimateMinutes:taskEstimateMinutes});
+    const ranked=RIXU_CORE.rankFocusTasks(tasks,Date.now(),todayKey(),{deadlineMs:deadlineMs,estimateMinutes:taskEstimateMinutes});
+    return typeof examPrioritizeFocusTasks==='function'?examPrioritizeFocusTasks(ranked):ranked;
   }
   function focusScore(task){
     return RIXU_CORE.scoreTask(task,Date.now(),todayKey(),{deadlineMs:deadlineMs,estimateMinutes:taskEstimateMinutes});
@@ -5462,6 +5802,7 @@ body[data-theme="dusk"]{
     els.focusList.innerHTML=picks.map(function(task,index){
       const course=taskCourse(task);
       const meta=[];
+      if(typeof examBoostForTask==='function'&&examBoostForTask(task)>0) meta.push('<span class="exam-focus-flag">考试周</span>');
       meta.push('<span>预计 <b>'+escapeHTML(estimateLabel(taskEstimateMinutes(task)))+'</b></span>');
       if(course) meta.push('<span>'+escapeHTML(course)+'</span>');
       else if(task.category) meta.push('<span>'+escapeHTML(task.category)+'</span>');
@@ -7108,6 +7449,50 @@ body[data-theme="dusk"]{
     }
     return (h>>>0).toString(36);
   }
+  function pibbTitleKey(value){
+    return String(value||'').toLowerCase()
+      .replace(/（全英文）|\(全英文\)/g,'')
+      .replace(/[\s\-–—_·:：|｜,，.。()（）\[\]【】]/g,'');
+  }
+  function pibbTitleCore(title,course){
+    let text=String(title||'').trim();
+    const rawCourse=String(course||'').trim();
+    if(rawCourse){
+      const cleanCourse=rawCourse.replace(/（全英文）|\(全英文\)/g,'').trim();
+      const prefixes=[rawCourse,cleanCourse].filter(function(v,index,arr){return v&&arr.indexOf(v)===index;});
+      for(const prefix of prefixes){
+        if(text.indexOf(prefix)===0){
+          text=text.slice(prefix.length).replace(/^[\s\-–—_·:：|｜]+/,'');
+          break;
+        }
+      }
+    }
+    return pibbTitleKey(text);
+  }
+  function pibbTaskDateKeys(task){
+    const values=[];
+    [task&&task.date,task&&task.deadline].forEach(function(value){
+      const day=String(value||'').slice(0,10);
+      if(/^\d{4}-\d{2}-\d{2}$/.test(day)&&values.indexOf(day)<0) values.push(day);
+    });
+    return values;
+  }
+  function pibbTitlesLikelySame(taskA,taskB){
+    if(!taskA||!taskB) return false;
+    const titleA=pibbTitleKey(taskA.title);
+    const titleB=pibbTitleKey(taskB.title);
+    if(titleA&&titleA===titleB) return true;
+    const coreA=pibbTitleCore(taskA.title,taskA.course);
+    const coreB=pibbTitleCore(taskB.title,taskB.course);
+    return !!coreA&&coreA===coreB;
+  }
+  function pibbTaskMatches(taskA,taskB){
+    if(!taskA||!taskB) return false;
+    const daysA=pibbTaskDateKeys(taskA);
+    const daysB=pibbTaskDateKeys(taskB);
+    if(!daysA.length||!daysB.length||!daysA.some(function(day){return daysB.indexOf(day)>=0;})) return false;
+    return pibbTitlesLikelySame(taskA,taskB);
+  }
   const ICS_COURSE_NOISE=/^(作业|考试|实验|课程|其他|未分类|默认|全部|assignment|homework|exam|quiz|test|lab|paper|essay|report|project|due|deadline|calendar|日历|pibb|blackboard)$/i;
   function icsCleanCourse(value){
     let v=icsPlainText(value).replace(/\s+/g,' ').trim();
@@ -7240,12 +7625,16 @@ body[data-theme="dusk"]{
       if(!opts.silent) showToast(rawEvents.length?'没有新的日程':'没有读到日历事件',rawEvents.length?'这些事件已经清理过，或发生在清理日之前。':'请确认这是 PIBB 导出的 .ics 文件，并且里面包含作业截止日期。',{icon:rawEvents.length?'check':'alert'});
       return {added:0,updated:0,skipped:rawEvents.length,total:0};
     }
-    let added=0,updated=0;
+    let added=0,updated=0,bridgeSkipped=0;
     incoming.forEach(function(task){
       let index=tasks.findIndex(function(t){return t.externalId&&t.externalId===task.externalId;});
       if(index<0) index=tasks.findIndex(function(t){return t.id===task.id;});
       if(index>=0){
         const old=tasks[index];
+        if(old.pibbContentId){
+          bridgeSkipped++;
+          return;
+        }
         const effectiveCourse=task.course||old.course||'';
         const noteBody=stripCourseNote(task.note||old.note||'');
         const effectiveNote=(effectiveCourse?('课程：'+effectiveCourse+(noteBody?' · '+noteBody:'')):noteBody).slice(0,300);
@@ -7265,10 +7654,14 @@ body[data-theme="dusk"]{
         if(changed) updated++;
       }else{
         const pibbMatch=tasks.find(function(t){
-          return t.pibbContentId&&t.title===task.title&&t.date===task.date;
+          return t.pibbContentId&&pibbTaskMatches(t,task);
         });
+        if(pibbMatch){
+          bridgeSkipped++;
+          return;
+        }
         const duplicate=pibbMatch||tasks.find(function(t){
-          return !t.externalId&&t.title===task.title&&t.date===task.date;
+          return !t.externalId&&pibbTaskMatches(t,task);
         });
         if(duplicate){
           const effectiveCourse=task.course||duplicate.course||'';
@@ -7312,7 +7705,7 @@ body[data-theme="dusk"]{
       else showToast('没有新的日程','这些事件已经都在日序里了。',{icon:'check'});
     }
     if(opts.closeDialog&&els.exportDialog&&els.exportDialog.open) els.exportDialog.close();
-    return {added:added,updated:updated,skipped:rawEvents.length-incoming.length,total:incoming.length};
+    return {added:added,updated:updated,bridgeSkipped:bridgeSkipped,skipped:rawEvents.length-incoming.length+bridgeSkipped,total:incoming.length};
   }
   function importICSFile(file){
     if(!file) return;
@@ -7389,7 +7782,12 @@ body[data-theme="dusk"]{
       let index=tasks.findIndex(function(t){return t.pibbContentId&&t.pibbContentId===task.pibbContentId;});
       if(index<0) index=tasks.findIndex(function(t){return t.externalId&&t.externalId===task.pibbContentId;});
       if(index<0) index=tasks.findIndex(function(t){
-        return (t.source==='pibb'||t.source==='ics')&&t.title===task.title&&t.date===task.deadline.slice(0,10);
+        return (t.source==='pibb'||t.source==='ics')&&pibbTaskMatches(t,{
+          title:task.title,
+          course:task.course,
+          date:task.deadline.slice(0,10),
+          deadline:task.deadline
+        });
       });
       if(index>=0){
         existing++;
@@ -8111,6 +8509,12 @@ body[data-theme="dusk"]{
       if(els.closeSemesterModal) els.closeSemesterModal.addEventListener('click',closeSemesterModal);
       if(els.cancelSemester) els.cancelSemester.addEventListener('click',closeSemesterModal);
       if(els.semesterForm) els.semesterForm.addEventListener('submit',submitSemesterForm);
+      if(els.switchSemesterBtn) els.switchSemesterBtn.addEventListener('click',function(){
+        const target=switchSemesterPreset();
+        closeSemesterModal();
+        renderAll();
+        showToast('已切换课表',target.name+' · '+classSchedule.length+' 个上课时段');
+      });
       els.semesterDialog.addEventListener('click',function(e){if(e.target===els.semesterDialog) closeSemesterModal();});
     }
     if(els.courseDialog){
@@ -8510,18 +8914,23 @@ body[data-theme="dusk"]{
     reviews=loadReviews();
     classSchedule=loadClasses();
     semesterConfig=loadSemester();
+    applyTimetablePreset();
+    applyKnownTimetableFixes();
     courseMaterials=loadMaterials();
     focusSessions=loadFocusSessions();
     pibbSyncLog=loadPibbLog();
     bindEvents();
     bindPlanningEvents();
+    if(typeof bindExamEvents==='function') bindExamEvents();
     renderAll();
     selectedDate=todayKey();
     weekStart=startOfWeek(new Date());
     calCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+    calendarDate=startOfDay(parseKey(todayKey()));
     renderAll();
     setView('today');
     initDelight();
+    if(typeof bindCalendarEvents==='function') bindCalendarEvents();
     startReviewReminder();
     const pibbBridgeNow=document.getElementById('pibbBridgeNow');
     if(pibbBridgeNow){
@@ -9434,6 +9843,624 @@ body[data-theme="dusk"]{
         }
       },60000);
     }
+  }
+
+  /* ---------------- exam week ---------------- */
+  function examNormText(value){
+    return String(value||'')
+      .replace(/（[^）]*）/g,'')
+      .replace(/\([^)]*\)/g,'')
+      .replace(/[\s_\-·:：]/g,'')
+      .toLowerCase();
+  }
+  function examParseDetails(task){
+    const raw=String(task&&task.note||'');
+    const info={code:'',room:'',seat:''};
+    let m=/课程代码[:：]\s*([^·]+)/.exec(raw);
+    if(m) info.code=m[1].trim();
+    m=/地点[:：]\s*([^·]+)/.exec(raw);
+    if(m) info.room=m[1].trim();
+    m=/座位号[:：]\s*([^·]+)/.exec(raw);
+    if(m) info.seat=m[1].trim();
+    return info;
+  }
+  function examCourseName(task){
+    if(!task) return '';
+    if(task.course) return task.course;
+    if(task.category!=='考试') return '';
+    const title=examNormText(task.title);
+    if(!title) return '';
+    const names=[];
+    (classSchedule||[]).forEach(function(c){
+      if(c&&c.course&&names.indexOf(c.course)<0) names.push(c.course);
+    });
+    let best='';
+    names.forEach(function(name){
+      const base=examNormText(name);
+      if(base&&title.indexOf(base)>=0&&base.length>examNormText(best).length) best=name;
+    });
+    return best;
+  }
+  function examCourseMatches(a,b){
+    const x=examNormText(a), y=examNormText(b);
+    if(!x||!y) return false;
+    return x===y||x.indexOf(y)>=0||y.indexOf(x)>=0;
+  }
+  function examDateTimeLabel(task){
+    const d=parseKey(task.date);
+    return mdLabel(d)+' '+weekdayShort(d)+(task.startTime?' '+task.startTime+(task.endTime?'–'+task.endTime:''):'');
+  }
+  function examMetaLine(task){
+    const info=examParseDetails(task);
+    return [examDateTimeLabel(task),info.room,info.seat?'座位 '+info.seat:'',info.code?'课程代码 '+info.code:''].filter(Boolean).join(' · ');
+  }
+  function upcomingExams(){
+    const today=todayKey();
+    const base=startOfDay(new Date());
+    const hasReal=tasks.some(function(t){return t&&!t.demo;});
+    return tasks.filter(function(t){
+      return t&&t.category==='考试'&&!t.done&&t.date&&t.date>=today&&(!hasReal||!t.demo);
+    }).map(function(t){
+      const d=parseKey(t.date);
+      const info=examParseDetails(t);
+      return {
+        id:t.id,task:t,title:t.title,date:t.date,startTime:t.startTime||'',endTime:t.endTime||'',
+        course:examCourseName(t)||t.course||'',code:info.code,room:info.room,seat:info.seat,
+        days:Math.max(0,Math.round((d-base)/86400000)),
+        sortMs:d+(toMinutes(t.startTime||'00:00')*60000)
+      };
+    }).sort(function(a,b){
+      if(a.sortMs!==b.sortMs) return a.sortMs-b.sortMs;
+      return String(a.title).localeCompare(String(b.title));
+    });
+  }
+  function examCountdownLabel(days){
+    if(days<=0) return '今天';
+    if(days===1) return '明天';
+    return days+' 天后';
+  }
+  function examBoardExams(){
+    const all=upcomingExams();
+    if(!all.length) return [];
+    if(all[0].days>21) return [];
+    return all;
+  }
+  function examCardHTML(exam){
+    const d=parseKey(exam.date);
+    const info=[];
+    if(exam.startTime) info.push(exam.startTime+(exam.endTime?'–'+exam.endTime:''));
+    if(exam.room) info.push(exam.room);
+    if(exam.seat) info.push('座位 '+exam.seat);
+    return '<button type="button" class="exam-card" data-exam-card="'+escapeHTML(exam.id)+'">'+
+      '<span class="exam-card-date"><em>'+String(d.getMonth()+1).padStart(2,'0')+'月</em><strong>'+String(d.getDate()).padStart(2,'0')+'</strong><small>'+weekdayShort(d)+'</small></span>'+
+      '<span class="exam-card-main"><span class="exam-countdown'+(exam.days<=3?' is-near':'')+'">'+examCountdownLabel(exam.days)+'</span>'+
+      '<b>'+escapeHTML(exam.title)+'</b><small>'+escapeHTML(info.join(' · ')||'考试安排')+'</small>'+(exam.course?'<em>'+escapeHTML(exam.course)+'</em>':'')+'</span>'+
+    '</button>';
+  }
+  function renderExamBoard(){
+    if(!els.examBoard||!els.examList) return;
+    const exams=examBoardExams();
+    if(!exams.length){ els.examBoard.hidden=true; return; }
+    els.examBoard.hidden=false;
+    const first=exams[0];
+    if(els.examCount) els.examCount.textContent=exams.length+' 场';
+    if(els.examHint){
+      els.examHint.textContent=(first.days===0?'今天有考试，先看时间和地点。':'距离第一场 '+first.days+' 天，按考试时间排序。')+(exams.length>3?' 点右侧查看全部 '+exams.length+' 场。':'');
+    }
+    els.examList.innerHTML=exams.slice(0,3).map(examCardHTML).join('');
+    if(els.examPlanBtn) els.examPlanBtn.textContent='考试安排与复习建议';
+  }
+  function reviewTaskId(examId){ return 'exam-review-'+examId; }
+  function examReviewTaskFor(exam){
+    const id=reviewTaskId(exam.id);
+    return tasks.find(function(t){return t.id===id;})||null;
+  }
+  function examReviewSlots(exam,extraBusy){
+    const examDate=parseKey(exam.date);
+    const start=new Date(examDate);
+    start.setDate(start.getDate()-3);
+    start.setHours(8,0,0,0);
+    const now=new Date(Math.max(Date.now(),start.getTime()));
+    const reserved=extraBusy||{};
+    const virtualTask={
+      id:'__exam_review__',title:exam.title,date:toKey(now),startTime:'',endTime:'',
+      deadline:exam.date+'T'+(exam.startTime||'23:59'),category:'作业',priority:3,estimateMinutes:90,done:false
+    };
+    try{
+      return RIXU_CORE.suggestPlanSlots(virtualTask,{
+        now:now,nowMs:now.getTime(),todayKey:toKey(now),estimateMinutes:function(t){return Number(t.estimateMinutes)||90;},
+        deadlineMs:deadlineMs,toKey:toKey,addDays:addDays,
+        getBusy:function(dateKey){
+          return mergePlanIntervals(planBusyIntervals(dateKey).concat(reserved[dateKey]||[]));
+        },
+        getDayLabel:planDayLabel
+      }).slice(0,2);
+    }catch(e){ return []; }
+  }
+  function examReviewHTML(exam,slots){
+    const existing=examReviewTaskFor(exam);
+    if(existing){
+      if(existing.done){
+        return '<div class="exam-review-done">复习已完成：<b>'+escapeHTML(mdLabel(parseKey(existing.date))+' '+(existing.startTime||'')+(existing.endTime?'–'+existing.endTime:''))+'</b></div>';
+      }
+      return '<div class="exam-review-done">复习已安排：<b>'+escapeHTML(mdLabel(parseKey(existing.date))+' '+existing.startTime+'–'+existing.endTime)+'</b>'+
+        '<button type="button" class="btn btn-ghost btn-sm" data-exam-review-open="'+escapeHTML(existing.id)+'">查看复习任务</button></div>';
+    }
+    const suggestions=slots||[];
+    if(!suggestions.length) return '<div class="exam-no-slot">考试前没有找到 90 分钟空档，可以缩短预计耗时，或手动安排。</div>';
+    return '<div class="exam-review-list"><span class="exam-review-label">复习建议 · 90 分钟</span>'+suggestions.map(function(slot){
+      return '<button type="button" class="btn btn-outline btn-sm" data-exam-review="'+escapeHTML(exam.id)+'" data-exam-date="'+escapeHTML(slot.date)+'" data-exam-start="'+slot.start+'" data-exam-end="'+slot.end+'">放进去 · '+escapeHTML(slot.dayLabel+' '+planClock(slot.start)+'–'+planClock(slot.end))+'</button>';
+    }).join('')+'</div>';
+  }
+  function examScheduleHTML(exam,slots){
+    return '<div class="exam-plan'+(exam.focus?' is-focused':'')+'" data-exam-plan="'+escapeHTML(exam.id)+'">'+
+      '<div class="exam-plan-head"><span class="exam-plan-date">'+escapeHTML(mdLabel(parseKey(exam.date))+' '+weekdayShort(parseKey(exam.date)))+'</span>'+
+      '<b>'+escapeHTML(exam.title)+'</b><span class="exam-countdown'+(exam.days<=3?' is-near':'')+'">'+examCountdownLabel(exam.days)+'</span></div>'+
+      '<p class="exam-plan-meta">'+escapeHTML([exam.startTime?exam.startTime+(exam.endTime?'–'+exam.endTime:''):'时间待定',exam.room||'地点待定',exam.seat?'座位 '+exam.seat:'',exam.code?'课程代码 '+exam.code:''].join(' · '))+'</p>'+
+      examReviewHTML(exam,slots)+
+    '</div>';
+  }
+  function renderExamDialog(focusId){
+    if(!els.examDialog||!els.examDialogBody) return;
+    const exams=upcomingExams();
+    if(els.examDialogTitle) els.examDialogTitle.textContent='考试周';
+    if(els.examDialogSub){
+      els.examDialogSub.textContent=exams.length?('共 '+exams.length+' 场 · '+(exams[0].days===0?'第一场就在今天':('距离第一场 '+exams[0].days+' 天'))+' · 复习建议只在你点击后才写入日程'):'暂时没有未来的考试。';
+    }
+    if(!exams.length){
+      els.examDialogBody.innerHTML='<div class="exam-empty">还没有未来的考试。可以在添加日程时把分类选为「考试」，填上时间和地点。</div>';
+      return;
+    }
+    const reserved={};
+    const examSlots={};
+    exams.forEach(function(e){
+      if(examReviewTaskFor(e)) return;
+      const slots=examReviewSlots(e,reserved);
+      examSlots[e.id]=slots;
+      slots.forEach(function(slot){
+        if(!reserved[slot.date]) reserved[slot.date]=[];
+        reserved[slot.date].push([slot.start,slot.end]);
+      });
+    });
+    els.examDialogBody.innerHTML='<div class="exam-plan-list">'+exams.map(function(e){
+      const copy=Object.assign({},e); copy.focus=!!focusId&&focusId===e.id;
+      return examScheduleHTML(copy,examSlots[e.id]);
+    }).join('')+'</div><p class="plan-footnote">复习建议按考试日期倒排，已避开课程、已有日程、过去时段和本次其他建议；只有点「放进去」才会生成复习任务。</p>';
+  }
+  function openExamDialog(focusId){
+    if(!els.examDialog) return;
+    renderExamDialog(focusId||'');
+    if(!els.examDialog.open) els.examDialog.showModal();
+    if(focusId){
+      const focused=els.examDialog.querySelector('.exam-plan.is-focused');
+      if(focused&&focused.scrollIntoView) focused.scrollIntoView({block:'center'});
+    }
+  }
+  function createExamReviewTask(examId,date,startMin,endMin){
+    const exam=upcomingExams().find(function(e){return e.id===examId;});
+    if(!exam) return null;
+    const id=reviewTaskId(exam.id);
+    if(tasks.some(function(t){return t.id===id;})) return null;
+    const base=(exam.course||exam.title).replace(/（全英文）/g,'').trim();
+    const start=planClock(startMin),end=planClock(endMin);
+    const task=normalizeTask({
+      id:id,title:'复习：'+base.slice(0,60),date:date,startTime:start,endTime:end,
+      deadline:exam.date+'T'+(exam.startTime||'23:59'),category:'作业',priority:3,
+      estimateMinutes:Math.max(30,endMin-startMin),course:exam.course,note:'考试周复习 · 关联考试：'+exam.title,
+      reminderMinutes:30,done:false
+    });
+    if(!task) return null;
+    tasks.push(task);
+    saveTasks();
+    renderAll();
+    if(els.examDialog&&els.examDialog.open) renderExamDialog(exam.id);
+    showToast('复习已放进日程',base+' · '+mdLabel(parseKey(date))+' '+start+'–'+end,{icon:'calendar'});
+    return task;
+  }
+  function examBoostForTask(task){
+    if(!task||task.done||task.category==='考试') return 0;
+    const course=taskCourse(task)||examCourseName(task);
+    const title=examNormText(task.title);
+    const near=upcomingExams().filter(function(e){return e.days<=7&&e.course;});
+    if(!near.length) return 0;
+    const matched=near.some(function(e){
+      if(course&&examCourseMatches(course,e.course)) return true;
+      const base=examNormText(e.course);
+      return base&&title.indexOf(base)>=0;
+    });
+    if(!matched) return 0;
+    const review=/^exam-review-/.test(task.id)||/复习|刷题|错题|公式|背诵|真题|模考|笔记|总结|整理/.test(task.title+' '+(task.note||''));
+    return review?80:0;
+  }
+  function examPrioritizeFocusTasks(ranked){
+    return ranked.map(function(task,index){return {task:task,index:index,boost:examBoostForTask(task)};})
+      .sort(function(a,b){
+        if(b.boost!==a.boost) return b.boost-a.boost;
+        return a.index-b.index;
+      }).map(function(x){return x.task;});
+  }
+  function bindExamEvents(){
+    if(els.examPlanBtn) els.examPlanBtn.addEventListener('click',function(){openExamDialog();});
+    if(els.examList) els.examList.addEventListener('click',function(e){
+      const card=e.target.closest('[data-exam-card]');
+      if(card) openExamDialog(card.getAttribute('data-exam-card'));
+    });
+    if(els.examDialog){
+      if(els.examClose) els.examClose.addEventListener('click',function(){els.examDialog.close();});
+      if(els.examCancel) els.examCancel.addEventListener('click',function(){els.examDialog.close();});
+      els.examDialog.addEventListener('click',function(e){
+        if(e.target===els.examDialog){els.examDialog.close();return;}
+        const add=e.target.closest('[data-exam-review]');
+        if(add){
+          createExamReviewTask(add.getAttribute('data-exam-review'),add.getAttribute('data-exam-date'),Number(add.getAttribute('data-exam-start')),Number(add.getAttribute('data-exam-end')));
+          return;
+        }
+        const open=e.target.closest('[data-exam-review-open]');
+        if(open){
+          const task=tasks.find(function(t){return t.id===open.getAttribute('data-exam-review-open');});
+          if(task){els.examDialog.close();openTaskModal(task);}
+        }
+      });
+    }
+  }
+
+  /* ---------------- calendar: day / week / month ---------------- */
+  const CAL_START_MIN = 6 * 60;
+  const CAL_END_MIN = 24 * 60;
+  const CAL_SPAN_MIN = CAL_END_MIN - CAL_START_MIN;
+
+  function calMinuteText(min){
+    const m=Math.max(0,Math.min(CAL_END_MIN,Math.round(min)));
+    return pad(Math.floor(m/60))+':'+pad(m%60);
+  }
+  function calTaskRange(task){
+    if(!task.startTime) return null;
+    const s=toMinutes(task.startTime);
+    if(!isFinite(s)) return null;
+    let e=task.endTime?toMinutes(task.endTime):s+30;
+    if(!isFinite(e)||e<=s) e=Math.min(CAL_END_MIN,s+30);
+    return {start:s,end:e};
+  }
+  function calItemsForDate(dateKey){
+    const out=[];
+    tasks.filter(function(t){return t.date===dateKey;}).forEach(function(t){
+      const range=calTaskRange(t);
+      out.push({
+        kind:'task',id:t.id,title:t.title,course:taskCourse(t),done:!!t.done,exam:t.category==='考试',
+        timed:!!range,start:range?range.start:null,end:range?range.end:null,deadline:t.deadline||'',
+        room:'',task:t
+      });
+    });
+    tasks.forEach(function(t){
+      if(t.date===dateKey||t.done||!t.deadline) return;
+      if(String(t.deadline).slice(0,10)!==dateKey) return;
+      out.push({
+        kind:'ddl',id:t.id,title:t.title,course:taskCourse(t),done:false,exam:t.category==='考试',
+        timed:false,start:null,end:null,deadline:t.deadline,room:'',task:t
+      });
+    });
+    classesForDay(dateKey).forEach(function(c){
+      const start=toMinutes(CLASS_TIMES[c.startPeriod][0]);
+      const end=toMinutes(CLASS_TIMES[c.endPeriod][1]);
+      out.push({
+        kind:'class',id:c.id,title:c.course,course:c.course,done:false,exam:false,
+        timed:true,start:start,end:end,deadline:'',room:c.room||'',classItem:c
+      });
+    });
+    return out;
+  }
+  function calSort(a,b){
+    const order={task:0,ddl:1,class:2};
+    const ao=order[a.kind],bo=order[b.kind];
+    if(ao!==bo) return ao-bo;
+    if(a.timed&&b.timed&&a.start!==b.start) return a.start-b.start;
+    if(a.timed!==b.timed) return a.timed?-1:1;
+    if(a.done!==b.done) return a.done?1:-1;
+    return String(a.title).localeCompare(String(b.title),'zh');
+  }
+  function calPalette(item){
+    if(item.kind==='class'){
+      const c=courseColor(item.course);
+      return {fg:c.fg,bg:c.bg};
+    }
+    if(item.course){
+      const c=courseColor(item.course);
+      return {fg:c.fg,bg:c.bg};
+    }
+    if(item.exam) return {fg:'#b04a31',bg:'#f6dfd5'};
+    if(item.done) return {fg:'#4e6d58',bg:'#e4eee3'};
+    if(item.kind==='ddl') return {fg:'#9b6a26',bg:'#f5e8d0'};
+    if(item.task&&item.task.priority===3) return {fg:'#b04a31',bg:'#f7e3dc'};
+    return {fg:'#7a5f45',bg:'#f3ede2'};
+  }
+  function calStyle(item){
+    const p=calPalette(item);
+    return '--ev-fg:'+p.fg+';--ev-bg:'+p.bg+';';
+  }
+  function calDataAttr(item){
+    if(item.kind==='class') return 'data-cal-course="'+escapeHTML(item.course)+'"';
+    return 'data-cal-task="'+escapeHTML(item.id)+'"';
+  }
+  function calEventTime(item){
+    if(item.timed) return calMinuteText(item.start)+'–'+calMinuteText(item.end);
+    if(item.kind==='ddl') return '截止 '+deadlineAbsolute(item.deadline);
+    return '全天';
+  }
+  function calEventHTML(item){
+    let top=0,height=0;
+    if(item.timed){
+      const s=Math.max(CAL_START_MIN,Math.min(CAL_END_MIN,item.start));
+      const e=Math.max(s+1,Math.min(CAL_END_MIN,item.end));
+      top=(s-CAL_START_MIN)/CAL_SPAN_MIN*100;
+      height=(e-s)/CAL_SPAN_MIN*100;
+    }
+    const time=calEventTime(item);
+    const cls='cal-event is-'+item.kind+(item.done?' is-done':'')+(item.exam?' is-exam':'');
+    return '<button type="button" class="'+cls+'" '+calDataAttr(item)+' style="'+calStyle(item)+'top:'+top.toFixed(3)+'%;height:'+height.toFixed(3)+'%;--lane:'+(item.lane||0)+';--lanes:'+(item.lanes||1)+'" title="'+escapeHTML(item.title+' · '+time+(item.room?' · '+item.room:''))+'" aria-label="'+escapeHTML(item.title+'，'+time)+'">'+
+      '<span class="cal-event-title">'+escapeHTML(item.title)+'</span>'+
+      '<span class="cal-event-time">'+escapeHTML(time)+(item.room?' · '+escapeHTML(item.room):'')+'</span>'+
+    '</button>';
+  }
+  function calChipHTML(item,max){
+    const label=(item.kind==='ddl'?'截止 · ':'')+item.title;
+    const trimmed=max&&label.length>max?label.slice(0,max)+'…':label;
+    return '<button type="button" class="cal-chip is-'+item.kind+(item.done?' is-done':'')+'" '+calDataAttr(item)+' style="'+calStyle(item)+'" title="'+escapeHTML(label+' · '+calEventTime(item))+'"><i aria-hidden="true"></i><span>'+escapeHTML(trimmed)+'</span></button>';
+  }
+  function calTimedItems(items){
+    return items.filter(function(i){return i.timed;}).sort(function(a,b){return a.start-b.start||a.end-b.end;});
+  }
+  function calAllDayItems(items){
+    return items.filter(function(i){return !i.timed;}).sort(calSort);
+  }
+  function calAssignLanes(items){
+    const sorted=items.slice().sort(function(a,b){return a.start-b.start||a.end-b.end;});
+    const ends=[];
+    sorted.forEach(function(item){
+      let lane=0;
+      while(lane<ends.length&&ends[lane]>item.start) lane++;
+      ends[lane]=item.end;
+      item.lane=lane;
+    });
+    const lanes=Math.max(1,ends.length);
+    sorted.forEach(function(item){item.lanes=lanes;});
+    return sorted;
+  }
+  function calDayHeadLabel(d){
+    return '周'+WEEKDAYS[d.getDay()]+' · '+(d.getMonth()+1)+'/'+d.getDate();
+  }
+  function calTimelineHTML(dates){
+    const multi=dates.length>1;
+    const today=todayKey();
+    let head='<div class="cal-tl-head"><div class="cal-tl-gutter"></div><div class="cal-tl-days" style="grid-template-columns:repeat('+dates.length+',minmax(0,1fr))">';
+    dates.forEach(function(d){
+      const key=toKey(d);
+      head+='<button type="button" class="cal-tl-dayhead'+(key===today?' is-today':'')+(key===selectedDate?' is-selected':'')+'" data-cal-goto-day="'+key+'" title="打开 '+escapeHTML(mdLabel(d))+' 的日视图">'+
+        '<span>周'+WEEKDAYS[d.getDay()]+'</span><b>'+d.getDate()+'</b><small>'+(d.getMonth()+1)+' 月</small></button>';
+    });
+    head+='</div></div>';
+    let allDay='<div class="cal-allday-row"><div class="cal-tl-gutter cal-allday-label">全天</div><div class="cal-allday-cells" style="grid-template-columns:repeat('+dates.length+',minmax(0,1fr))">';
+    dates.forEach(function(d){
+      const key=toKey(d);
+      const list=calAllDayItems(calItemsForDate(key));
+      const max=multi?3:99;
+      allDay+='<div class="cal-allday-cell">'+(list.length?list.slice(0,max).map(function(item){return calChipHTML(item,multi?10:20);}).join('')+(list.length>max?'<span class="cal-more">+'+(list.length-max)+'</span>':''):'<span class="cal-allday-empty">—</span>')+'</div>';
+    });
+    allDay+='</div></div>';
+    let axis='<div class="cal-tl-axis" aria-hidden="true">';
+    for(let h=6;h<=24;h++){
+      axis+='<span class="cal-axis-label" style="top:'+((h-6)/18*100)+'%">'+(h===24?'24:00':pad(h)+':00')+'</span>';
+    }
+    axis+='</div>';
+    let cols='<div class="cal-tl-cols" style="grid-template-columns:repeat('+dates.length+',minmax(0,1fr))">';
+    dates.forEach(function(d){
+      const key=toKey(d);
+      const items=calItemsForDate(key);
+      const timed=calAssignLanes(calTimedItems(items));
+      const now=new Date();
+      const nowMinutes=now.getHours()*60+now.getMinutes();
+      const showNow=key===today&&nowMinutes>=CAL_START_MIN&&nowMinutes<CAL_END_MIN;
+      cols+='<div class="cal-tl-col'+(key===today?' is-today':'')+'" data-cal-col="'+key+'">'+
+        '<div class="cal-col-bg" aria-hidden="true"></div>'+
+        (showNow?'<div class="cal-now-line" style="top:'+((nowMinutes-CAL_START_MIN)/CAL_SPAN_MIN*100).toFixed(3)+'%"><span>现在 '+(pad(now.getHours())+':'+pad(now.getMinutes()))+'</span></div>':'')+
+        timed.map(calEventHTML).join('')+
+      '</div>';
+    });
+    cols+='</div>';
+    return '<div class="cal-tl-wrap"><div class="cal-tl-scroll'+(multi?' is-week':'')+'"><div class="cal-tl-inner">'+head+allDay+'<div class="cal-tl-body">'+axis+cols+'</div></div></div>'+
+      (multi?'<p class="cal-tl-hint">左右滑动查看整周。点击空白时段可以给那一天加一件事。</p>':'')+'</div>';
+  }
+  function calSameMonth(key,d){
+    if(!key) return false;
+    const k=parseKey(key);
+    return k.getFullYear()===d.getFullYear()&&k.getMonth()===d.getMonth();
+  }
+  function calMonthHTML(){
+    const y=calendarDate.getFullYear(),m=calendarDate.getMonth();
+    const first=new Date(y,m,1);
+    const firstMon=addDays(first,-((first.getDay()||7)-1));
+    const today=todayKey();
+    const selectedKey=calSameMonth(selectedDate,calendarDate)?selectedDate:toKey(first);
+    const monthDays=['一','二','三','四','五','六','日'];
+    let html='<div class="cal-month"><div class="cal-month-weekdays">'+monthDays.map(function(w){return '<span>周'+w+'</span>';}).join('')+'</div><div class="cal-month-grid" role="grid">';
+    for(let i=0;i<42;i++){
+      const d=addDays(firstMon,i);
+      const key=toKey(d);
+      const items=calItemsForDate(key).sort(calSort);
+      const chips=items.slice(0,3).map(function(item){return calChipHTML(item,8);}).join('');
+      const dots=items.slice(0,5).map(function(item){return '<i class="cal-month-dot" style="background:'+calPalette(item).fg+'"></i>';}).join('');
+      html+='<div class="cal-month-cell'+(d.getMonth()!==m?' is-out':'')+(key===today?' is-today':'')+(key===selectedKey?' is-selected':'')+'" data-cal-day="'+key+'" role="gridcell" tabindex="0" aria-selected="'+(key===selectedKey?'true':'false')+'" aria-label="'+escapeHTML(mdLabel(d)+'，'+items.length+' 项安排')+'">'+
+        '<div class="cal-month-cellhead"><span class="cal-month-date">'+d.getDate()+'</span>'+(items.length?'<span class="cal-month-count">'+items.length+'</span>':'')+'</div>'+
+        '<div class="cal-month-dots">'+dots+'</div>'+
+        '<div class="cal-month-chips">'+chips+(items.length>3?'<span class="cal-month-more">+'+(items.length-3)+'</span>':'')+'</div>'+
+      '</div>';
+    }
+    html+='</div></div>';
+    return html;
+  }
+  function calDayItemHTML(item){
+    const time=calEventTime(item);
+    const label=item.kind==='class'?'课程':(item.kind==='ddl'?'截止':(item.exam?'考试':(item.task&&item.task.category)||'任务'));
+    return '<button type="button" class="cal-day-item is-'+item.kind+(item.done?' is-done':'')+'" '+calDataAttr(item)+' style="'+calStyle(item)+'">'+
+      '<i aria-hidden="true"></i><span><b>'+escapeHTML(item.title)+'</b><small>'+escapeHTML(label+' · '+time+(item.room?' · '+item.room:''))+'</small></span></button>';
+  }
+  function calDayPanelHTML(key){
+    const d=parseKey(key);
+    const items=calItemsForDate(key).sort(calSort);
+    const tasksItems=items.filter(function(i){return i.kind==='task'||i.kind==='ddl';});
+    const classItems=items.filter(function(i){return i.kind==='class';});
+    const section=function(title,list,empty){
+      return '<section class="cal-daypanel-section"><h4>'+title+'<span>'+list.length+'</span></h4>'+(list.length?list.map(calDayItemHTML).join(''):'<p class="cal-daypanel-empty">'+empty+'</p>')+'</section>';
+    };
+    return '<div class="cal-daypanel-head"><div><p class="section-label">SELECTED DAY</p><h3>'+escapeHTML(mdLabel(d)+' · '+WEEKDAYS_LONG[d.getDay()])+'</h3><p>'+items.length+' 项安排</p></div><div class="cal-daypanel-actions">'+
+      '<button type="button" class="btn btn-outline btn-sm" data-cal-add-day="'+key+'">＋ 加一件事</button>'+
+      '<button type="button" class="btn btn-ghost btn-sm" data-cal-open-day="'+key+'">打开日视图 →</button></div></div>'+
+      '<div class="cal-daypanel-grid">'+section('要做的事',tasksItems,'这一天没有待办。')+section('课程',classItems,'这一天没有课。')+'</div>';
+  }
+  function renderCalendarPage(){
+    if(!els.calMain||!els.calendarView) return;
+    if(!calendarDate) calendarDate=startOfDay(parseKey(selectedDate));
+    const today=todayKey();
+    let title='',range='',main='',panel='';
+    if(calendarMode==='month'){
+      const y=calendarDate.getFullYear(),m=calendarDate.getMonth();
+      const last=new Date(y,m+1,0);
+      title=y+'年'+(m+1)+'月';
+      range=(m+1)+'月1日 — '+(m+1)+'月'+last.getDate()+'日';
+      main=calMonthHTML();
+      panel=calDayPanelHTML(calSameMonth(selectedDate,calendarDate)?selectedDate:toKey(new Date(y,m,1)));
+    }else if(calendarMode==='week'){
+      const start=startOfWeek(calendarDate),end=addDays(start,6);
+      title=mdLabel(start)+' — '+mdLabel(end);
+      range=start.getFullYear()+'年 · 第 '+isoWeek(start)+' 周';
+      const dates=[]; for(let i=0;i<7;i++) dates.push(addDays(start,i));
+      main=calTimelineHTML(dates);
+    }else{
+      title=mdLabel(calendarDate);
+      range=WEEKDAYS_LONG[calendarDate.getDay()]+' · 第 '+isoWeek(calendarDate)+' 周';
+      main=calTimelineHTML([calendarDate]);
+    }
+    els.calPageTitle.textContent=title;
+    els.calPageRange.textContent=range;
+    els.calendarSub.textContent=calendarMode==='month'?'月视图 · 点击日期查看当天；点击卡片打开日程。':(calendarMode==='week'?'周视图 · 点击日期标题切到日视图；点击空白时段新建。':'日视图 · 点击空白时段新建；点击卡片打开日程。');
+    els.calMain.innerHTML=main;
+    els.calDayPanel.innerHTML=panel;
+    els.calDayPanel.hidden=calendarMode!=='month';
+    if(els.calModeTabs){
+      els.calModeTabs.querySelectorAll('[data-cal-mode]').forEach(function(btn){
+        const active=btn.dataset.calMode===calendarMode;
+        btn.classList.toggle('is-active',active);
+        btn.setAttribute('aria-pressed',active?'true':'false');
+      });
+    }
+    if(els.calPageToday) els.calPageToday.disabled=calendarMode==='month'?calSameMonth(today,calendarDate):toKey(calendarDate)===today;
+  }
+  function moveCalendar(delta){
+    if(calendarMode==='month'){
+      calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+delta,1);
+    }else{
+      calendarDate=addDays(calendarDate,delta*(calendarMode==='week'?7:1));
+      selectedDate=toKey(calendarDate);
+    }
+    renderAll();
+  }
+  function setCalendarMode(mode){
+    if(['day','week','month'].indexOf(mode)<0) return;
+    if(mode==='month'){
+      calendarDate=parseKey(selectedDate);
+    }else if(calendarMode==='month'){
+      const anchor=calSameMonth(selectedDate,calendarDate)?selectedDate:toKey(calendarDate);
+      calendarDate=parseKey(anchor);
+      selectedDate=anchor;
+    }
+    calendarMode=mode;
+    renderCalendarPage();
+  }
+  function calOpenTask(id){
+    const task=tasks.find(function(t){return t.id===id;});
+    if(task) openTaskModal(task);
+  }
+  function calAddAt(dateKey,startMin){
+    if(startMin!==undefined){
+      const end=Math.min(CAL_END_MIN,startMin+60);
+      openTaskModal(null,{date:dateKey,startTime:calMinuteText(startMin),endTime:calMinuteText(end),deadline:dateKey+'T'+calMinuteText(end)});
+    }else{
+      openTaskModal(null,{date:dateKey});
+    }
+  }
+  function calActivate(target,e){
+    const taskBtn=target.closest('[data-cal-task]');
+    if(taskBtn){calOpenTask(taskBtn.dataset.calTask);return true;}
+    const courseBtn=target.closest('[data-cal-course]');
+    if(courseBtn){openCourseHome(courseBtn.dataset.calCourse);return true;}
+    const gotoDay=target.closest('[data-cal-goto-day]');
+    if(gotoDay){
+      const key=gotoDay.dataset.calGotoDay;
+      calendarDate=parseKey(key); selectedDate=key; calendarMode='day'; renderAll();
+      return true;
+    }
+    const addDay=target.closest('[data-cal-add-day]');
+    if(addDay){calAddAt(addDay.dataset.calAddDay);return true;}
+    const openDay=target.closest('[data-cal-open-day]');
+    if(openDay){
+      const key=openDay.dataset.calOpenDay;
+      calendarDate=parseKey(key); selectedDate=key; calendarMode='day'; renderAll();
+      return true;
+    }
+    const dayCell=target.closest('[data-cal-day]');
+    if(dayCell){
+      const key=dayCell.dataset.calDay;
+      calendarDate=parseKey(key); selectedDate=key;
+      calCursor=new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1);
+      renderAll();
+      return true;
+    }
+    const col=target.closest('[data-cal-col]');
+    if(col){
+      const key=col.dataset.calCol;
+      const rect=col.getBoundingClientRect();
+      const y=Math.max(0,Math.min(rect.height,e.clientY-rect.top));
+      let start=CAL_START_MIN+Math.round((y/rect.height*CAL_SPAN_MIN)/15)*15;
+      start=Math.max(CAL_START_MIN,Math.min(CAL_END_MIN-30,start));
+      calAddAt(key,start);
+      return true;
+    }
+    return false;
+  }
+  function bindCalendarEvents(){
+    if(els.calModeTabs){
+      els.calModeTabs.addEventListener('click',function(e){
+        const btn=e.target.closest('[data-cal-mode]');
+        if(btn) setCalendarMode(btn.dataset.calMode);
+      });
+    }
+    if(els.calPagePrev) els.calPagePrev.addEventListener('click',function(){moveCalendar(-1);});
+    if(els.calPageNext) els.calPageNext.addEventListener('click',function(){moveCalendar(1);});
+    if(els.calPageToday) els.calPageToday.addEventListener('click',function(){
+      calendarDate=startOfDay(new Date()); selectedDate=todayKey(); renderAll();
+    });
+    if(els.calPageAdd) els.calPageAdd.addEventListener('click',function(){
+      let key=toKey(calendarDate);
+      if(calendarMode==='month'){
+        key=calSameMonth(selectedDate,calendarDate)?selectedDate:toKey(new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1));
+      }
+      calAddAt(key);
+    });
+    if(els.calMain) els.calMain.addEventListener('click',function(e){
+      if(calActivate(e.target,e)) e.stopPropagation();
+    });
+    if(els.calDayPanel) els.calDayPanel.addEventListener('click',function(e){
+      if(calActivate(e.target,e)) e.stopPropagation();
+    });
+    if(els.calMain) els.calMain.addEventListener('keydown',function(e){
+      if(e.key!=='Enter'&&e.key!==' ') return;
+      const cell=e.target.closest('[data-cal-day]');
+      if(!cell||e.target!==cell) return;
+      e.preventDefault();
+      const key=cell.dataset.calDay;
+      calendarDate=parseKey(key); selectedDate=key;
+      calCursor=new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1);
+      renderAll();
+    });
   }
 })();
 </script>

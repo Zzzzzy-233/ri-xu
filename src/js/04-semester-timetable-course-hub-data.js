@@ -117,6 +117,41 @@
     try{RIXU_STORAGE.setItem(SEMESTER_KEY,JSON.stringify(semesterConfig));}catch(e){}
     if(!applyingSync) scheduleAutoSync();
   }
+  function applyTimetablePreset(){ return false; }
+  function readSemesterArchive(){
+    try{
+      const raw=RIXU_STORAGE.getItem(SEMESTER_ARCHIVE_KEY);
+      const parsed=raw?JSON.parse(raw):{};
+      return parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:{};
+    }catch(e){return {};}
+  }
+  function semesterPresetTarget(){
+    const start=normalizeSemesterValue(semesterConfig).start;
+    return start===NEXT_SEMESTER.start?DEFAULT_SEMESTER:NEXT_SEMESTER;
+  }
+  function semesterPresetClasses(start){
+    const archive=readSemesterArchive();
+    const saved=archive[start];
+    if(saved&&Array.isArray(saved.classes)&&saved.classes.length) return saved.classes.map(normalizeClass).filter(Boolean);
+    const preset=start===NEXT_SEMESTER.start?NEXT_DEFAULT_CLASSES:DEFAULT_CLASSES;
+    return preset.map(normalizeClass).filter(Boolean);
+  }
+  function switchSemesterPreset(){
+    const current=normalizeSemesterValue(semesterConfig);
+    const target=semesterPresetTarget();
+    const archive=readSemesterArchive();
+    archive[current.start]={semester:current,classes:classSchedule.map(normalizeClass).filter(Boolean)};
+    const nextClasses=semesterPresetClasses(target.start);
+    RIXU_STORAGE.setItem(SEMESTER_ARCHIVE_KEY,JSON.stringify(archive));
+    semesterConfig=Object.assign({},target,{updatedAt:Date.now()});
+    classSchedule=nextClasses.map(function(c){return normalizeClass(Object.assign({},c,{createdAt:c.createdAt||Date.now(),updatedAt:Date.now()}));}).filter(Boolean);
+    RIXU_STORAGE.setItem(SEMESTER_KEY,JSON.stringify(semesterConfig));
+    RIXU_STORAGE.setItem(CLASS_KEY,JSON.stringify(classSchedule));
+    scheduleWeekOffset=0;
+    if(typeof scheduleAutoSync==='function'&&!applyingSync) scheduleAutoSync();
+    return target;
+  }
+  function applyKnownTimetableFixes(){ return false; }
   function normalizeMaterial(raw){
     if(!raw||typeof raw!=='object') return null;
     const title=String(raw.title||'').trim().slice(0,80);
@@ -126,7 +161,7 @@
       id:String(raw.id||uid()),
       course:String(raw.course||'').slice(0,60),
       title:title,
-      type:['资料','课件','作业链接','备忘','其他'].includes(raw.type)?raw.type:'资料',
+      type:['资料','课件','作业链接','考试范围','错题','公式','备忘','其他'].includes(raw.type)?raw.type:'资料',
       url:String(raw.url||'').slice(0,500),
       note:String(raw.note||'').slice(0,300),
       createdAt:created,

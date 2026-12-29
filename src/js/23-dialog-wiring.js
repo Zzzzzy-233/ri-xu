@@ -53,6 +53,12 @@
       if(els.closeSemesterModal) els.closeSemesterModal.addEventListener('click',closeSemesterModal);
       if(els.cancelSemester) els.cancelSemester.addEventListener('click',closeSemesterModal);
       if(els.semesterForm) els.semesterForm.addEventListener('submit',submitSemesterForm);
+      if(els.switchSemesterBtn) els.switchSemesterBtn.addEventListener('click',function(){
+        const target=switchSemesterPreset();
+        closeSemesterModal();
+        renderAll();
+        showToast('已切换课表',target.name+' · '+classSchedule.length+' 个上课时段');
+      });
       els.semesterDialog.addEventListener('click',function(e){if(e.target===els.semesterDialog) closeSemesterModal();});
     }
     if(els.courseDialog){
