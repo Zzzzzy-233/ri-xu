@@ -2577,6 +2577,82 @@ dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
   .cal-toolbar,.cal-day-panel,.cal-tl-hint{display:none!important}
   .cal-month-cell{min-height:0}
 }
+
+/* ---------------- Android native bridge + touch polish ---------------- */
+*{ -webkit-tap-highlight-color: transparent; }
+html{ overscroll-behavior: none; }
+body{ overscroll-behavior-y: none; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible){ outline: none; }
+
+.native-android-box{
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: 8px;
+}
+.native-android-box[hidden]{ display: none; }
+.native-box-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+.native-box-head b{ font-size: 12px; letter-spacing: .02em; color: var(--ink); }
+.native-box-head span{ font-size: 9px; color: var(--muted-2); }
+.native-widget-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,.45);
+}
+.native-widget-row b{ display: block; font-size: 11px; color: var(--ink); }
+.native-widget-row small{ display: block; margin-top: 2px; font-size: 9px; line-height: 1.5; color: var(--muted-2); }
+.native-widget-row .btn{ flex: 0 0 auto; }
+.native-status-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 22px;
+  padding: 0 2px;
+  font-size: 9px;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+.native-status-row .btn-link{
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px){
+  .view-panel{ will-change: auto; }
+  .view-enter{ animation: mobileViewIn .28s cubic-bezier(.22,.8,.3,1) both; }
+  .view-enter-back{ animation: mobileViewBack .28s cubic-bezier(.22,.8,.3,1) both; }
+  .native-widget-row{ align-items: flex-start; }
+}
+@keyframes mobileViewIn{
+  from{ opacity: .6; transform: translate3d(8px,0,0); }
+  to{ opacity: 1; transform: none; }
+}
+@keyframes mobileViewBack{
+  from{ opacity: .6; transform: translate3d(-8px,0,0); }
+  to{ opacity: 1; transform: none; }
+}
+@media print{
+  .native-android-box{ display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -3420,6 +3496,21 @@ dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
         <input type="checkbox" id="swipeToggle">
         <span><b>手机滑动快捷操作</b><small>右滑完成任务、左滑改期，默认开启；桌面端可直接把任务卡拖到周条日期。</small></span>
       </label>
+      <div class="native-android-box" id="nativeSettingsBox" hidden>
+        <div class="native-box-head"><b>Android 提醒</b><span>上课前 15 分钟</span></div>
+        <label class="sound-row" for="classReminderToggle">
+          <input type="checkbox" id="classReminderToggle" checked>
+          <span><b>上课与考试提醒</b><small>下一节课前 15 分钟、考试前一晚 20:00 和开考前 1 小时通知你。关闭后不发送。</small></span>
+        </label>
+        <div class="native-widget-row">
+          <div><b>下一节课小组件</b><small>把下一节课放到手机桌面，抬手就能看到。</small></div>
+          <button type="button" class="btn btn-line btn-sm" id="nativePinWidgetBtn">放到桌面</button>
+        </div>
+        <div class="native-status-row">
+          <span id="nativeStatus">正在设置提醒…</span>
+          <button type="button" class="btn-link" id="nativeNotifySettingsBtn">系统通知设置</button>
+        </div>
+      </div>
     </div>
     <div class="modal-foot">
       <div class="foot-spacer"></div>
@@ -4663,6 +4754,7 @@ dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
       'planDialog','planClose','planCancel','planTask','planTaskMeta','planList',
       'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList',
       'appearanceBtn','appearanceBtnInline','appearanceDialog','appearanceForm','appearanceClose','appearanceDone','soundToggle','swipeToggle','themeChoices',
+      'nativeSettingsBox','classReminderToggle','nativePinWidgetBtn','nativeStatus','nativeNotifySettingsBtn',
       'todayRhythm','rhythmTitle','rhythmHint','rhythmTrack','rhythmDetail',
       'focusDialog','focusForm','focusDialogTitle','focusDialogSub','focusStartBtn','focusClose','focusCancel','focusMinutes',
       'focusTimerBar','focusTimerRing','focusTimerTime','focusTimerTitle','focusTimerSub','focusPause','focusDone','focusStop',
@@ -5643,6 +5735,7 @@ dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
     renderTodayClasses();
     renderSchedule();
     renderCalendarPage();
+    if (typeof nativeSyncSoon === 'function') nativeSyncSoon();
   }
 
   function renderTopbar(){
@@ -7091,7 +7184,22 @@ dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
     renderPibbLog();
     els.exportDialog.showModal();
   }
+  function tryNativeShare(filename,content){
+    const cap=window.Capacitor;
+    if(!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return false;
+    const plugins=cap.Plugins || {};
+    const fs=plugins.Filesystem;
+    const share=plugins.Share;
+    if(!fs || !share) return false;
+    try{
+      fs.writeFile({path:filename,data:String(content),directory:'CACHE',encoding:'utf8'})
+        .then(function(file){return share.share({title:filename,text:'日序导出：'+filename,files:[file.uri],dialogTitle:'分享或保存'});})
+        .catch(function(err){console.warn('日序原生分享失败',err);});
+      return true;
+    }catch(e){return false;}
+  }
   function downloadBlob(filename,content,type){
+    if(tryNativeShare(filename,content)) return;
     const blob=new Blob([content],{type:type||'text/plain;charset=utf-8'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
@@ -9025,6 +9133,7 @@ dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
       els.brandSub.textContent='PHONE EDITION';
       document.title='日序 · 我的日程（手机版）';
     }
+    initNativeAndroid();
     updateNotifyButton();
     window.setTimeout(checkReminders,1200);
     window.setInterval(checkReminders,30000);
@@ -10461,6 +10570,273 @@ dialog.exam-dialog{width:min(780px,calc(100vw - 30px))}
       calCursor=new Date(calendarDate.getFullYear(),calendarDate.getMonth(),1);
       renderAll();
     });
+  }
+
+  /* ---------------- Android native bridge: notifications + widget ---------------- */
+  const NATIVE_SETTINGS_KEY = 'rixu.native.android';
+  let nativeSettings = { reminders: true };
+  let nativeDebounce = 0;
+  let nativeSyncRunning = false;
+  let nativeAskedPermission = false;
+  let nativeEventsBound = false;
+  let nativeLastCount = 0;
+
+  function nativeCapacitor(){
+    var cap = window.Capacitor;
+    if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform()) return null;
+    return cap;
+  }
+  function nativePlugin(){
+    var cap = nativeCapacitor();
+    return cap && cap.Plugins ? cap.Plugins.RixuNative || null : null;
+  }
+  function loadNativeSettings(){
+    try{
+      var raw = RIXU_STORAGE.getItem(NATIVE_SETTINGS_KEY);
+      if (raw){
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') nativeSettings.reminders = parsed.reminders !== false;
+      }
+    }catch(e){}
+  }
+  function saveNativeSettings(){
+    try{ RIXU_STORAGE.setItem(NATIVE_SETTINGS_KEY, JSON.stringify(nativeSettings)); }catch(e){}
+  }
+  function localDateTimeMs(dateKey, hhmm){
+    var d = parseKey(dateKey);
+    var p = String(hhmm || '00:00').split(':');
+    d.setHours(Number(p[0]) || 0, Number(p[1]) || 0, 0, 0);
+    return d.getTime();
+  }
+  function nativeDateLabel(dateKey){
+    var d = parseKey(dateKey);
+    var today = todayKey();
+    if (dateKey === today) return '今天';
+    if (dateKey === toKey(addDays(startOfDay(new Date()), 1))) return '明天';
+    return mdLabel(d) + ' ' + weekdayShort(d);
+  }
+  function nativeUpcomingClasses(days){
+    var out = [];
+    var today = startOfDay(new Date());
+    for (var i = 0; i < days; i++){
+      var date = addDays(today, i);
+      var key = toKey(date);
+      var classes = classesForDay(key);
+      for (var j = 0; j < classes.length; j++){
+        var cls = classes[j];
+        var start = CLASS_TIMES[cls.startPeriod];
+        var end = CLASS_TIMES[cls.endPeriod];
+        if (!start || !end) continue;
+        var startMs = localDateTimeMs(key, start[0]);
+        var endMs = localDateTimeMs(key, end[1]);
+        out.push({
+          date: key, course: cls.course, room: cls.room || '',
+          startMs: startMs, endMs: endMs,
+          startTime: start[0], endTime: end[1]
+        });
+      }
+    }
+    out.sort(function(a, b){ return a.startMs - b.startMs; });
+    return out;
+  }
+  function nativeNextClassPayload(){
+    var now = Date.now();
+    var upcoming = nativeUpcomingClasses(21);
+    var current = null;
+    for (var i = 0; i < upcoming.length; i++){
+      if (upcoming[i].startMs <= now && upcoming[i].endMs > now){ current = upcoming[i]; break; }
+    }
+    if (current){
+      return {
+        label: '正在上课',
+        course: current.course,
+        timeLine: '至 ' + current.endTime + ' · ' + nativeDateLabel(current.date),
+        roomLine: current.room || '地点待定',
+        updatedAt: now
+      };
+    }
+    for (var k = 0; k < upcoming.length; k++){
+      if (upcoming[k].startMs > now){
+        return {
+          label: '下一节课',
+          course: upcoming[k].course,
+          timeLine: nativeDateLabel(upcoming[k].date) + ' ' + upcoming[k].startTime + '–' + upcoming[k].endTime,
+          roomLine: upcoming[k].room || '地点待定',
+          updatedAt: now
+        };
+      }
+    }
+    return {
+      label: '下一节课',
+      course: '接下来没有课',
+      timeLine: '把时间留给重要的事',
+      roomLine: '',
+      updatedAt: now
+    };
+  }
+  function nativeReminders(){
+    var now = Date.now();
+    var out = [];
+    var seq = 0;
+    var classes = nativeUpcomingClasses(10);
+    for (var i = 0; i < classes.length; i++){
+      var cls = classes[i];
+      if (cls.startMs <= now) continue;
+      var at = cls.startMs - 15 * 60 * 1000;
+      var soon = at <= now + 3000;
+      out.push({
+        id: 1000 + seq++,
+        at: Math.round(soon ? now + 3500 : at),
+        title: (soon ? '即将上课 · ' : '上课提醒 · ') + cls.course,
+        body: cls.startTime + '–' + cls.endTime + ' · ' + (cls.room || '地点待定') + (soon ? '' : ' · 15 分钟后上课')
+      });
+    }
+    var exams = upcomingExams();
+    for (var k = 0; k < exams.length; k++){
+      var exam = exams[k];
+      if (exam.task && exam.task.demo) continue;
+      if (!exam.startTime) continue;
+      var startMs = localDateTimeMs(exam.date, exam.startTime);
+      if (startMs <= now) continue;
+      var before = toKey(addDays(parseKey(exam.date), -1));
+      var evening = localDateTimeMs(before, '20:00');
+      var base = exam.course || exam.title;
+      var detail = exam.startTime + ' 开考 · ' + (exam.room || '地点待定') + (exam.seat ? ' · 座位 ' + exam.seat : '');
+      if (evening > now + 5000){
+        out.push({ id: 2000 + seq++, at: Math.round(evening), title: '明天考试 · ' + base, body: detail });
+      }
+      var oneHour = startMs - 3600000;
+      if (oneHour > now + 5000){
+        out.push({ id: 2000 + seq++, at: Math.round(oneHour), title: '1 小时后考试 · ' + base, body: detail });
+      }
+    }
+    out.sort(function(a, b){ return a.at - b.at; });
+    return out.slice(0, 80);
+  }
+  function nativeSetStatus(text){
+    if (els.nativeStatus) els.nativeStatus.textContent = text || '';
+  }
+  function nativeRenderSettings(){
+    if (els.nativeSettingsBox) els.nativeSettingsBox.hidden = !nativeCapacitor();
+    if (els.classReminderToggle) els.classReminderToggle.checked = !!nativeSettings.reminders;
+  }
+  function nativeSync(delay, askPermission){
+    if (!nativePlugin()) return;
+    if (delay == null) delay = 350;
+    if (nativeDebounce) clearTimeout(nativeDebounce);
+    nativeDebounce = setTimeout(function(){ nativeSyncNow(!!askPermission); }, delay);
+  }
+  function nativeSyncNow(askPermission){
+    var plugin = nativePlugin();
+    if (!plugin || nativeSyncRunning) return;
+    nativeSyncRunning = true;
+    var payload = nativeNextClassPayload();
+    try{
+      if (typeof plugin.setWidgetData === 'function'){
+        plugin.setWidgetData({ data: JSON.stringify(payload) }).catch(function(){});
+      }
+    }catch(e){}
+    if (!nativeSettings.reminders){
+      nativeLastCount = 0;
+      nativeSetStatus('上课提醒已关闭');
+      try{ if (typeof plugin.cancelClassReminders === 'function') plugin.cancelClassReminders().catch(function(){}); }catch(e){}
+      nativeSyncRunning = false;
+      return;
+    }
+    var finish = function(granted){
+      if (!granted){
+        nativeSetStatus('通知权限未开启，点右侧「系统通知设置」开启');
+        nativeSyncRunning = false;
+        return;
+      }
+      var reminders = nativeReminders();
+      nativeLastCount = reminders.length;
+      try{
+        plugin.scheduleClassReminders({ reminders: reminders }).then(function(){ 
+          nativeSetStatus(reminders.length ? ('已开启 · 未来 10 天有 ' + reminders.length + ' 个提醒（含考试）') : '已开启 · 未来 10 天没有需要提醒的课程或考试');
+          nativeSyncRunning = false;
+        }).catch(function(){
+          nativeSetStatus('提醒设置失败，请重试');
+          nativeSyncRunning = false;
+        });
+      }catch(e){
+        nativeSyncRunning = false;
+      }
+    };
+    var ask = function(){
+      if (askPermission && !nativeAskedPermission && typeof plugin.requestNotificationPermission === 'function'){
+        nativeAskedPermission = true;
+        plugin.requestNotificationPermission().then(function(res){
+          finish(!!(res && res.granted));
+        }).catch(function(){ finish(false); });
+        return;
+      }
+      if (typeof plugin.getNotificationPermission === 'function'){
+        plugin.getNotificationPermission().then(function(res){
+          finish(!!(res && res.granted));
+        }).catch(function(){ finish(false); });
+      }else{
+        finish(true);
+      }
+    };
+    try{
+      if (typeof plugin.getNotificationPermission === 'function' && !askPermission){
+        plugin.getNotificationPermission().then(function(res){
+          if (res && res.granted) finish(true);
+          else ask();
+        }).catch(function(){ ask(); });
+      }else{
+        ask();
+      }
+    }catch(e){ nativeSyncRunning = false; }
+  }
+  function initNativeAndroid(){
+    var plugin = nativePlugin();
+    if (!plugin){
+      if (els.nativeSettingsBox) els.nativeSettingsBox.hidden = true;
+      return;
+    }
+    loadNativeSettings();
+    nativeRenderSettings();
+    if (!nativeEventsBound){
+      nativeEventsBound = true;
+      if (els.classReminderToggle){
+        els.classReminderToggle.addEventListener('change', function(){
+          nativeSettings.reminders = !!els.classReminderToggle.checked;
+          saveNativeSettings();
+          nativeSync(0, nativeSettings.reminders);
+          if (!nativeSettings.reminders) showToast('上课提醒已关闭', {actionText:'打开', onAction:function(){
+            nativeSettings.reminders = true; saveNativeSettings(); nativeRenderSettings(); nativeSync(0, true);
+          }});
+          else showToast('已开启上课提醒');
+        });
+      }
+      if (els.nativeNotifySettingsBtn){
+        els.nativeNotifySettingsBtn.addEventListener('click', function(){
+          try{ if (typeof plugin.openNotificationSettings === 'function') plugin.openNotificationSettings().catch(function(){}); }catch(e){}
+        });
+      }
+      if (els.nativePinWidgetBtn){
+        els.nativePinWidgetBtn.addEventListener('click', function(){
+          var done = function(res){
+            if (res && res.supported) showToast('已打开系统「固定小组件」面板');
+            else showToast('这台桌面不支持直接固定：长按桌面空白处 → 小组件 → 日序', {duration:4200});
+          };
+          try{
+            if (typeof plugin.pinWidget === 'function') plugin.pinWidget().then(done).catch(function(){ done(null); });
+            else done(null);
+          }catch(e){ done(null); }
+        });
+      }
+      document.addEventListener('visibilitychange', function(){
+        if (!document.hidden) nativeSync(120, false);
+      });
+    }
+    nativeSetStatus(nativeSettings.reminders ? '正在设置提醒…' : '上课提醒已关闭');
+    nativeSync(500, nativeSettings.reminders);
+  }
+  function nativeSyncSoon(){
+    if (nativePlugin()) nativeSync(450, false);
   }
 })();
 </script>

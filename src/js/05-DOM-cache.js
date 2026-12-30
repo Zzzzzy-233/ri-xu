@@ -33,6 +33,7 @@
       'planDialog','planClose','planCancel','planTask','planTaskMeta','planList',
       'weekPlanOpenBtn','weekPlanDialog','weekPlanClose','weekPlanCancel','weekPlanList',
       'appearanceBtn','appearanceBtnInline','appearanceDialog','appearanceForm','appearanceClose','appearanceDone','soundToggle','swipeToggle','themeChoices',
+      'nativeSettingsBox','classReminderToggle','nativePinWidgetBtn','nativeStatus','nativeNotifySettingsBtn',
       'todayRhythm','rhythmTitle','rhythmHint','rhythmTrack','rhythmDetail',
       'focusDialog','focusForm','focusDialogTitle','focusDialogSub','focusStartBtn','focusClose','focusCancel','focusMinutes',
       'focusTimerBar','focusTimerRing','focusTimerTime','focusTimerTitle','focusTimerSub','focusPause','focusDone','focusStop',

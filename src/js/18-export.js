@@ -4,7 +4,22 @@
     renderPibbLog();
     els.exportDialog.showModal();
   }
+  function tryNativeShare(filename,content){
+    const cap=window.Capacitor;
+    if(!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return false;
+    const plugins=cap.Plugins || {};
+    const fs=plugins.Filesystem;
+    const share=plugins.Share;
+    if(!fs || !share) return false;
+    try{
+      fs.writeFile({path:filename,data:String(content),directory:'CACHE',encoding:'utf8'})
+        .then(function(file){return share.share({title:filename,text:'日序导出：'+filename,files:[file.uri],dialogTitle:'分享或保存'});})
+        .catch(function(err){console.warn('日序原生分享失败',err);});
+      return true;
+    }catch(e){return false;}
+  }
   function downloadBlob(filename,content,type){
+    if(tryNativeShare(filename,content)) return;
     const blob=new Blob([content],{type:type||'text/plain;charset=utf-8'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');

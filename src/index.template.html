@@ -859,6 +859,21 @@
         <input type="checkbox" id="swipeToggle">
         <span><b>手机滑动快捷操作</b><small>右滑完成任务、左滑改期，默认开启；桌面端可直接把任务卡拖到周条日期。</small></span>
       </label>
+      <div class="native-android-box" id="nativeSettingsBox" hidden>
+        <div class="native-box-head"><b>Android 提醒</b><span>上课前 15 分钟</span></div>
+        <label class="sound-row" for="classReminderToggle">
+          <input type="checkbox" id="classReminderToggle" checked>
+          <span><b>上课与考试提醒</b><small>下一节课前 15 分钟、考试前一晚 20:00 和开考前 1 小时通知你。关闭后不发送。</small></span>
+        </label>
+        <div class="native-widget-row">
+          <div><b>下一节课小组件</b><small>把下一节课放到手机桌面，抬手就能看到。</small></div>
+          <button type="button" class="btn btn-line btn-sm" id="nativePinWidgetBtn">放到桌面</button>
+        </div>
+        <div class="native-status-row">
+          <span id="nativeStatus">正在设置提醒…</span>
+          <button type="button" class="btn-link" id="nativeNotifySettingsBtn">系统通知设置</button>
+        </div>
+      </div>
     </div>
     <div class="modal-foot">
       <div class="foot-spacer"></div>

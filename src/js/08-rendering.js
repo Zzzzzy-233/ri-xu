@@ -15,6 +15,7 @@
     renderTodayClasses();
     renderSchedule();
     renderCalendarPage();
+    if (typeof nativeSyncSoon === 'function') nativeSyncSoon();
   }
 
   function renderTopbar(){

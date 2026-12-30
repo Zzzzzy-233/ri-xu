@@ -126,6 +126,7 @@
       els.brandSub.textContent='PHONE EDITION';
       document.title='日序 · 我的日程（手机版）';
     }
+    initNativeAndroid();
     updateNotifyButton();
     window.setTimeout(checkReminders,1200);
     window.setInterval(checkReminders,30000);

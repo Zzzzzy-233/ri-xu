@@ -1,0 +1,75 @@
+/* ---------------- Android native bridge + touch polish ---------------- */
+*{ -webkit-tap-highlight-color: transparent; }
+html{ overscroll-behavior: none; }
+body{ overscroll-behavior-y: none; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible){ outline: none; }
+
+.native-android-box{
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: 8px;
+}
+.native-android-box[hidden]{ display: none; }
+.native-box-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+.native-box-head b{ font-size: 12px; letter-spacing: .02em; color: var(--ink); }
+.native-box-head span{ font-size: 9px; color: var(--muted-2); }
+.native-widget-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,.45);
+}
+.native-widget-row b{ display: block; font-size: 11px; color: var(--ink); }
+.native-widget-row small{ display: block; margin-top: 2px; font-size: 9px; line-height: 1.5; color: var(--muted-2); }
+.native-widget-row .btn{ flex: 0 0 auto; }
+.native-status-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 22px;
+  padding: 0 2px;
+  font-size: 9px;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+.native-status-row .btn-link{
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px){
+  .view-panel{ will-change: auto; }
+  .view-enter{ animation: mobileViewIn .28s cubic-bezier(.22,.8,.3,1) both; }
+  .view-enter-back{ animation: mobileViewBack .28s cubic-bezier(.22,.8,.3,1) both; }
+  .native-widget-row{ align-items: flex-start; }
+}
+@keyframes mobileViewIn{
+  from{ opacity: .6; transform: translate3d(8px,0,0); }
+  to{ opacity: 1; transform: none; }
+}
+@keyframes mobileViewBack{
+  from{ opacity: .6; transform: translate3d(-8px,0,0); }
+  to{ opacity: 1; transform: none; }
+}
+@media print{
+  .native-android-box{ display: none !important; }
+}
